@@ -5,12 +5,28 @@ description: Manages Unified Access to Generative AI Services built on Envoy Gat
 homepage_url: https://aigateway.envoyproxy.io/
 layout: single
 letter: E
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Envoy-ai-gateway
 repo_url: https://github.com/envoyproxy/ai-gateway
-status: in_progress
+status: completed
 title: Envoy-ai-gateway
 ---
 
 
-Research for Envoy-ai-gateway is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Manages Unified Access to Generative AI Services built on Envoy Gateway
+
+
+
+
+
+
+
+
+
+
+
+
+

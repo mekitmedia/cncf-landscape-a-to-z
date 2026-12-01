@@ -1,0 +1,40 @@
+project_name: "Volcano"
+homepage_url: "https://volcano.sh/"
+repo_url: "https://github.com/volcano-sh/volcano"
+docs_url: "https://volcano.sh/en/docs/"
+cncf_status: "incubating"
+latest_release:
+  version: "v1.16.1"
+  date: "2026-11-26"
+  release_notes_url: "https://github.com/volcano-sh/volcano/releases/tag/v1.16.1"
+summary: "Volcano is a CNCF Incubating Kubernetes-native batch scheduling system that extends kube-scheduler to manage and optimize AI/ML, deep learning, Big Data, and HPC workloads at scale."
+key_features:
+  - "Batch and gang scheduling, queue management, and topology-aware scheduling (including HyperNode network-aware optimization)."
+  - "Ecosystem integrations for PyTorch, TensorFlow, Kubeflow Trainer (v2), Spark, Flink, KubeRay, LeaderWorkerSet, Grove, MPI, and Argo."
+  - "Built-in admission controller, Volcano controllers, and custom scheduler running in the volcano-system namespace."
+recent_updates: "Latest release v1.16.1 was published on November 26, 2026. Recent 2026 milestones include KubeCon EU 2026 talks on orchestrating the full AI lifecycle from training to inference and agents, plus Grove and Kthena integrations."
+use_cases: "Running distributed LLM training, high-performance computing, Spark/Flink big data pipelines, and gang-scheduled inference workloads on Kubernetes."
+ecosystem_perspectives:
+  strengths: "CNCF Incubating maturity with over 15 years of collective high-performance scheduling experience and broad adoption across cloud, finance, and AI platforms."
+  considerations: "Adds dedicated CRDs, admission webhooks, and controllers (`volcano-admission`, `volcano-controllers`, `volcano-scheduler`) to manage alongside standard Kubernetes."
+  community_discussions:
+    - "KubeCon 2026 EU: Volcano: Orchestrating the Full AI Lifecycle from Training to Inference and Agents"
+    - "CNCF End User Case Study: iFLYTEK scalable AI infrastructure with Volcano"
+interesting_facts: "Like KAI Scheduler, Volcano's scheduler is built based on Kubernetes SIGs' kube-batch."
+get_started: "Install via Helm: `helm repo add volcano-sh https://volcano-sh.github.io/helm-charts && helm install volcano volcano-sh/volcano -n volcano-system --create-namespace`"
+related_tools:
+  - "KAI Scheduler"
+  - "Kueue"
+  - "Kubeflow Training Operator"
+sources:
+  - id: "src_github_readme"
+    title: "Volcano GitHub README"
+    url: "https://github.com/volcano-sh/volcano"
+    source_type: "github_readme"
+    quotes:
+      - "Volcano incorporates over fifteen years of collective experience in operating diverse high-performance workloads at scale across multiple systems and platforms."
+      - "It combines proven best practices and innovative concepts from the open-source community to deliver a powerful and flexible scheduling solution."
+      - "As of 2026, Volcano has seen widespread adoption across numerous industries globally, including Internet/Cloud, Finance, Manufacturing, and Medical sectors."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

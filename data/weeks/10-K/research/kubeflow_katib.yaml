@@ -1,0 +1,39 @@
+project_name: "Kubeflow Katib"
+homepage_url: "https://www.kubeflow.org/docs/components/katib/overview/"
+repo_url: "https://github.com/kubeflow/katib"
+docs_url: "https://www.kubeflow.org/docs/components/katib/"
+cncf_status: "non-cncf"
+latest_release:
+  version: "v0.19.0"
+  date: "2025-10-30"
+  release_notes_url: "https://github.com/kubeflow/katib/releases/tag/v0.19.0"
+summary: "Kubeflow Katib is a Kubernetes-native AutoML project supporting hyperparameter tuning, early stopping, and neural architecture search across ML frameworks; the project is now deprecated in favor of Kubeflow Trainer's OptimizationJob APIs."
+key_features:
+  - "Framework-agnostic hyperparameter tuning supporting TensorFlow, PyTorch, XGBoost, and custom-language training jobs."
+  - "Built-in search algorithms including Random Search, Grid Search, Bayesian Optimization, TPE, CMA-ES, HyperBand, PBT, ENAS, and DARTS."
+  - "Early stopping policies such as Median Stop via Goptuna, Hyperopt, Optuna, and Scikit Optimize backends."
+  - "Native Kubernetes CRD trial execution integrating with Kubeflow Training Operator, Argo Workflows, and Tekton Pipelines."
+recent_updates: "Latest release v0.19.0 was published on October 30, 2025. The project README now carries a deprecation notice directing users to migrate Experiments to the OptimizationJob APIs in Kubeflow Trainer."
+use_cases: "Automated hyperparameter optimization, neural architecture search, and early-stopping trial orchestration on Kubernetes (legacy deployments migrating to Kubeflow Trainer OptimizationJob)."
+ecosystem_perspectives:
+  strengths: "Provided a mature, framework-agnostic AutoML control plane integrated with multiple optimization libraries and Kubernetes workflow engines."
+  considerations: "Katib is deprecated; new deployments should use Kubeflow Trainer's OptimizationJob APIs, which integrate natively with TrainJob without requiring a separate database or metrics collector sidecar."
+  community_discussions:
+    - "Migration tracking from Katib Experiments to Kubeflow Trainer OptimizationJob (kubeflow/trainer#3562)"
+interesting_facts: "Katib means 'secretary' in Arabic."
+get_started: "New users should adopt OptimizationJob in Kubeflow Trainer (https://trainer.kubeflow.org/en/latest/user-guides/optimizationjob.html); existing users can follow the Katib migration guide."
+related_tools:
+  - "Kubeflow"
+  - "Kubeflow Training Operator"
+sources:
+  - id: "src_github_readme"
+    title: "Kubeflow Katib GitHub README"
+    url: "https://github.com/kubeflow/katib"
+    source_type: "github_readme"
+    quotes:
+      - "OptimizationJob is the next step for hyperparameter optimization in Kubeflow."
+      - "Kubeflow Katib is a Kubernetes-native project for automated machine learning (AutoML)."
+      - "Katib is the project which is agnostic to machine learning (ML) frameworks."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

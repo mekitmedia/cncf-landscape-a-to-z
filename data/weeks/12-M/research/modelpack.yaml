@@ -1,0 +1,38 @@
+project_name: "ModelPack"
+homepage_url: "https://github.com/modelpack/model-spec"
+repo_url: "https://github.com/modelpack/model-spec"
+docs_url: "https://github.com/modelpack/model-spec/blob/main/docs/spec.md"
+cncf_status: "sandbox"
+latest_release:
+  version: "v0.0.7"
+  date: "tag-only"
+  release_notes_url: "https://github.com/modelpack/model-spec/tags"
+summary: "ModelPack is a CNCF Sandbox project establishing a vendor-neutral, open-source specification standard built on the OCI image specification for packaging, distributing, and running AI models in cloud-native environments."
+key_features:
+  - "Compatible with the OCI image specification and OCI artifacts guidelines for packaging model weights as opaque binaries."
+  - "Standardized model metadata enabling AI artifacts to be used as OCI volume sources in Kubernetes."
+  - "Integrates with container registries and model-centric tools including Harbor, Kubeflow Model Registry, KitOps, Ollama, and ORAS."
+recent_updates: "Latest repository tag is v0.0.7; the specification continues to align AI artifact packaging with OCI volume sources in Kubernetes."
+use_cases: "Distributing and mounting versioned AI/ML model weights across Kubernetes clusters using standard OCI registries instead of proprietary formats."
+ecosystem_perspectives:
+  strengths: "Aligns AI model packaging with battle-tested OCI container distribution standards under neutral CNCF governance."
+  considerations: "Focuses on the specification layer and intentionally includes only partial model metadata while treating model artifacts as opaque binaries for OCI compatibility."
+  community_discussions:
+    - "CNCF Slack #modelpack channel and GitHub Discussions"
+interesting_facts: "ModelPack frames AI model packaging as the fourth infrastructure era following machine-centric, VM-centric, and container-centric infrastructure."
+get_started: "Read the quick introduction in docs/getting-started.md and the full specification in docs/spec.md at https://github.com/modelpack/model-spec."
+related_tools:
+  - "Kubeflow"
+  - "KServe"
+sources:
+  - id: "src_github_readme"
+    title: "ModelPack GitHub README"
+    url: "https://github.com/modelpack/model-spec"
+    source_type: "github_readme"
+    quotes:
+      - "The Cloud Native Computing Foundation's (CNCF) ModelPack project is a vendor-neutral, open source specification standard to package, distribute and run AI models in a cloud native environments."
+      - "The AI model centric infrastructure will bring us new ways of packaging and distributing AI models."
+      - "This model specification is an attempt to define a standard that aligns with the container standards that organizations and individuals have successfully relied on for the last decade."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

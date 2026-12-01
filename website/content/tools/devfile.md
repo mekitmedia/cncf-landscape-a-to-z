@@ -6,12 +6,46 @@ description: An open standard defining containerized development environments th
 homepage_url: https://devfile.io
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Devfile
 repo_url: https://github.com/devfile/api
-status: in_progress
+status: completed
 title: Devfile
 ---
 
 
-Research for Devfile is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Devfile is a CNCF Sandbox open standard and API defining portable, reproducible containerized cloud development environments.
+
+
+
+## Key Features
+
+
+- Declarative YAML specification defining developer workspaces, runtimes, and tools.
+
+- Standardizes development environments across Eclipse Che, OpenShift, and JetBrains Space.
+
+- Kube-native workspace lifecycle management with automated volume and container provisioning.
+
+
+
+
+## Use Cases
+
+Standardizing developer workspace configurations across distributed engineering teams and web IDEs.
+
+
+
+
+
+## Recent Updates
+
+Recent v2.3 releases refine multi-container workspace specifications and IDE plugin definitions.
+
+
+
+
+

@@ -1,52 +1,52 @@
 category_counts:
   AI Agent: 49
   AI Native Infra: 33
-  App Definition and Development: 205
+  App Definition and Development: 206
   Data: 15
-  Inference: 15
+  Inference: 16
   Observability and Analysis: 111
   Orchestration & Management: 129
   Platform: 56
-  Provisioning: 160
+  Provisioning: 162
   Runtime: 70
   Serverless: 32
-  Training: 15
+  Training: 16
   Wasm: 99
 letter_progress:
 - blog_post_status: in_progress
-  completed_tasks: 140
-  completion_percentage: 99.3
+  completed_tasks: 141
+  completion_percentage: 97.2
   content_completed: 70
   letter: A
   period_weeks: Weeks 1-2
-  research_completed: 70
-  total_items: 70
-  total_tasks: 141
+  research_completed: 71
+  total_items: 72
+  total_tasks: 145
   week_index: 0
 - blog_post_status: in_progress
-  completed_tasks: 22
-  completion_percentage: 56.4
-  content_completed: 3
+  completed_tasks: 39
+  completion_percentage: 95.1
+  content_completed: 19
   letter: B
   period_weeks: Weeks 3-4
-  research_completed: 19
-  total_items: 19
-  total_tasks: 39
+  research_completed: 20
+  total_items: 20
+  total_tasks: 41
   week_index: 1
 - blog_post_status: in_progress
-  completed_tasks: 87
-  completion_percentage: 54.7
-  content_completed: 8
+  completed_tasks: 158
+  completion_percentage: 98.1
+  content_completed: 79
   letter: C
   period_weeks: Weeks 5-6
   research_completed: 79
-  total_items: 79
-  total_tasks: 159
+  total_items: 80
+  total_tasks: 161
   week_index: 2
 - blog_post_status: in_progress
-  completed_tasks: 38
-  completion_percentage: 55.1
-  content_completed: 4
+  completed_tasks: 68
+  completion_percentage: 98.6
+  content_completed: 34
   letter: D
   period_weeks: Weeks 7-8
   research_completed: 34
@@ -54,9 +54,9 @@ letter_progress:
   total_tasks: 69
   week_index: 3
 - blog_post_status: in_progress
-  completed_tasks: 26
-  completion_percentage: 53.1
-  content_completed: 2
+  completed_tasks: 48
+  completion_percentage: 98.0
+  content_completed: 24
   letter: E
   period_weeks: Weeks 9-10
   research_completed: 24
@@ -114,54 +114,54 @@ letter_progress:
   total_tasks: 19
   week_index: 9
 - blog_post_status: pending
-  completed_tasks: 28
-  completion_percentage: 12.9
+  completed_tasks: 35
+  completion_percentage: 16.0
   content_completed: 14
   letter: K
   period_weeks: Weeks 21-22
-  research_completed: 14
-  total_items: 108
-  total_tasks: 217
+  research_completed: 21
+  total_items: 109
+  total_tasks: 219
   week_index: 10
 - blog_post_status: pending
-  completed_tasks: 2
-  completion_percentage: 3.6
+  completed_tasks: 3
+  completion_percentage: 5.5
   content_completed: 1
   letter: L
   period_weeks: Weeks 23-24
-  research_completed: 1
+  research_completed: 2
   total_items: 27
   total_tasks: 55
   week_index: 11
 - blog_post_status: pending
-  completed_tasks: 16
-  completion_percentage: 18.8
+  completed_tasks: 18
+  completion_percentage: 21.2
   content_completed: 8
   letter: M
   period_weeks: Weeks 25-26
-  research_completed: 8
+  research_completed: 10
   total_items: 42
   total_tasks: 85
   week_index: 12
 - blog_post_status: pending
-  completed_tasks: 6
-  completion_percentage: 9.5
+  completed_tasks: 7
+  completion_percentage: 11.1
   content_completed: 3
   letter: N
   period_weeks: Weeks 27-28
-  research_completed: 3
+  research_completed: 4
   total_items: 31
   total_tasks: 63
   week_index: 13
 - blog_post_status: pending
   completed_tasks: 14
-  completion_percentage: 11.2
+  completion_percentage: 11.0
   content_completed: 7
   letter: O
   period_weeks: Weeks 29-30
   research_completed: 7
-  total_items: 62
-  total_tasks: 125
+  total_items: 63
+  total_tasks: 127
   week_index: 14
 - blog_post_status: pending
   completed_tasks: 18
@@ -224,14 +224,14 @@ letter_progress:
   total_tasks: 11
   week_index: 20
 - blog_post_status: pending
-  completed_tasks: 4
-  completion_percentage: 13.8
+  completed_tasks: 5
+  completion_percentage: 16.1
   content_completed: 2
   letter: V
   period_weeks: Weeks 43-44
-  research_completed: 2
-  total_items: 14
-  total_tasks: 29
+  research_completed: 3
+  total_items: 15
+  total_tasks: 31
   week_index: 21
 - blog_post_status: pending
   completed_tasks: 6
@@ -276,12 +276,12 @@ letter_progress:
 status_counts:
   graduated: 41
   incubating: 38
-  sandbox: 152
+  sandbox: 161
 summary:
   completed_blog_posts: 0
-  overall_completed_tasks: 479
-  overall_completion_percentage: 27.1
-  overall_total_tasks: 1770
+  overall_completed_tasks: 632
+  overall_completion_percentage: 35.4
+  overall_total_tasks: 1784
   total_blog_posts: 26
   total_categories: 13
-  total_tools: 989
+  total_tools: 994

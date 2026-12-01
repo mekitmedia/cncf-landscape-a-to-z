@@ -6,12 +6,28 @@ description: open source Kubernetes-native API gateway for microservices built o
 homepage_url: https://emissary-ingress.dev/
 layout: single
 letter: E
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Emissary-Ingress
 repo_url: https://github.com/emissary-ingress/emissary
-status: in_progress
+status: completed
 title: Emissary-Ingress
 ---
 
 
-Research for Emissary-Ingress is currently in progress. Stay tuned for updates!
+
+## Overview
+
+open source Kubernetes-native API gateway for microservices built on the Envoy Proxy
+
+
+
+
+
+
+
+
+
+
+
+
+

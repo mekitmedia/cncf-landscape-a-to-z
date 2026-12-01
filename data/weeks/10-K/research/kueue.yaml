@@ -1,0 +1,41 @@
+project_name: "Kueue"
+homepage_url: "https://kueue.sigs.k8s.io/"
+repo_url: "https://github.com/kubernetes-sigs/kueue"
+docs_url: "https://kueue.sigs.k8s.io/docs/"
+cncf_status: "non-cncf"
+latest_release:
+  version: "v0.21.0"
+  date: "2026-11-30"
+  release_notes_url: "https://github.com/kubernetes-sigs/kueue/releases/tag/v0.21.0"
+summary: "Kueue is a Kubernetes SIGs job-queueing and scheduling system that manages quotas, admission, and fair sharing for batch, HPC, training, and inference workloads."
+key_features:
+  - "Fair sharing and hierarchical quotas across cohorts with borrowing, preemption, and flavor fungibility."
+  - "All-or-nothing (gang) scheduling and elastic workloads supporting dynamic scaling with reserved quota."
+  - "Device quotas via Dynamic Resource Allocation (DRA) and Topology-Aware Scheduling (TAS) for co-located Pods."
+  - "MultiKueue multi-cluster dispatching and Admission Checks integrating with cluster-autoscaler."
+  - "Built-in integrations with Kubernetes Job, JobSet, RayJob, RayService, Kubeflow Trainer v2 TrainJob, LeaderWorkerSet, and SparkApplication."
+recent_updates: "Latest release v0.21.0 was published on November 30, 2026. 2026 roadmap priorities include Workload-Aware Scheduling (WAS) integration in kube-scheduler, MultiKueue enhancements, and extended DRA support."
+use_cases: "Managing multi-tenant AI training, batch, and inference queues across shared Kubernetes GPU clusters and multi-cluster fleets."
+ecosystem_perspectives:
+  strengths: "Maintained by Kubernetes SIG Scheduling, working alongside kube-scheduler and cluster-autoscaler rather than replacing them, with v1beta2 API stability."
+  considerations: "Recommends Kubernetes 1.35 or newer; legacy Kubeflow Trainer v1 jobs are deprecated in favor of TrainJob or JobSet."
+  community_discussions:
+    - "Kubernetes WG Batch community meetings and #wg-batch Slack channel"
+interesting_facts: "Kueue works alongside kube-scheduler and cluster-autoscaler rather than replacing them, controlling admission via ClusterQueue and LocalQueue abstractions."
+get_started: "Apply manifests for v0.21.0: kubectl apply --server-side -f https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.0/manifests.yaml"
+related_tools:
+  - "Volcano"
+  - "KAI Scheduler"
+  - "Kubeflow Training Operator"
+sources:
+  - id: "src_github_readme"
+    title: "Kueue GitHub README"
+    url: "https://github.com/kubernetes-sigs/kueue"
+    source_type: "github_readme"
+    quotes:
+      - "It works alongside kube-scheduler, cluster-autoscaler and your job controllers instead of replacing them."
+      - "Kubernetes 1.35 or newer is recommended; older versions may work but aren't tested."
+      - "Unit, integration and scalability tests, plus end-to-end tests on every"
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

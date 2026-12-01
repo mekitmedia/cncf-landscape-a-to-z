@@ -553,10 +553,10 @@ items:
   ModelPack:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/12-M/research/modelpack.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -762,10 +762,10 @@ items:
   Modelcontextprotocol:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/12-M/research/modelcontextprotocol.yaml
         error_message: null
         retry_count: 0
         agent: researcher

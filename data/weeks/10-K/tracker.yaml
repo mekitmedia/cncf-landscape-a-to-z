@@ -78,10 +78,10 @@ items:
   KAITO:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kaito.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -1446,10 +1446,10 @@ items:
   Kubeflow:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kubeflow.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -1465,10 +1465,10 @@ items:
   Kubeflow Katib:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kubeflow_katib.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -1503,10 +1503,10 @@ items:
   Kubeflow Pipelines:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kubeflow_pipelines.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -1522,10 +1522,10 @@ items:
   Kubeflow Training Operator:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kubeflow_training_operator.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -1594,7 +1594,7 @@ items:
         error_message: null
         retry_count: 0
         agent: writer
-    removed: false
+    removed: true
   Kuberhealthy:
     tasks:
       research:
@@ -1807,10 +1807,10 @@ items:
   Kueue:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kueue.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -2016,10 +2016,10 @@ items:
   KAI Scheduler:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/10-K/research/kai_scheduler.yaml
         error_message: null
         retry_count: 0
         agent: researcher
@@ -2070,6 +2070,44 @@ items:
         retry_count: 0
         agent: writer
     removed: false
+  K2s:
+    tasks:
+      research:
+        status: pending
+        started_at: null
+        completed_at: null
+        output_file: null
+        error_message: null
+        retry_count: 0
+        agent: researcher
+      content:
+        status: pending
+        started_at: null
+        completed_at: null
+        output_file: null
+        error_message: null
+        retry_count: 0
+        agent: writer
+    removed: false
+  KubeRay:
+    tasks:
+      research:
+        status: pending
+        started_at: null
+        completed_at: null
+        output_file: null
+        error_message: null
+        retry_count: 0
+        agent: researcher
+      content:
+        status: pending
+        started_at: null
+        completed_at: null
+        output_file: null
+        error_message: null
+        retry_count: 0
+        agent: writer
+    removed: false
 week_tasks:
   tasks:
     blog_post:
@@ -2083,5 +2121,5 @@ week_tasks:
 metadata:
   created_at: '2026-02-01T19:37:47.393397'
   week_letter: K
-  last_synced: '2026-11-02T03:16:39.800169'
-  etl_item_count: 109
+  last_synced: '2026-11-30T05:00:32.197964'
+  etl_item_count: 110

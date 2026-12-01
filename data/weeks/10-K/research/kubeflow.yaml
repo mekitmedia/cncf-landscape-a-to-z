@@ -1,0 +1,36 @@
+project_name: "Kubeflow"
+homepage_url: "https://kubeflow.org"
+repo_url: "https://github.com/kubeflow/kubeflow"
+docs_url: "https://www.kubeflow.org/docs/"
+cncf_status: "graduated"
+summary: "Kubeflow is a CNCF Graduated, modular open-source platform composed of Kubernetes-native projects for running data, AI/ML, and HPC workloads across the full AI lifecycle."
+key_features:
+  - "Modular architecture combining dedicated subprojects for pipelines, model training, notebooks, model registry, and serving."
+  - "Portability across local laptops, on-premises clusters, and public cloud Kubernetes distributions."
+  - "Scalable orchestration supporting hyperscale distributed training jobs and high-throughput AI agents."
+  - "Composable tooling allowing platform teams to mix and match components across the AI lifecycle."
+recent_updates: "As a CNCF Graduated project, Kubeflow development continues actively across its individual subproject repositories (such as Kubeflow Pipelines and Kubeflow Trainer) under Working Groups and the Steering Committee."
+use_cases: "Building standardized, self-service internal AI platforms on Kubernetes for data preparation, distributed model training, experimentation, and inference."
+ecosystem_perspectives:
+  strengths: "Provides well-lit paths across the entire AI lifecycle with neutral CNCF governance and broad ecosystem adoption."
+  considerations: "Because Kubeflow is an umbrella of modular subprojects, platform teams must evaluate which specific components and compatible Kubernetes versions to deploy."
+  community_discussions:
+    - "Kubeflow Working Groups, Outreach Committee, Distribution Committee, and Steering Committee governance"
+interesting_facts: "The main kubeflow/kubeflow repository serves primarily as a gateway to Kubeflow subprojects and shared metadata, while active development takes place in subproject repositories."
+get_started: "Explore the architecture and installation guides at https://www.kubeflow.org/docs/started/installing-kubeflow/."
+related_tools:
+  - "Kubeflow Pipelines"
+  - "Kubeflow Training Operator"
+  - "KServe"
+sources:
+  - id: "src_github_readme"
+    title: "Kubeflow GitHub README"
+    url: "https://github.com/kubeflow/kubeflow"
+    source_type: "github_readme"
+    quotes:
+      - "Kubeflow is composed of modular, open source projects that form the Kubernetes-native stack for data & AI workloads."
+      - "This repository serves primarily as a gateway to Kubeflow subprojects and shared project metadata."
+      - "Kubeflow development happens in the individual subproject repositories."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1
