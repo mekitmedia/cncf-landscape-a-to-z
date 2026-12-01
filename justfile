@@ -76,6 +76,10 @@ models:
 tools:
     uv run python -m src.pipeline.tool_pages
 
+# Refresh workflow_stats.yaml from repository state (offline)
+stats:
+    uv run python -m src.pipeline.stats
+
 
 # Draw a task from ad-hoc queue or weighted roulette
 roulette week="" format="prompt":
