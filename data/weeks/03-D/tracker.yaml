@@ -648,10 +648,10 @@ items:
 week_tasks:
   tasks:
     blog_post:
-      status: pending
+      status: in_progress
       started_at: null
       completed_at: null
-      output_file: null
+      output_file: website/content/posts/2027-D-distributed-runtimes-ai-agents-and-data-engines.md
       error_message: null
       retry_count: 0
       agent: writer
@@ -660,5 +660,3 @@ metadata:
   week_letter: D
   last_synced: '2026-08-08T15:46:35.377151'
   etl_item_count: 35
-blog_post:
-  status: in_progress
