@@ -5,12 +5,28 @@ description: Compiled language to Wasm
 homepage_url: https://isocpp.org/
 layout: single
 letter: C
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: C++
 repo_url: https://github.com/cplusplus/draft
-status: in_progress
+status: completed
 title: C++
 ---
 
 
-Research for C++ is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Compiled language to Wasm
+
+
+
+
+
+
+
+
+
+
+
+
+

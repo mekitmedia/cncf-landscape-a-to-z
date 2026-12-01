@@ -4,7 +4,7 @@ date: '2026-10-13T22:51:51.773623'
 homepage_url: https://bosh.io/docs/
 layout: single
 letter: B
-lifecycle_stage: tech_writing
+lifecycle_stage: first_pass
 project_name: BOSH
 repo_url: https://github.com/cloudfoundry/bosh
 status: completed

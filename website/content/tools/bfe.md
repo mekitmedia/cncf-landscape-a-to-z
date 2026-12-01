@@ -5,7 +5,7 @@ description: Open-source layer 7 load balancer derived from proprietary Baidu Fr
 homepage_url: https://www.bfe-networks.net
 layout: single
 letter: B
-lifecycle_stage: tech_writing
+lifecycle_stage: first_pass
 project_name: BFE
 repo_url: https://github.com/bfenetworks/bfe
 status: completed

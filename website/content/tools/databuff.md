@@ -7,12 +7,46 @@ description: Open-source, AI-native OpenTelemetry APM platform. OTLP trace and m
 homepage_url: https://databuff.ai/
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: DataBuff
 repo_url: https://github.com/databufflabs/databuff
-status: in_progress
+status: completed
 title: DataBuff
 ---
 
 
-Research for DataBuff is currently in progress. Stay tuned for updates!
+
+## Overview
+
+DataBuff is an AI-native Application Performance Monitoring (APM) backend engineered for OpenTelemetry telemetry ingestion and multi-agent systems.
+
+
+
+## Key Features
+
+
+- Direct ingestion of OpenTelemetry traces, metrics, and logs via native OTLP/gRPC/HTTP.
+
+- Architected specifically as an APM backend optimized for the AI era and multi-agent workloads.
+
+- Automated anomaly correlation across distributed services and database calls.
+
+
+
+
+## Use Cases
+
+Observability for distributed microservices, multi-agent LLM systems, and enterprise OpenTelemetry telemetry.
+
+
+
+
+
+## Recent Updates
+
+Recent releases add improved OTLP collector throughput and multi-agent trace visualization.
+
+
+
+
+

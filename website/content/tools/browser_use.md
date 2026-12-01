@@ -5,7 +5,7 @@ description: Make websites accessible for AI agents. Automate tasks online with 
 homepage_url: https://browser-use.com/
 layout: single
 letter: B
-lifecycle_stage: tech_writing
+lifecycle_stage: first_pass
 project_name: Browser Use
 repo_url: https://github.com/browser-use/browser-use
 status: completed

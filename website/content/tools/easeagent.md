@@ -9,12 +9,64 @@ description: EaseAgent is a Javaagent that can be integrated with the mainstream
 homepage_url: https://github.com/megaease/easeagent
 layout: single
 letter: E
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: EaseAgent
 repo_url: https://github.com/megaease/easeagent
-status: in_progress
+status: completed
 title: EaseAgent
 ---
 
 
-Research for EaseAgent is currently in progress. Stay tuned for updates!
+
+## Overview
+
+EaseAgent is a lightweight, non-intrusive Java agent tailored for cloud-native APM and distributed tracing.
+
+
+
+## Key Features
+
+
+- Non-intrusive bytecode instrumentation for Java microservices.
+
+- Standardized metrics collection compatible with Prometheus and OpenTelemetry.
+
+- Distributed tracing integration with Zipkin and Jaeger protocols.
+
+
+
+
+## Use Cases
+
+Extracting runtime performance metrics and distributed traces from Java microservices without code modifications.
+
+
+
+{{< callout title="Getting Started" type="code" >}}
+Check the official documentation at https://github.com/megaease/easeagent and repository at https://github.com/megaease/easeagent to get started.
+{{< /callout >}}
+
+
+
+## Recent Updates
+
+Enhanced Spring Cloud integration and reduced agent memory overhead in containerized runtimes.
+
+
+
+{{< callout title="Did You Know?" type="info" >}}
+EaseAgent is an essential cloud-native technology in Letter E.
+{{< /callout >}}
+
+
+
+## Related Tools
+
+
+- [Envoy](/tools/envoy/)
+
+- [Kubernetes](/tools/kubernetes/)
+
+- [Prometheus](/tools/prometheus/)
+
+

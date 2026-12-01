@@ -6,12 +6,46 @@ description: Databend is a modern Elasticity and Performance cloud data warehous
 homepage_url: https://databend.rs
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Databend
 repo_url: https://github.com/datafuselabs/databend
-status: in_progress
+status: completed
 title: Databend
 ---
 
 
-Research for Databend is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Databend is an open-source, Rust-powered cloud data warehouse engineered for lightning-fast analytics, search, and AI agent workloads.
+
+
+
+## Key Features
+
+
+- Modern columnar storage with complete separation of storage and compute.
+
+- Unified SQL engine handling structured analytics, full-text search, and AI vector data.
+
+- Native object storage integration (S3, GCS, Azure Blob) with built-in cache acceleration.
+
+
+
+
+## Use Cases
+
+Real-time analytics, AI agent knowledge retrieval, and cost-effective cloud data warehousing.
+
+
+
+
+
+## Recent Updates
+
+Latest v1.2 releases deliver enhanced vector search indexing and an isolated Python execution sandbox.
+
+
+
+
+

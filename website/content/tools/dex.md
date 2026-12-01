@@ -6,12 +6,46 @@ description: OpenID Connect (OIDC) identity and OAuth 2.0 provider with pluggabl
 homepage_url: https://dexidp.io/
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Dex
 repo_url: https://github.com/dexidp/dex
-status: in_progress
+status: completed
 title: Dex
 ---
 
 
-Research for Dex is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Dex is a CNCF Sandbox federated OpenID Connect identity provider that brokers authentication between applications and external identity systems.
+
+
+
+## Key Features
+
+
+- Federated OpenID Connect (OIDC) identity and OAuth 2.0 provider.
+
+- Pluggable connectors for LDAP, SAML 2.0, GitHub, Google, GitLab, and Microsoft Entra ID.
+
+- Lightweight, stateless design easily deployed as a Kubernetes-native microservice.
+
+
+
+
+## Use Cases
+
+Providing unified SSO and authentication for Kubernetes API servers, Argo CD, and internal corporate portals.
+
+
+
+
+
+## Recent Updates
+
+Latest v2.46+ releases deliver enhanced connector security, updated Go dependencies, and OpenSSF Best Practices compliance.
+
+
+
+
+
