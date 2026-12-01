@@ -1,0 +1,40 @@
+project_name: "Modelcontextprotocol"
+homepage_url: "https://modelcontextprotocol.io/"
+repo_url: "https://github.com/modelcontextprotocol/modelcontextprotocol"
+docs_url: "https://modelcontextprotocol.io"
+cncf_status: "non-cncf"
+latest_release:
+  version: "2026-07-28"
+  date: "2026-07-28"
+  release_notes_url: "https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28"
+summary: "Model Context Protocol (MCP) is an open specification and schema defining a standardized way for LLM applications and AI agents to connect with external tools, prompts, and data sources."
+key_features:
+  - "Open protocol specification with normative schemas defined in TypeScript and published as JSON Schema."
+  - "Working-group-driven specification governance using Specification Enhancement Proposals (SEPs)."
+  - "MIT-licensed open standard with documentation hosted at modelcontextprotocol.io."
+recent_updates: "Latest specification release 2026-07-28 was published on July 28, 2026, updating the TypeScript and JSON schemas."
+use_cases: "Standardizing tool discovery, context retrieval, and data source integrations across AI agents, IDEs, and LLM gateways."
+ecosystem_perspectives:
+  strengths: "Provides a widely adopted, vendor-neutral schema (TypeScript + JSON Schema) supported across agent frameworks and proxies such as Agentgateway and Astron Agent."
+  considerations: "Because the repository houses the specification and schemas rather than a single runtime, teams must pair it with compliant client/server SDKs and gateway security controls."
+  community_discussions:
+    - "MCP Working Groups and Specification Enhancement Proposals (SEPs)"
+interesting_facts: "Created by David Soria Parra and Justin Spahr-Summers; its TypeScript schema is automatically exported as JSON Schema for cross-language compatibility."
+get_started: "Explore the specification and tutorials at https://modelcontextprotocol.io."
+related_tools:
+  - "Agent2agent"
+  - "Agentgateway"
+  - "Astron Agent"
+sources:
+  - id: "src_github_readme"
+    title: "Model Context Protocol GitHub README"
+    url: "https://github.com/modelcontextprotocol/modelcontextprotocol"
+    source_type: "github_readme"
+    quotes:
+      - "MCP specification"
+      - "MCP protocol schema"
+      - "Official MCP documentation"
+      - "The official MCP documentation is built using Mintlify and available at"
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

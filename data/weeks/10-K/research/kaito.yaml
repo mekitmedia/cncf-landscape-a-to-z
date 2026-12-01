@@ -1,0 +1,41 @@
+project_name: "KAITO"
+homepage_url: "https://kaito-project.netlify.app/"
+repo_url: "https://github.com/kaito-project/kaito"
+docs_url: "https://kaito-project.github.io/kaito/docs/installation"
+cncf_status: "sandbox"
+latest_release:
+  version: "v0.13.0"
+  date: "2026-10-24"
+  release_notes_url: "https://github.com/kaito-project/kaito/releases/tag/v0.13.0"
+summary: "Kubernetes AI Toolchain Operator (KAITO) is an operator suite that automates LLM model inference, fine-tuning, and Retrieval Augmented Generation (RAG) engine deployment on Kubernetes."
+key_features:
+  - "Simplified Workspace CRD that estimates GPU memory requirements and auto-provisions GPU nodes via Karpenter NodePool APIs."
+  - "Optimized preset configurations for vLLM scheduling parameters including tensor parallelism (TP), pipeline parallelism (PP), and data parallelism (DP), plus KVCache offloading."
+  - "InferenceSet and InferencePool CRDs integrating KEDA autoscaling and Gateway API Inference Extension for KVCache-aware routing."
+  - "RAGEngine operator with built-in FAISS in-memory vector DB (or Qdrant/Milvus) and LlamaIndex-backed hybrid search."
+recent_updates: "Latest release v0.13.0 was published on October 24, 2026. All vLLM-supported HuggingFace models can now be run in KAITO, alongside support for prefill/decode disaggregation."
+use_cases: "Automating deployment and autoscaling of open-weight LLM inference, LoRA fine-tuning, and RAG services on Kubernetes without manual GPU provisioning."
+ecosystem_perspectives:
+  strengths: "Abstracts away complex GPU sizing and vLLM parallelism flags behind high-level Kubernetes CRDs and leverages local NVMe node storage."
+  considerations: "Inference workspaces currently rely on the vLLM engine and HuggingFace-hosted BYO models, and require a Karpenter-compatible node provisioner."
+  community_discussions:
+    - "Weekly KAITO contributor community calls and #KAITO channel on CNCF Slack"
+interesting_facts: "KAITO is a CNCF Sandbox project; its RAGEngine /retrieve API uses Reciprocal Rank Fusion (RRF) combining BM25 sparse retrieval and vector dense retrieval."
+get_started: "Follow the installation guide at https://kaito-project.github.io/kaito/docs/installation to install the Workspace and InferenceSet operators via Helm or Terraform."
+related_tools:
+  - "KServe"
+  - "AIBrix"
+  - "Kueue"
+sources:
+  - id: "src_github_readme"
+    title: "KAITO GitHub README"
+    url: "https://github.com/kaito-project/kaito"
+    source_type: "github_readme"
+    quotes:
+      - "KAITO is an operator suite that automates LLM model inference, fine-tuning, and RAG (Retrieval Augmented Generation) engine deployment in a Kubernetes cluster."
+      - "Simplify the CRD API by removing detailed deployment parameters."
+      - "Use node auto provisioner (NAP) to provision GPU resources with accurate model memory estimation, enabling the controller to pick the optimal node count for distributed inference."
+      - "Leverage GPU node built-in local NVMe as model storage — no extra storage is required for inference."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

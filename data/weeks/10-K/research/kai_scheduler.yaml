@@ -1,0 +1,43 @@
+project_name: "KAI Scheduler"
+homepage_url: "https://kai-scheduler.dev"
+repo_url: "https://github.com/kai-scheduler/KAI-Scheduler"
+docs_url: "https://github.com/kai-scheduler/KAI-Scheduler/tree/main/docs"
+cncf_status: "sandbox"
+latest_release:
+  version: "v0.19.1"
+  date: "2026-12-01"
+  release_notes_url: "https://github.com/kai-scheduler/KAI-Scheduler/releases/tag/v0.19.1"
+summary: "KAI Scheduler is a robust, efficient, and scalable Kubernetes scheduler that optimizes GPU resource allocation for AI and machine learning workloads across large-scale clusters."
+key_features:
+  - "Batch (gang) scheduling ensuring all pods in a workload group are scheduled simultaneously or not at all."
+  - "Hierarchical queues with Dominant Resource Fairness (DRF), quotas, over-quota weights, and time-based fairshare."
+  - "Topology-Aware Scheduling (TAS) and Hierarchical PodGroups for distributed and disaggregated AI inference workloads."
+  - "GPU sharing and Dynamic Resource Allocation (DRA) support for vendor-specific hardware like NVIDIA GB200/GB300 and AMD GPUs."
+  - "Elastic workloads, workload consolidation, and min-guaranteed-runtime policies to reduce fragmentation."
+recent_updates: "Latest release v0.19.1 was published on December 1, 2026. Recent milestones include KubeCon EU 2026 coverage on GPU reservations, Grove and Dynamo integration for disaggregated serving, and native KubeRay integration."
+use_cases: "Managing multi-tenant, large-scale Kubernetes GPU clusters running interactive jobs, distributed AI training, and disaggregated LLM inference while maintaining resource fairness."
+ecosystem_perspectives:
+  strengths: "Built on kube-batch and designed to run alongside other Kubernetes schedulers, offering rich GPU sharing, topology awareness, and scale-tested performance dashboards."
+  considerations: "Requires Kubernetes with Helm and typically relies on NVIDIA GPU-Operator for GPU resource scheduling."
+  community_discussions:
+    - "KubeCon EU 2026: GPU Reservations: Maximizing Utilization and Fairness Across Teams"
+    - "KubeCon NA 2025: Mind the Topology: Smarter Scheduling for AI Workloads on Kubernetes"
+interesting_facts: "KAI Scheduler is a CNCF Sandbox project and maintains public 24-hour scale test and benchmark dashboards."
+get_started: "Install into the kai-scheduler namespace via Helm: helm upgrade -i kai-scheduler oci://ghcr.io/kai-scheduler/kai-scheduler/kai-scheduler -n kai-scheduler --create-namespace --version <VERSION>"
+related_tools:
+  - "Volcano"
+  - "Kueue"
+  - "Kubeflow Trainer"
+sources:
+  - id: "src_github_readme"
+    title: "KAI Scheduler GitHub README"
+    url: "https://github.com/kai-scheduler/KAI-Scheduler"
+    source_type: "github_readme"
+    quotes:
+      - "Designed to manage large-scale GPU clusters, including thousands of nodes, and high-throughput of workloads, makes the KAI Scheduler ideal for extensive and demanding environments."
+      - "KAI Scheduler allows administrators of Kubernetes clusters to dynamically allocate GPU resources to workloads."
+      - "KAI Scheduler supports the entire AI lifecycle, from small, interactive jobs that require minimal resources to large training and inference, all within the same cluster."
+      - "It ensures optimal resource allocation while maintaining resource fairness between the different consumers."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1
