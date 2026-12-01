@@ -1,0 +1,57 @@
+apiVersion: kubeopencode.io/v1alpha1
+kind: Registry
+metadata:
+  name: cncf-landscape-registry
+  namespace: kubeopencode
+  labels:
+    app.kubernetes.io/part-of: cncf-landscape-a-to-z
+    app.kubernetes.io/component: registry
+spec:
+  checkInterval: 10m
+
+  images:
+    - name: opencode
+      image: "ghcr.io/xnok/kubeopencode-agent-opencode:latest"
+      metadata:
+        description: "OpenCode 2.x AI coding agent and RTK CLI init container (injects /tools/opencode and /tools/rtk)"
+        category: agent
+        tags: [opencode, opencode-2x, rtk]
+        tools: [opencode, rtk]
+        maintainer: "xNok"
+    - name: devbox
+      image: "ghcr.io/xnok/kubeopencode-agent-devbox:latest"
+      metadata:
+        description: "General-purpose development environment with Go, Node, Python, RTK, and common CLI tools"
+        category: executor
+        tags: [general, multi-language, rtk]
+        tools: [git, make, curl, jq, yq, rtk, python, node, go]
+        baseImage: "debian:bookworm-slim"
+        maintainer: "xNok"
+    - name: attach
+      image: "ghcr.io/xnok/kubeopencode-agent-attach:latest"
+      metadata:
+        description: "Lightweight attach container for connecting Task Pods to live OpenCode 2.x Agent servers"
+        category: attach
+        tags: [opencode, attach]
+        tools: [opencode]
+        maintainer: "xNok"
+
+  skills:
+    - name: cncf-landscape-skills
+      git:
+        repository: "https://github.com/mekitmedia/cncf-landscape-a-to-z.git"
+        ref: main
+        path: .agents/skills/
+        names: [cncf-weekly-content, editorial-governance]
+      metadata:
+        description: "CNCF Landscape weekly research and editorial governance skills"
+        tags: [cncf, content, editorial-governance]
+
+  plugins:
+    - name: rtk-token-optimizer
+      plugin:
+        name: "opencode-rtk-plugin@^0.1.10"
+        target: server
+      metadata:
+        description: "Routes shell commands through rtk (Rust Token Killer) to cut LLM token usage by 60-90%"
+        tags: [rtk, token-optimization, hooks]
