@@ -7,12 +7,46 @@ description: The Open Source control plane for self-managed, BYOC, and on-prem d
 homepage_url: https://distr.sh/
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Distr
 repo_url: https://github.com/distr-sh/distr
-status: in_progress
+status: completed
 title: Distr
 ---
 
 
-Research for Distr is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Distr is an open-source platform designed for software vendors to distribute, license, and manage self-hosted and air-gapped on-premise deployments.
+
+
+
+## Key Features
+
+
+- Standardized delivery and update engine for self-hosted software distributions.
+
+- Support for Docker Compose quick-starts alongside enterprise Helm and air-gapped packages.
+
+- Centralized customer instance licensing, telemetry, and automated update management.
+
+
+
+
+## Use Cases
+
+Vendor delivery of on-premise enterprise software to customer-managed Kubernetes clusters and VMs.
+
+
+
+
+
+## Recent Updates
+
+Recent v4.10 releases bring enhanced air-gapped bundle packaging and customer licensing audit logs.
+
+
+
+
+

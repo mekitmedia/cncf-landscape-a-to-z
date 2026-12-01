@@ -249,10 +249,10 @@ items:
   Volcano:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-01T22:15:00Z'
+        completed_at: '2026-12-01T22:15:00Z'
+        output_file: data/weeks/21-V/research/volcano.yaml
         error_message: null
         retry_count: 0
         agent: researcher

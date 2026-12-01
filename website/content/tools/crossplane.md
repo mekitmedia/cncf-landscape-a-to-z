@@ -9,12 +9,66 @@ description: Crossplane is the cloud native control plane framework that allows 
 homepage_url: https://crossplane.io/
 layout: single
 letter: C
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Crossplane
 repo_url: https://github.com/crossplane/crossplane
-status: in_progress
+status: completed
 title: Crossplane
 ---
 
 
-Research for Crossplane is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Crossplane is an open-source CNCF Graduated control plane framework that transforms Kubernetes into a universal cloud infrastructure orchestrator.
+
+
+
+## Key Features
+
+
+- Compositions and Composite Resource Definitions (XRDs) creating custom self-service cloud infrastructure APIs.
+
+- Extensible Provider ecosystem managing resources across AWS, GCP, Azure, GitHub, and bare-metal providers.
+
+- Continuous reconciliation ensuring cloud infrastructure matches desired GitOps state and automatically fixing drift.
+
+- Crossplane Functions providing programmable composition pipelines using Go, Python, or KCL.
+
+
+
+
+## Use Cases
+
+Building Internal Developer Platforms (IDPs), replacing static Terraform runs with active Kubernetes reconciliation, and GitOps multi-cloud provisioning.
+
+
+
+{{< callout title="Getting Started" type="code" >}}
+Install Crossplane via Helm with helm install crossplane --namespace crossplane-system crossplane-stable/crossplane, then install your cloud Provider.
+{{< /callout >}}
+
+
+
+## Recent Updates
+
+Crossplane 1.16+ releases bring stable Composition Functions, improved provider memory footprints, and enhanced validation CLI tools.
+
+
+
+{{< callout title="Did You Know?" type="info" >}}
+Crossplane allows developers to request a database using a simple Custom Resource like 'kind: PostgreSQLInstance' without knowing whether it is running on AWS RDS, GCP CloudSQL, or on-prem.
+{{< /callout >}}
+
+
+
+## Related Tools
+
+
+- [Terraform](/tools/terraform/)
+
+- [OpenTofu](/tools/opentofu/)
+
+- [Backstage](/tools/backstage/)
+
+

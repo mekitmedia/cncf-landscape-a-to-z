@@ -9,12 +9,28 @@ description: Welkin is a security-hardened Kubernetes distribution. It is design
 homepage_url: https://elastisys.io/welkin
 layout: single
 letter: E
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Elastisys Welkin® based on Kubespray
 repo_url: https://github.com/elastisys/welkin
-status: in_progress
+status: completed
 title: Elastisys Welkin® based on Kubespray
 ---
 
 
-Research for Elastisys Welkin® based on Kubespray is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Welkin is a security-hardened Kubernetes distribution. It is designed to meet the tough demands on security and compliance of regulated industries. The distribution includes logging, monitoring, single-sign-on integration with common identity providers, vulnerability scanning, intrusion detection, strict security hardening of the entire platform, and additional safeguards.
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,39 @@
+project_name: "NeMo Guardrails"
+homepage_url: "https://docs.nvidia.com/nemo/guardrails/"
+repo_url: "https://github.com/NVIDIA-NeMo/Guardrails"
+docs_url: "https://docs.nvidia.com/nemo/guardrails/latest/about-nemo-guardrails-library/overview"
+cncf_status: "non-cncf"
+latest_release:
+  version: "v0.25.0"
+  date: "2026-11-19"
+  release_notes_url: "https://github.com/NVIDIA-NeMo/Guardrails/releases/tag/v0.25.0"
+summary: "NVIDIA NeMo Guardrails is an Apache 2.0 open-source library and server for applying programmable safety and security controls—including input, output, RAG, and tool-calling rails—to LLM and agentic applications."
+key_features:
+  - "Two deployment architectures: Check Mode (`check_async()`, `POST /v1/checks`, or hooks server) and Proxy Mode (`/v1/chat/completions` gateway)."
+  - "Tool-calling rails (`RailType.TOOL_CALL` and `RailType.TOOL_RESULT`) to validate agent tool names, argument schemas, and returned results."
+  - "Composable policy definitions combining low-latency local regex and CEL rules with model-backed jailbreak, injection, PII, and fact-checking detectors."
+  - "Model-agnostic support across local detectors and hosted inference endpoints."
+recent_updates: "Latest release v0.25.0 was published on November 19, 2026, introducing the `Guardrails` class and deprecating `LLMRails` (planned removal no earlier than 0.27.0)."
+use_cases: "Enforcing tool-call policies for AI coding assistants and agents, filtering PII and verifying grounded answers in RAG pipelines, and guarding conversational LLM traffic."
+ecosystem_perspectives:
+  strengths: "Supports both non-intrusive policy checks (`check_async()`) and full proxy mode with deterministic CEL rules alongside safety models."
+  considerations: "Requires Python 3.11-3.13; model-backed guardrail checks add latency depending on configured detectors and inference services."
+  community_discussions:
+    - "NVIDIA NeMo Guardrails v0.25.0 migration from LLMRails to Guardrails"
+interesting_facts: "Includes an IORails engine capable of validating tool-call arguments with CEL expressions without requiring an external LLM or API key."
+get_started: "Install via pip: `pip install nemoguardrails` (or `pip install \"nemoguardrails[cel]\"` for CEL tool-call validation)."
+related_tools:
+  - "LLM Guard"
+  - "Agentgateway"
+sources:
+  - id: "src_github_readme"
+    title: "NeMo Guardrails GitHub README"
+    url: "https://github.com/NVIDIA-NeMo/Guardrails"
+    source_type: "github_readme"
+    quotes:
+      - "NeMo Guardrails is an open-source library for applying programmable safety and security controls to LLM and agentic applications."
+      - "You use the NeMo Guardrails library to declare what each agent may do in a policy, combining low-latency local rules with model-backed checks for jailbreaks, injected instructions, and unsafe tool calls."
+      - "The library is Apache 2.0 licensed."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

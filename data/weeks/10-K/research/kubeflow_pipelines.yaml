@@ -1,0 +1,40 @@
+project_name: "Kubeflow Pipelines"
+homepage_url: "https://www.kubeflow.org/docs/components/pipelines/v1/introduction/"
+repo_url: "https://github.com/kubeflow/pipelines"
+docs_url: "https://kubeflow-pipelines.readthedocs.io/en/stable/"
+cncf_status: "non-cncf"
+latest_release:
+  version: "2.18.2"
+  date: "2026-11-23"
+  release_notes_url: "https://github.com/kubeflow/pipelines/releases/tag/2.18.2"
+summary: "Kubeflow Pipelines is a platform and Python SDK for building, orchestrating, and reusing portable end-to-end machine learning workflows on Kubernetes."
+key_features:
+  - "End-to-end ML workflow orchestration backed by the Argo Emissary executor on Kubernetes."
+  - "Reusable pipeline components and templates enabling rapid composition of ML workflows."
+  - "Python SDK (`kfp`) and REST API for authoring pipelines and tracking experiments and trials."
+  - "Flexible deployment as part of the full Kubeflow Platform or as a standalone Kubernetes service."
+recent_updates: "Latest release 2.18.2 was published on November 23, 2026. The main branch is preparing KFP 3.0 compatibility with Argo Workflows v4.0 and v4.1 and MySQL v8."
+use_cases: "Orchestrating reproducible data ingestion, model training, evaluation, and deployment pipelines on Kubernetes."
+ecosystem_perspectives:
+  strengths: "Mature, widely adopted Python SDK (`kfp`) with strong component reusability and standalone deployment support."
+  considerations: "Relies on Argo Workflows under the hood; operators upgrading toward KFP 3.0 must upgrade their Argo Workflows controller to supported 4.x releases."
+  community_discussions:
+    - "KFP 3.0 compatibility and Argo Workflows 4.x migration tracking (kubeflow/pipelines#14139)"
+interesting_facts: "Kubeflow Pipelines uses Argo Workflows by default under the hood to orchestrate Kubernetes resources."
+get_started: "Install the Kubeflow Pipelines SDK with `pip install kfp` and deploy KFP either standalone or via the Kubeflow Platform installation guide."
+related_tools:
+  - "Kubeflow"
+  - "Kubeflow Training Operator"
+  - "KServe"
+sources:
+  - id: "src_github_readme"
+    title: "Kubeflow Pipelines GitHub README"
+    url: "https://github.com/kubeflow/pipelines"
+    source_type: "github_readme"
+    quotes:
+      - "End to end orchestration: enabling and simplifying the orchestration of end to end machine learning pipelines"
+      - "Easy experimentation: making it easy for you to try numerous ideas and techniques, and manage your various trials/experiments."
+      - "Easy re-use: enabling you to re-use components and pipelines to quickly cobble together end to end solutions, without having to re-build each time."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1
