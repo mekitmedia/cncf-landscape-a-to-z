@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository uses **[KubeOpenCode](https://github.com/kubeopencode/kubeopencode)** to run autonomous AI coding agents inside Kubernetes. The system is declarative, Kubernetes-native (`apiVersion: kubeopencode.io/v1alpha1`), and managed via GitOps building blocks.
+This repository uses **[xNok/kubeopencode](https://github.com/xNok/kubeopencode)** (an OpenCode 2.x-compatible fork of KubeOpenCode with `rtk` bundled in agent images) to run autonomous AI coding agents inside Kubernetes. The system is declarative, Kubernetes-native (`apiVersion: kubeopencode.io/v1alpha1`), and managed via GitOps building blocks.
 
 Rather than configuring individual agents or scheduled GitHub Actions from scratch, configuration is centralized in an **AgentTemplate** and orchestrated through **CronTasks**.
 
@@ -17,7 +17,8 @@ graph TD
     end
 
     subgraph KubeOpenCode["Kubernetes Cluster (KubeOpenCode Controller)"]
-        Template["AgentTemplate: cncf-landscape-base<br/>- Images (opencode, devbox, attach)<br/>- Git context sync (HotReload, 5m)<br/>- Secret mounts (GITHUB_TOKEN, GOOGLE_API_KEY)<br/>- OpenCode config (gemini-flash-lite-latest)"]
+        Registry["Registry: cncf-landscape-registry<br/>- Images (ghcr.io/xnok/* with rtk)<br/>- Skills (.agents/skills/)<br/>- Plugin (opencode-rtk-plugin@^0.1.10)"]
+        Template["AgentTemplate: cncf-landscape-base<br/>- Images (ghcr.io/xnok/* opencode, devbox, attach)<br/>- Plugin (opencode-rtk-plugin@^0.1.10)<br/>- Git context sync (HotReload, 5m)<br/>- Secret mounts (GITHUB_TOKEN, GOOGLE_API_KEY)<br/>- OpenCode config (gemini-flash-lite-latest)"]
         Agent["Agent: cncf-landscape-agent<br/>- templateRef: cncf-landscape-base<br/>- Standby idleTimeout: 30m"]
         
         Cron1["CronTask: daily research roulette<br/>(23 0 * * *)"]
@@ -25,6 +26,7 @@ graph TD
         Cron3["CronTask: weekly palette UI check<br/>(0 9 * * 4)"]
         Cron4["CronTask: weekly engineering maintenance<br/>(0 9 * * 6)"]
 
+        Registry -.->|catalogs assets| Template
         Template --> Agent
         Cron1 --> Agent
         Cron2 --> Agent
@@ -40,6 +42,7 @@ graph TD
 ```
 .kubeopencode/
 ├── kustomization.yaml                               # Component kustomization aggregating all resources
+├── registry.yaml                                    # Asset catalog (images, skills, rtk-token-optimizer plugin)
 ├── agent-template.yaml                              # Shared base template for the CNCF Landscape project
 ├── agents.yaml                                      # Persistent or live agent definitions
 ├── crontask-project-research.yaml                   # CNCF Landscape project research task (daily)
@@ -124,6 +127,68 @@ kubectl patch crontask cncf-project-research -n kubeopencode --type merge -p '{"
 # Resume a CronTask
 kubectl patch crontask cncf-project-research -n kubeopencode --type merge -p '{"spec":{"suspend":false}}'
 ```
+
+---
+
+## Controller Upgrade, Asset Registry & RTK Token Optimization
+
+### 1. Cluster Controller & Helm Chart Prerequisite (Flux GitOps Repo)
+
+Because the `Registry` CRD, OpenCode 2.x protocol support, and bundled `rtk` agent images require **KubeOpenCode `v0.2.0`+** from [`xNok/kubeopencode`](https://github.com/xNok/kubeopencode), ensure your cluster's Flux management repository upgrades the `kubeopencode` Helm release and CRDs before reconciling `.kubeopencode/`:
+
+> [!IMPORTANT]
+> The `xNok/kubeopencode` Helm chart (`0.2.0`) still defaults `controller.image.repository` and `server.image.repository` to `ghcr.io/kubeopencode/kubeopencode` in its `values.yaml`. Override both `controller.image` and `server.image` explicitly in your `HelmRelease`, and set `install.crds` / `upgrade.crds` to `CreateReplace` so the `Registry` CRD and `v0.2.0` schemas are applied.
+
+```yaml
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: kubeopencode
+  namespace: flux-system
+spec:
+  type: oci
+  interval: 10m
+  url: oci://ghcr.io/xnok/helm-charts
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kubeopencode
+  namespace: flux-system
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: kubeopencode
+      version: 0.2.0
+      sourceRef:
+        kind: HelmRepository
+        name: kubeopencode
+        namespace: flux-system
+  targetNamespace: kubeopencode-system
+  install:
+    crds: CreateReplace
+  upgrade:
+    crds: CreateReplace
+  values:
+    controller:
+      image:
+        repository: ghcr.io/xnok/kubeopencode
+        tag: v0.2.0
+    server:
+      image:
+        repository: ghcr.io/xnok/kubeopencode
+        tag: v0.2.0
+```
+
+### 2. Asset Registry (`registry.yaml`)
+
+`.kubeopencode/registry.yaml` defines a `kubeopencode.io/v1alpha1` `Registry` (`cncf-landscape-registry`) that catalogs:
+- **Images**: `ghcr.io/xnok/kubeopencode-agent-opencode:latest`, `ghcr.io/xnok/kubeopencode-agent-devbox:latest` (both pre-bundled with `rtk`), and `ghcr.io/xnok/kubeopencode-agent-attach:latest`.
+- **Skills**: `.agents/skills/` (`cncf-weekly-content`, `editorial-governance`).
+- **Plugins**: `rtk-token-optimizer` (`opencode-rtk-plugin@^0.1.10`, `target: server`).
+
+The KubeOpenCode Registry controller continuously checks that these container images, Git skill sources, and npm plugin packages are reachable and surfaces them in the UI. Because `Registry` is currently a catalog and discovery CRD (there is no `registryRef` field on `AgentTemplate` yet), `cncf-landscape-base` in `.kubeopencode/agent-template.yaml` also declares `spec.plugins` explicitly so OpenCode activates `opencode-rtk-plugin@^0.1.10` at runtime.
 
 ---
 
