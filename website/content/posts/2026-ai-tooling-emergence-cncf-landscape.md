@@ -2,7 +2,6 @@
 title: "The Emergence of AI Tooling in the CNCF Landscape: Mapping the Cloud-Native AI Stack"
 date: 2026-12-15T09:00:00Z
 draft: true
-letter: "AI"
 tags:
   - "ai"
   - "ai-agents"
