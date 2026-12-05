@@ -1,5 +1,16 @@
 # Data Update Changelog
 
+## [2026-12-05] Data Update
+
+### 🗑️ Removed Tools
+
+- **Hexa**
+- **Kuberay**
+- **Nivida NeMo**
+- **QBO**
+- **Rancher Kubernetes Engine (RKE)**
+- **Stacklock Minder**
+
 ## [2026-11-30] Data Update
 
 ### 🚀 Added Tools
