@@ -12,6 +12,7 @@ tags:
   - "wasm"
   - "observability"
   - "iot"
+  - "newsletter"
 image: "/images/posts/2027-E.jpg"
 image_alt: "Cruising through the 'E's: Service Proxies, API Gateways, and Wasm Runtimes"
 ---

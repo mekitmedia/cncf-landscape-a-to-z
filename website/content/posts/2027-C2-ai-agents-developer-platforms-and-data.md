@@ -4,6 +4,8 @@ date: 2027-02-08T09:00:00Z
 draft: true
 letter: "C"
 week: 6
+tags:
+  - "newsletter"
 ---
 
 Welcome to the sixth installment of our 52-week cloud-native voyage! Over the course of 2027, we are methodically exploring the vast Cloud Native Computing Foundation (CNCF) Landscape—from **A to Z**.

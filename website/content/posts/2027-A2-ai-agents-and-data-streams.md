@@ -4,6 +4,8 @@ date: 2027-01-11T09:00:00Z
 draft: true
 letter: "A"
 week: 2
+tags:
+  - "newsletter"
 ---
 
 Welcome back to Week 2 of our 52-week cloud-native journey! In [Part 1](/posts/2027-a1-cloud-platforms-and-security/), we explored 33 foundational infrastructure projects covering GitOps, Kubernetes orchestration, networking, and zero-trust security.

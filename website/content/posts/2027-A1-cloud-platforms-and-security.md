@@ -4,6 +4,8 @@ date: 2027-01-04T09:00:00Z
 draft: true
 letter: "A"
 week: 1
+tags:
+  - "newsletter"
 ---
 
 Welcome to the official launch of our 52-week cloud-native voyage! Over the next 365 days, we are methodically exploring the vast Cloud Native Computing Foundation (CNCF) Landscape—from **A to Z**, dedicating two focused weeks to each letter.
