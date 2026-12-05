@@ -67,6 +67,7 @@ Runtime:
   Cloud Native Storage: runtime_cloud_native_storage
   Container Runtime: runtime_container_runtime
 Serverless:
+  Embedded Functions: serverless_embedded_functions
   Framework: serverless_framework
   Hosted Platform: serverless_hosted_platform
   Installable Platform: serverless_installable_platform

@@ -259,14 +259,112 @@ def get_landscape_by_letter(landscape: list) -> dict:
 
     return index
 
+def _parse_frontmatter(md_path: Path) -> dict:
+    """Parse YAML frontmatter from a Markdown file; return empty dict if absent or invalid."""
+    try:
+        text = md_path.read_text(encoding="utf-8")
+        if not text.startswith("---"):
+            return {}
+        parts = text.split("---", 2)
+        if len(parts) < 3:
+            return {}
+        data = yaml.safe_load(parts[1])
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _scan_blog_post_statuses(posts_dir: Path) -> dict:
+    """Derive per-letter blog post status ('completed' or 'in_progress') from Hugo posts."""
+    statuses: dict[str, str] = {}
+    if not posts_dir.exists():
+        return statuses
+
+    for post_path in sorted(posts_dir.glob("*.md")):
+        if post_path.name == "_index.md":
+            continue
+        fm = _parse_frontmatter(post_path)
+        raw_letter = fm.get("letter")
+        if raw_letter is False:
+            letter = "N"
+        elif raw_letter is True:
+            letter = "Y"
+        elif isinstance(raw_letter, str):
+            letter = raw_letter.strip().upper()
+        else:
+            continue
+
+        if len(letter) != 1 or not ("A" <= letter <= "Z"):
+            continue
+
+        is_published = fm.get("draft") is False
+        if is_published:
+            statuses[letter] = "completed"
+        elif letter not in statuses:
+            statuses[letter] = "in_progress"
+
+    return statuses
+
+
+def _item_slug_candidates(name: str) -> tuple:
+    """Return possible sanitized filename slugs for a project name."""
+    from src.tracker.lifecycle import sanitize_for_filename
+
+    s1 = sanitize_for_filename(name)
+    s2 = (
+        name.lower()
+        .replace(" ", "_")
+        .replace("&", "and")
+        .replace("/", "_")
+        .replace(".", "_")
+        .replace(",", "")
+    )
+    return (s1,) if s1 == s2 else (s1, s2)
+
+
+def _is_tool_content_completed(tools_dir: Path, slugs: tuple) -> bool:
+    """Return True if a Hugo tool page exists and is past the initial placeholder stage."""
+    if not tools_dir.exists():
+        return False
+    for slug in slugs:
+        tool_path = tools_dir / f"{slug}.md"
+        if not tool_path.exists():
+            continue
+        fm = _parse_frontmatter(tool_path)
+        if fm.get("status") == "completed" or fm.get("lifecycle_stage") in (
+            "first_pass",
+            "tech_writing",
+            "approved",
+        ):
+            return True
+    return False
+
+
+def _empty_letter_progress(letter: str, index: int, period_str: str, bp_status: str = "pending") -> dict:
+    """Return zeroed progress metrics for a week letter without tracker items."""
+    return {
+        'letter': letter,
+        'week_index': index,
+        'period_weeks': period_str,
+        'total_items': 0,
+        'research_completed': 0,
+        'content_completed': 0,
+        'blog_post_status': bp_status,
+        'completed_tasks': 0,
+        'total_tasks': 0,
+        'completion_percentage': 0.0,
+    }
+
+
 def get_workflow_stats(landscape: list, config=None) -> dict:
     """
     Returns aggregated statistics about tools, CNCF statuses, categories,
-    and A-Z research/workflow progress.
+    and A-Z research/workflow progress derived from repository artifacts.
     """
     logger.info("Gathering workflow statistics...")
     from src.tracker import get_tracker
 
+    cfg = config if config is not None else load_config()
     status_counts = get_stats_by_status(landscape)
 
     # Category tool counts
@@ -283,7 +381,8 @@ def get_workflow_stats(landscape: list, config=None) -> dict:
         if cat_tools > 0:
             category_counts[cat_name] = cat_tools
 
-    tracker = get_tracker(config=config)
+    tracker = get_tracker(config=cfg)
+    disk_blog_statuses = _scan_blog_post_statuses(cfg.hugo_posts_dir)
     letter_progress = []
     overall_completed = 0
     overall_total = 0
@@ -295,63 +394,76 @@ def get_workflow_stats(landscape: list, config=None) -> dict:
         week_start = index * 2 + 1
         week_end = index * 2 + 2
         period_str = f"Weeks {week_start}-{week_end}"
+        week_id = f"{index:02d}-{letter}"
+        research_dir = cfg.weeks_dir / week_id / "research"
+        disk_bp_status = disk_blog_statuses.get(letter)
 
         if tracker.tracker_exists(letter):
             try:
                 t = tracker.load_tracker(letter)
-                items = [item for item in t.items.values() if not item.removed]
-                res_done = sum(1 for item in items if item.get('research') and item['research'].status == 'completed')
-                content_done = sum(1 for item in items if item.get('content') and item['content'].status == 'completed')
+                active_items = [
+                    (name, item) for name, item in t.items.items() if not item.removed
+                ]
+                res_done = 0
+                content_done = 0
+                for name, item in active_items:
+                    slugs = _item_slug_candidates(name)
+                    has_research_file = research_dir.exists() and any(
+                        (research_dir / f"{slug}.yaml").exists() for slug in slugs
+                    )
+                    if has_research_file or (
+                        item.get('research') and item['research'].status == 'completed'
+                    ):
+                        res_done += 1
+                    if _is_tool_content_completed(cfg.hugo_tools_dir, slugs) or (
+                        item.get('content') and item['content'].status == 'completed'
+                    ):
+                        content_done += 1
 
-                bp_status = 'pending'
-                if t.week_tasks and t.week_tasks.tasks.get('blog_post'):
-                    bp_status = t.week_tasks.tasks['blog_post'].status
+                bp_status = disk_bp_status
+                if bp_status is None:
+                    bp_status = 'pending'
+                    if t.week_tasks and t.week_tasks.tasks.get('blog_post'):
+                        bp_status = t.week_tasks.tasks['blog_post'].status
                 if bp_status == 'completed':
                     completed_blog_posts += 1
 
-                prog = tracker.get_progress(letter)
-                overall_completed += prog.completed
-                overall_total += prog.total
+                item_count = len(active_items)
+                completed_tasks = res_done + content_done + (1 if bp_status == 'completed' else 0)
+                total_tasks = 2 * item_count + (1 if item_count > 0 else 0)
+                completion_pct = (
+                    round((completed_tasks / total_tasks) * 100, 1) if total_tasks > 0 else 0.0
+                )
+                overall_completed += completed_tasks
+                overall_total += total_tasks
 
                 letter_progress.append({
                     'letter': letter,
                     'week_index': index,
                     'period_weeks': period_str,
-                    'total_items': len(items),
+                    'total_items': item_count,
                     'research_completed': res_done,
                     'content_completed': content_done,
                     'blog_post_status': bp_status,
-                    'completed_tasks': prog.completed,
-                    'total_tasks': prog.total,
-                    'completion_percentage': round(prog.completion_percentage, 1)
+                    'completed_tasks': completed_tasks,
+                    'total_tasks': total_tasks,
+                    'completion_percentage': completion_pct,
                 })
             except Exception as e:
                 logger.warning(f"Could not load tracker stats for letter {letter}: {e}")
-                letter_progress.append({
-                    'letter': letter,
-                    'week_index': index,
-                    'period_weeks': period_str,
-                    'total_items': 0,
-                    'research_completed': 0,
-                    'content_completed': 0,
-                    'blog_post_status': 'pending',
-                    'completed_tasks': 0,
-                    'total_tasks': 0,
-                    'completion_percentage': 0.0
-                })
+                bp_status = disk_bp_status or 'pending'
+                if bp_status == 'completed':
+                    completed_blog_posts += 1
+                letter_progress.append(
+                    _empty_letter_progress(letter, index, period_str, bp_status=bp_status)
+                )
         else:
-            letter_progress.append({
-                'letter': letter,
-                'week_index': index,
-                'period_weeks': period_str,
-                'total_items': 0,
-                'research_completed': 0,
-                'content_completed': 0,
-                'blog_post_status': 'pending',
-                'completed_tasks': 0,
-                'total_tasks': 0,
-                'completion_percentage': 0.0
-            })
+            bp_status = disk_bp_status or 'pending'
+            if bp_status == 'completed':
+                completed_blog_posts += 1
+            letter_progress.append(
+                _empty_letter_progress(letter, index, period_str, bp_status=bp_status)
+            )
 
     overall_pct = round((overall_completed / overall_total * 100), 1) if overall_total > 0 else 0.0
 

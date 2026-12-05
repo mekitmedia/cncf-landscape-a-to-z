@@ -7,12 +7,46 @@ description: Delivers efficient, stable, and secure data distribution and accele
 homepage_url: https://d7y.io/
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Dragonfly
 repo_url: https://github.com/dragonflyoss/dragonfly
-status: in_progress
+status: completed
 title: Dragonfly
 ---
 
 
-Research for Dragonfly is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Dragonfly is a CNCF graduated peer-to-peer (P2P) image and file distribution system that eliminates registry bottlenecks across massive Kubernetes clusters.
+
+
+
+## Key Features
+
+
+- P2P-powered distribution eliminating bandwidth saturation on central image registries.
+
+- Non-invasive proxy mode compatible with standard container runtimes (containerd, CRI-O).
+
+- Nydus image acceleration support for instant OCI container startup without pulling entire images.
+
+
+
+
+## Use Cases
+
+Accelerating container image distribution in massive multi-thousand node clusters and distributed edge fleets.
+
+
+
+
+
+## Recent Updates
+
+Recent v2.5 releases bring optimized chunk scheduling algorithms and enhanced enterprise peer security.
+
+
+
+
+

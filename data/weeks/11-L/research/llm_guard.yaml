@@ -1,0 +1,38 @@
+project_name: "LLM Guard"
+homepage_url: "https://protectai.github.io/llm-guard/"
+repo_url: "https://github.com/protectai/llm-guard"
+docs_url: "https://protectai.github.io/llm-guard/"
+cncf_status: "non-cncf"
+latest_release:
+  version: "v0.3.16"
+  date: "tag-only"
+  release_notes_url: "https://github.com/protectai/llm-guard/tags"
+summary: "LLM Guard by Protect AI is an open-source security toolkit providing input and output scanners for LLM sanitization, PII/secrets detection, harmful language filtering, and prompt injection defense; the repository is now archived."
+key_features:
+  - "Prompt scanners including Anonymize, PromptInjection, Secrets, BanTopics, BanCode, Language, TokenLimit, and Toxicity."
+  - "Output scanners including Deanonymize, FactualConsistency, MaliciousURLs, Sensitive, Bias, JSON validation, and Relevance."
+  - "Deployable either as a Python library (`pip install llm-guard`) or as a standalone REST API service."
+recent_updates: "The protectai/llm-guard repository (latest tag v0.3.16) has been archived and is no longer under active development or maintained."
+use_cases: "Input/output sanitization, PII anonymization, secret redaction, and prompt injection filtering for LLM applications (legacy deployments)."
+ecosystem_perspectives:
+  strengths: "Offered a comprehensive, MIT-licensed catalog of modular input and output scanners ready for Python or API deployment."
+  considerations: "The upstream repository and associated Protect AI Hugging Face models are archived and unmaintained; teams should evaluate active alternatives like NeMo Guardrails or gateway-level guardrails."
+  community_discussions:
+    - "Protect AI MLSecOps Slack community"
+interesting_facts: "Released under the MIT license and paired with a Hugging Face playground and downloadable scanner models."
+get_started: "Archived project; historical installation used `pip install llm-guard` (requires Python 3.9+)."
+related_tools:
+  - "NeMo Guardrails"
+  - "Agentgateway"
+sources:
+  - id: "src_github_readme"
+    title: "LLM Guard GitHub README"
+    url: "https://github.com/protectai/llm-guard"
+    source_type: "github_readme"
+    quotes:
+      - "By offering sanitization, detection of harmful language, prevention of data leakage, and resistance against prompt injection attacks, LLM-Guard ensures that your interactions with LLMs remain safe and secure."
+      - "LLM Guard is designed for easy integration and deployment in production environments."
+      - "LLM Guard is an open source solution."
+editorial_lock: false
+last_researched_at: "2026-12-01T22:15:00Z"
+research_version: 1

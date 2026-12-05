@@ -6,12 +6,46 @@ description: Stands up a three-VM Kubernetes development cluster on the desktop 
 homepage_url: https://github.com/aceeric/desktop-kubernetes
 layout: single
 letter: D
-lifecycle_stage: initial
+lifecycle_stage: first_pass
 project_name: Desktop Kubernetes
 repo_url: https://github.com/aceeric/desktop-kubernetes
-status: in_progress
+status: completed
 title: Desktop Kubernetes
 ---
 
 
-Research for Desktop Kubernetes is currently in progress. Stay tuned for updates!
+
+## Overview
+
+Desktop Kubernetes is a Linux Bash CLI utility that provisions production-compatible multi-node Kubernetes clusters locally using KVM or VirtualBox.
+
+
+
+## Key Features
+
+
+- CLI-based provisioning of multi-node Kubernetes clusters on Linux desktops.
+
+- Uses KVM or VirtualBox hypervisors with enterprise Linux guests (Alma, CentOS, Rocky).
+
+- Creates 100% production-compatible testing and development environments locally.
+
+
+
+
+## Use Cases
+
+Local multi-node Kubernetes development without cloud costs or remote cluster dependencies.
+
+
+
+
+
+## Recent Updates
+
+Added updated Kubernetes 1.30+ cluster definitions and automated CNI network setup.
+
+
+
+
+

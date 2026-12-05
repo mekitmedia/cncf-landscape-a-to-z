@@ -116,6 +116,9 @@ jobs:
       - name: Generate tool pages from research
         run: uv run python -m src.pipeline.tool_pages
 
+      - name: Refresh workflow stats from repository state
+        run: uv run python -m src.pipeline.stats
+
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:

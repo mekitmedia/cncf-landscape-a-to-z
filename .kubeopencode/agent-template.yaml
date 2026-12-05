@@ -7,10 +7,10 @@ metadata:
     app.kubernetes.io/part-of: cncf-landscape-a-to-z
     app.kubernetes.io/component: agent-template
 spec:
-  # OpenCode container images
-  agentImage: ghcr.io/kubeopencode/kubeopencode-agent-opencode:latest
-  executorImage: ghcr.io/kubeopencode/kubeopencode-agent-devbox:latest
-  attachImage: ghcr.io/kubeopencode/kubeopencode-agent-attach:latest
+  # OpenCode container images (xNok/kubeopencode fork: OpenCode 2.x + bundled rtk)
+  agentImage: ghcr.io/xnok/kubeopencode-agent-opencode:latest
+  executorImage: ghcr.io/xnok/kubeopencode-agent-devbox:latest
+  attachImage: ghcr.io/xnok/kubeopencode-agent-attach:latest
 
   workspaceDir: /workspace
   serviceAccountName: kubeopencode-agent
@@ -28,19 +28,10 @@ spec:
           policy: HotReload
       mountPath: .
 
-  # Credentials (mounted from Kubernetes Secrets)
-  credentials:
-    - name: github-token
-      secretRef:
-        name: github-creds
-        key: token
-      env: GITHUB_TOKEN
-    - name: google-api-key
-      secretRef:
-        name: google-creds
-        key: api-key
-      env: GOOGLE_API_KEY
-
+  # OpenCode plugins (rtk binary is pre-installed in ghcr.io/xnok images)
+  plugins:
+    - name: "opencode-rtk-plugin@^0.1.10"
+      target: server
   # OpenCode LLM configuration
   config:
     $schema: https://opencode.ai/config.json

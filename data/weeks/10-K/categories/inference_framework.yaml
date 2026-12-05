@@ -2,14 +2,14 @@
     for Scalable, Multi-Framework Deployment on Kubernetes
   featured: true
   homepage_url: https://kserve.github.io/website/
-  logo: ./k-serve-color.svg
+  logo: k-serve-color.svg
   name: KServe
   project: incubating
   repo_url: https://github.com/kserve/kserve
 - description: Kubernetes AI Toolchain Operator (KAITO) simplifies LLM inference,
     tuning, and RAG workloads on Kubernetes.
   featured: true
-  homepage_url: https://kaito-project.netlify.app/
+  homepage_url: https://kaito-project.github.io/kaito/docs/
   logo: kaito.svg
   name: KAITO
   project: sandbox

@@ -69,7 +69,7 @@ class WeekTracker(BaseModel):
     week_tasks: WeekTasks = Field(default_factory=WeekTasks, description="Week-level tasks")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="Additional metadata")
     
-    model_config = ConfigDict(use_enum_values=True)
+    model_config = ConfigDict(use_enum_values=True, extra="forbid")
 
 
 class TaskProgress(BaseModel):
