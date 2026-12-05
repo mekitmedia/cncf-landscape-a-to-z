@@ -67,35 +67,51 @@ test.describe('Navigation - New Routes', () => {
     expect(page.url()).toMatch(/\/posts\//);
   });
 
-  test('newsletter preview link in navigation is present and clickable', async ({ page }) => {
+  test('newsletter link in navigation is present and clickable', async ({ page }) => {
     await page.goto('/');
     
     // Check that Newsletter link exists in navigation
-    const newsletterLink = page.locator('nav a[href="/newsletter-preview/"]');
+    const newsletterLink = page.locator('nav a[href="/newsletter/"]');
     await expect(newsletterLink).toBeVisible();
     await expect(newsletterLink).toHaveText('Newsletter');
   });
 
-  test('newsletter preview page loads correctly', async ({ page }) => {
-    await page.goto('/newsletter-preview/');
+  test('newsletter page loads correctly with Subscribe on Medium CTA', async ({ page }) => {
+    await page.goto('/newsletter/');
     
     // Check page loads
-    await expect(page).toHaveTitle(/Newsletter|Preview/i);
+    await expect(page).toHaveTitle(/Newsletter/i);
     
-    // Check for content
+    // Check for content and Subscribe on Medium CTA
     const body = await page.locator('body').textContent();
     expect(body).toBeTruthy();
+
+    const ctaLink = page.locator('a[href="https://medium.com/cncf-landscape-a-to-z/newsletter"]');
+    await expect(ctaLink).toBeVisible();
+    await expect(ctaLink).toContainText('Subscribe on Medium');
+    await expect(ctaLink).toHaveAttribute('target', '_blank');
+    await expect(ctaLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const archive = page.locator('#newsletter-archive');
+    await expect(archive).toBeVisible();
+    await expect(archive).toContainText('Published Issues');
   });
 
-  test('clicking newsletter link navigates to newsletter preview page', async ({ page }) => {
+  test('clicking newsletter link navigates to newsletter page', async ({ page }) => {
     await page.goto('/');
     
     // Click Newsletter link in navigation
-    await page.click('nav a[href="/newsletter-preview/"]');
+    await page.click('nav a[href="/newsletter/"]');
     
-    // Should navigate to /newsletter-preview/
-    await page.waitForURL(/\/newsletter-preview\//);
-    expect(page.url()).toMatch(/\/newsletter-preview\//);
+    // Should navigate to /newsletter/
+    await page.waitForURL(/\/newsletter\//);
+    expect(page.url()).toMatch(/\/newsletter\//);
+  });
+
+  test('newsletter-preview redirects to newsletter page', async ({ page }) => {
+    await page.goto('/newsletter-preview/');
+    await page.waitForURL(/\/newsletter\//);
+    expect(page.url()).toMatch(/\/newsletter\//);
   });
 
   test('my watchlist link in navigation is present and clickable', async ({ page }) => {
@@ -137,7 +153,7 @@ test.describe('Navigation - New Routes', () => {
     const blogLink = page.locator('nav a[href="/posts/"]');
     await expect(blogLink).toBeVisible();
     
-    const newsletterLink = page.locator('nav a[href="/newsletter-preview/"]');
+    const newsletterLink = page.locator('nav a[href="/newsletter/"]');
     await expect(newsletterLink).toBeVisible();
     
     const watchlistLink = page.locator('nav a[href="/watchlist-preview/"]');

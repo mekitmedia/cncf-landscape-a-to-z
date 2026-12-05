@@ -59,7 +59,7 @@
 
                 <div class="px-4">
                     <div class="flex items-center gap-4 mb-4 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                        <span class="text-blue-600">Article</span>
+                        <span class="text-blue-600">{{ if in .Params.tags "newsletter" }}Newsletter{{ else }}Article{{ end }}</span>
                         <div class="w-1 h-1 rounded-full bg-slate-300"></div>
                         <time>{{ .Date.Format "Jan 02, 2006" }}</time>
                     </div>
