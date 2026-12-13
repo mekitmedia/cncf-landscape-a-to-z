@@ -124,4 +124,19 @@ test.describe('Letter page - status filters', () => {
       await expect(otherCards.nth(i)).toBeHidden();
     }
   });
+
+  test('does not render empty category sections on letter pages', async ({ page }) => {
+    for (const path of ['/letters/y/', '/letters/a/']) {
+      await page.goto(path);
+
+      const sections = page.locator('.category-section');
+      const count = await sections.count();
+      expect(count).toBeGreaterThan(0);
+
+      for (let i = 0; i < count; i++) {
+        const cardCount = await sections.nth(i).locator('.project-card').count();
+        expect(cardCount).toBeGreaterThan(0);
+      }
+    }
+  });
 });
