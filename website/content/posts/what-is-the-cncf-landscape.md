@@ -3,7 +3,7 @@ title: "What Is the CNCF Landscape? How It Differs from the CNCF, Non-CNCF Tools
 date: 2026-12-07T22:45:00Z
 draft: false
 letter: "Meta"
-author: "CNCF Journey Team"
+author: "CNCF Landscape A-to-Z"
 description: "A comprehensive guide to the CNCF Landscape: how it differs from the CNCF itself, why non-CNCF open-source and commercial tools appear on it, how projects get listed, how to donate a project to the CNCF, and what Sandbox, Incubating, Graduated, and Archived stages mean."
 image: "/images/cncf-landscape-overview.jpg"
 image_alt: "Screenshot of the Cloud Native Interactive Landscape showing CNCF Graduated, Incubating, and non-CNCF projects"
