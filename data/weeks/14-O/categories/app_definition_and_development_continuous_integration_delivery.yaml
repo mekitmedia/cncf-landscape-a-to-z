@@ -7,16 +7,6 @@
   project: incubating
   repo_url: https://github.com/openkruise/kruise
 - crunchbase: https://www.crunchbase.com/organization/cloud-native-computing-foundation
-  description: A developer platform for Kubernetes that delivers higher-level abstractions
-    with a Backstage-powered portal, CI/CD, GitOps, and built-in observability.
-  featured: true
-  homepage_url: https://openchoreo.dev
-  logo: openchoreo.svg
-  name: OpenChoreo
-  project: sandbox
-  repo_url: https://github.com/openchoreo/openchoreo
-  twitter: https://x.com/openchoreo
-- crunchbase: https://www.crunchbase.com/organization/cloud-native-computing-foundation
   description: OpenGitOps is a set of open-source standards, best practices, and community-focused
     education to help organizations adopt a structured, standardized approach to implementing
     GitOps
@@ -27,6 +17,16 @@
   project: sandbox
   repo_url: https://github.com/open-gitops/project
   twitter: https://twitter.com/opengitops
+- crunchbase: https://www.crunchbase.com/organization/cloud-native-computing-foundation
+  description: OpenRiti is an open-source, self-hostable internal developer platform
+    to run your apps, infrastructure resources and AI agents on Kubernetes.
+  featured: true
+  homepage_url: https://openriti.dev
+  logo: openriti.svg
+  name: OpenRiti (formerly OpenChoreo)
+  project: sandbox
+  repo_url: https://github.com/openchoreo/openchoreo
+  twitter: https://x.com/openriti
 - crunchbase: https://www.crunchbase.com/organization/continuous-delivery-foundation-cdf
   featured: true
   homepage_url: https://ortelius.io/
