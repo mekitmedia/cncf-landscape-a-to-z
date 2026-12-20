@@ -37,10 +37,10 @@
                 </div>
                 <div>
                     {{/* Simplified countdown logic for static site */}}
-                    <div class="text-3xl font-mono font-bold text-slate-800" id="countdown">
-                        Calculating...
+                    <div class="text-3xl font-mono font-bold text-slate-800" id="countdown" data-unlock-at="{{ $current.nextRotationDate }}T00:00:00Z">
+                        0d 0h 0m 0s
                     </div>
-                    <div class="text-sm text-slate-400">Time remaining until '{{ $nextLetter }}' unlock</div>
+                    <div class="text-sm text-slate-400" id="countdown-status">Time remaining until '{{ $nextLetter }}' unlock</div>
                 </div>
             </div>
             <div class="space-y-4">

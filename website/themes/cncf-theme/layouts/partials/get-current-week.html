@@ -1,26 +1,9 @@
-{{/* 
-  Determines the current letter and 2-week period.
-  Prefers data/rotation.yaml (Monday-aligned ISO week state updated by the ETL),
-  falling back to the Jan-1 14-day block calculation when rotation.yaml is absent.
+{{/*
+  Determines the current letter and 2-week period from data/rotation.yaml
+  (Monday-aligned ISO week state updated by the ETL).
 */}}
 {{ $rotation := site.Data.rotation }}
-{{ if and $rotation $rotation.letter }}
-  {{ return (dict "index" (int $rotation.index) "letter" $rotation.letter "dataKey" $rotation.data_key "periodStartWeek" (int $rotation.period_start_week) "periodEndWeek" (int $rotation.period_end_week) "nextRotationDate" ($rotation.next_rotation_date | default "")) }}
-{{ else }}
-  {{ $now := now }}
-  {{ $dayOfYear := $now.YearDay }}
-  {{/* Index (0-25). Rotate every 2 weeks based on 14-day blocks in the year. */}}
-  {{ $indexRaw := div (sub $dayOfYear 1) 14 }}
-  {{ $index := cond (gt $indexRaw 25) 25 $indexRaw }}
-  {{ $alphabet := split "ABCDEFGHIJKLMNOPQRSTUVWXYZ" "" }}
-  {{ $letter := index $alphabet $index }}
-  {{ $dataKey := printf "%02d-%s" $index $letter }}
-
-  {{/* Calculate start and end weeks for the current 2-week period based on the 2-week index */}}
-  {{/* Each index represents a 2-week block: start week = index*2 + 1, end week = start week + 1 (clamped at 52) */}}
-  {{ $periodStartWeek := add (mul $index 2) 1 }}
-  {{ $periodEndWeekRaw := add $periodStartWeek 1 }}
-  {{ $periodEndWeek := cond (gt $periodEndWeekRaw 52) 52 $periodEndWeekRaw }}
-
-  {{ return (dict "index" $index "letter" $letter "dataKey" $dataKey "periodStartWeek" $periodStartWeek "periodEndWeek" $periodEndWeek "nextRotationDate" "") }}
+{{ if not (and $rotation $rotation.letter $rotation.next_rotation_date) }}
+  {{ errorf "data/rotation.yaml is missing required rotation fields" }}
 {{ end }}
+{{ return (dict "index" (int $rotation.index) "letter" $rotation.letter "dataKey" $rotation.data_key "periodStartWeek" (int $rotation.period_start_week) "periodEndWeek" (int $rotation.period_end_week) "nextRotationDate" $rotation.next_rotation_date) }}
