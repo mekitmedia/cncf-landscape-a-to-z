@@ -77,7 +77,7 @@ jobs:
     - name: Build workflow summary
       id: data-summary
       run: |
-        if git diff --quiet -- data/ website/content/letters/; then
+        if [ -z "$(git status --porcelain -- data/ website/content/letters/)" ]; then
           echo "has_changes=false" >> "$GITHUB_OUTPUT"
           echo "## Data update summary" >> "$GITHUB_STEP_SUMMARY"
           echo "No data or letter changes were detected." >> "$GITHUB_STEP_SUMMARY"
@@ -92,15 +92,36 @@ jobs:
         echo "- Trigger: \`${{ github.event_name }}\`" >> pr_body.md
         echo "" >> pr_body.md
 
-        # Append Changelog to PR Body and Summary if it exists
-        if [ -f data/changelog.md ]; then
-          cat data/changelog.md >> pr_body.md
-          cat data/changelog.md >> "$GITHUB_STEP_SUMMARY"
+        if [ -n "$(git status --porcelain -- data/rotation.yaml)" ] && [ -f data/rotation.yaml ]; then
+          ROTATION_LETTER=$(grep '^letter:' data/rotation.yaml | awk '{print $2}')
+          ROTATION_KEY=$(grep '^data_key:' data/rotation.yaml | awk '{print $2}')
+          ROTATION_START=$(grep '^period_start_week:' data/rotation.yaml | awk '{print $2}')
+          ROTATION_END=$(grep '^period_end_week:' data/rotation.yaml | awk '{print $2}')
+          {
+            echo "## 🔄 Bi-Weekly Letter Rotation"
+            echo ""
+            echo "- Active letter: **${ROTATION_LETTER}** (\`${ROTATION_KEY}\`, Weeks ${ROTATION_START}-${ROTATION_END})"
+            echo "- Merging this PR triggers the site build and deploys the rotated letter."
+            echo ""
+          } | tee -a pr_body.md >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        # Append only the latest changelog entry if data/changelog.md changed
+        if [ -n "$(git status --porcelain -- data/changelog.md)" ] && [ -f data/changelog.md ]; then
+          LATEST_CHANGELOG=$(awk '/^## \[/{if(++c==2) exit} c>=1' data/changelog.md)
+          if [ -n "$LATEST_CHANGELOG" ]; then
+            {
+              echo "# Data Update Changelog"
+              echo ""
+              echo "$LATEST_CHANGELOG"
+              echo ""
+            } | tee -a pr_body.md >> "$GITHUB_STEP_SUMMARY"
+          fi
         fi
 
         echo "## Data update summary" >> "$GITHUB_STEP_SUMMARY"
         echo "### Changed files" >> "$GITHUB_STEP_SUMMARY"
-        git diff --name-status -- data/ website/content/letters/ >> "$GITHUB_STEP_SUMMARY"
+        git status --short -- data/ website/content/letters/ >> "$GITHUB_STEP_SUMMARY"
         echo "" >> "$GITHUB_STEP_SUMMARY"
         echo "### Change stats" >> "$GITHUB_STEP_SUMMARY"
         git diff --stat -- data/ website/content/letters/ >> "$GITHUB_STEP_SUMMARY"

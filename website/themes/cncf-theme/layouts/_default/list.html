@@ -26,14 +26,20 @@
     document.addEventListener('DOMContentLoaded', () => {
         const countdownEl = document.getElementById('countdown');
         
-        // Calculate total seconds until next rotation (every 2 weeks)
+        // Calculate total seconds until next rotation (Monday-aligned from rotation.yaml when available)
         const now = new Date();
-        const startOfYear = new Date(now.getFullYear(), 0, 1);
-        const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24)) + 1;
-        const weekNum = Math.floor((dayOfYear + 6) / 7);
-        const twoWeekPeriod = Math.floor((weekNum - 1) / 2);
-        const nextRotationWeek = (twoWeekPeriod + 1) * 2 + 1;
-        const nextRotationDate = new Date(now.getFullYear(), 0, 1 + (nextRotationWeek - 1) * 7);
+        const nextRotationIso = "{{ $current.nextRotationDate }}";
+        let nextRotationDate;
+        if (nextRotationIso) {
+            nextRotationDate = new Date(`${nextRotationIso}T00:00:00Z`);
+        } else {
+            const startOfYear = new Date(now.getFullYear(), 0, 1);
+            const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24)) + 1;
+            const weekNum = Math.floor((dayOfYear + 6) / 7);
+            const twoWeekPeriod = Math.floor((weekNum - 1) / 2);
+            const nextRotationWeek = (twoWeekPeriod + 1) * 2 + 1;
+            nextRotationDate = new Date(now.getFullYear(), 0, 1 + (nextRotationWeek - 1) * 7);
+        }
         
         let totalSeconds = Math.max(0, Math.floor((nextRotationDate - now) / 1000));
 

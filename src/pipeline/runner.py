@@ -14,11 +14,13 @@ from src.pipeline.transform import (
 from src.pipeline.load import (
     to_yaml,
     save_partial_data,
+    clean_stale_category_files,
     generate_summary,
     save_tasks,
     generate_letter_pages,
     get_old_items,
     build_changelog,
+    update_rotation_state,
 )
 from src.logger import get_logger
 from src.tracker import get_tracker
@@ -80,6 +82,7 @@ def run_etl(
             logger.info(f"Syncing tracker for week {letter} with {len(tasks)} items")
             tracker.sync_with_etl(letter, tasks)
 
+        clean_stale_category_files(partial, letter, output_dir)
         for key in partial:
             save_partial_data(key, partial, letter, index, output_dir)
 
@@ -119,5 +122,6 @@ def run_etl(
                         new_items[item['name']] = item
 
     build_changelog(old_items, new_items, output_dir)
+    update_rotation_state(output_dir)
 
     logger.info("Landscape processing finished")
