@@ -1,5 +1,22 @@
 # Data Update Changelog
 
+## [2026-12-14] Data Update
+
+### 🚀 Added Tools
+
+- **OpenRiti (formerly OpenChoreo)** ([Repo](https://github.com/openchoreo/openchoreo))
+
+
+### 🗑️ Removed Tools
+
+- **Hexa**
+- **Kuberay**
+- **Nivida NeMo**
+- **OpenChoreo**
+- **QBO**
+- **Rancher Kubernetes Engine (RKE)**
+- **Stacklock Minder**
+
 ## [2026-12-05] Data Update
 
 ### 🗑️ Removed Tools
