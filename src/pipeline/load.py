@@ -1,9 +1,90 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import yaml
 from pathlib import Path
 from src.config import load_config, resolve_data_dirs, week_id
 from src.logger import get_logger
 import jinja2
+
+logger = get_logger(__name__)
+
+
+def clean_stale_category_files(
+    partial_data: dict, letter: str, output_dir: str = "data"
+) -> list[Path]:
+    """Remove category YAML files for a week that are no longer in partial_data."""
+    dirs = resolve_data_dirs(output_dir)
+    categories_dir = dirs["weeks"] / week_id(letter) / "categories"
+    if not categories_dir.exists():
+        return []
+
+    expected = {f"{key}.yaml" for key, items in partial_data.items() if items}
+    removed: list[Path] = []
+    for yaml_file in sorted(categories_dir.glob("*.yaml")):
+        if yaml_file.name not in expected:
+            logger.info(f"Removing stale category file {yaml_file}")
+            yaml_file.unlink()
+            removed.append(yaml_file)
+    return removed
+
+
+def compute_rotation_state(reference_date: date | None = None) -> dict:
+    """Compute the Monday-aligned bi-weekly rotation state using ISO calendar weeks."""
+    if reference_date is None:
+        reference_date = datetime.now(timezone.utc).date()
+
+    iso_year, iso_week, _ = reference_date.isocalendar()
+    index = min((iso_week - 1) // 2, 25)
+    letter = chr(ord("A") + index)
+    data_key = f"{index:02d}-{letter}"
+    period_start_week = index * 2 + 1
+    period_end_week = min(period_start_week + 1, 52)
+
+    if index < 25:
+        next_rotation_date = date.fromisocalendar(iso_year, (index + 1) * 2 + 1, 1).isoformat()
+    else:
+        next_rotation_date = date.fromisocalendar(iso_year + 1, 1, 1).isoformat()
+
+    return {
+        "letter": letter,
+        "index": index,
+        "data_key": data_key,
+        "period_start_week": period_start_week,
+        "period_end_week": period_end_week,
+        "iso_year": iso_year,
+        "next_rotation_date": next_rotation_date,
+    }
+
+
+def update_rotation_state(
+    output_dir: str = "data", reference_date: date | None = None
+) -> tuple[bool, dict | None, dict]:
+    """Persist rotation.yaml only when the bi-weekly rotation state changes."""
+    current_state = compute_rotation_state(reference_date)
+    rotation_path = Path(output_dir) / "rotation.yaml"
+
+    previous_state: dict | None = None
+    if rotation_path.exists():
+        try:
+            with open(rotation_path, "r", encoding="utf-8") as f:
+                loaded = yaml.safe_load(f)
+                if isinstance(loaded, dict):
+                    previous_state = loaded
+        except Exception as e:
+            logger.warning(f"Failed to load rotation state from {rotation_path}: {e}")
+
+    if previous_state != current_state:
+        rotation_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(rotation_path, "w", encoding="utf-8") as f:
+            yaml.safe_dump(current_state, f, sort_keys=False)
+        logger.info(
+            f"Updated rotation state at {rotation_path}: {current_state['data_key']} "
+            f"(Weeks {current_state['period_start_week']}-{current_state['period_end_week']})"
+        )
+        return True, previous_state, current_state
+
+    logger.info(f"Rotation state unchanged ({current_state['data_key']}); skipping write.")
+    return False, previous_state, current_state
+
 
 def get_old_items(output_dir: str = "data") -> dict:
     """Reads existing items from data/weeks/*/categories/*.yaml to capture state before the update"""
@@ -21,7 +102,7 @@ def get_old_items(output_dir: str = "data") -> dict:
             logger.warning(f"Failed to load old item data from {yaml_file}: {e}")
     return old_items
 
-def build_changelog(old_items: dict, new_items: dict, output_dir: str = "data"):
+def build_changelog(old_items: dict, new_items: dict, output_dir: str = "data") -> str | None:
     """Compares old and new items to generate a changelog.md file and prepends to existing history"""
     logger.info("Building changelog...")
 
@@ -53,11 +134,12 @@ def build_changelog(old_items: dict, new_items: dict, output_dir: str = "data"):
 
     if not (added_tools or removed_tools or updated_tools):
         logger.info("No tool changes detected; skipping changelog update.")
-        return
+        return None
 
     # Generate Markdown for new update entry
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    new_entry = [f"## [{today_str}] Data Update\n"]
+    today_header = f"## [{today_str}] Data Update"
+    new_entry = [f"{today_header}\n"]
 
     if added_tools:
         new_entry.append("### 🚀 Added Tools\n")
@@ -94,6 +176,13 @@ def build_changelog(old_items: dict, new_items: dict, output_dir: str = "data"):
     if existing_content.startswith("# Data Update Changelog"):
         existing_content = existing_content[len("# Data Update Changelog"):].strip()
 
+    if existing_content.startswith(today_header):
+        next_section = existing_content.find("\n## [")
+        if next_section != -1:
+            existing_content = existing_content[next_section:].strip()
+        else:
+            existing_content = ""
+
     if existing_content:
         full_changelog = f"# Data Update Changelog\n\n{new_entry_str}\n\n{existing_content}\n"
     else:
@@ -102,8 +191,7 @@ def build_changelog(old_items: dict, new_items: dict, output_dir: str = "data"):
     with open(changelog_path, 'w', encoding='utf-8') as f:
         f.write(full_changelog)
     logger.info(f"Changelog saved to {changelog_path}")
-
-logger = get_logger(__name__)
+    return new_entry_str
 
 def to_yaml(data: dict, path: str):
     """

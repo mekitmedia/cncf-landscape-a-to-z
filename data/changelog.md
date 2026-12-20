@@ -9,24 +9,7 @@
 
 ### 🗑️ Removed Tools
 
-- **Hexa**
-- **Kuberay**
-- **Nivida NeMo**
 - **OpenChoreo**
-- **QBO**
-- **Rancher Kubernetes Engine (RKE)**
-- **Stacklock Minder**
-
-## [2026-12-05] Data Update
-
-### 🗑️ Removed Tools
-
-- **Hexa**
-- **Kuberay**
-- **Nivida NeMo**
-- **QBO**
-- **Rancher Kubernetes Engine (RKE)**
-- **Stacklock Minder**
 
 ## [2026-11-30] Data Update
 
@@ -44,12 +27,7 @@
 
 ### 🗑️ Removed Tools
 
-- **Hexa**
 - **Kuberay**
-- **Nivida NeMo**
-- **QBO**
-- **Rancher Kubernetes Engine (RKE)**
-- **Stacklock Minder**
 
 
 ### 🔄 Updated Tools
@@ -63,15 +41,6 @@
 
 - **Authelia** ([Repo](https://github.com/authelia/authelia))
 - **Portabase** ([Repo](https://github.com/Portabase/portabase))
-
-
-### 🗑️ Removed Tools
-
-- **Hexa**
-- **Nivida NeMo**
-- **QBO**
-- **Rancher Kubernetes Engine (RKE)**
-- **Stacklock Minder**
 
 
 ### 🔄 Updated Tools
