@@ -44,6 +44,10 @@ _run +cmd:
 etl:
     just _run uv run python -m src.cli run etl
 
+# Build PR body and workflow summary for scheduled data updates
+pr-summary:
+    uv run python -m src.pipeline.pr_summary
+
 # Run agentic workflow (optional limit, local)
 workflow limit="" local="":
     #!/usr/bin/env bash

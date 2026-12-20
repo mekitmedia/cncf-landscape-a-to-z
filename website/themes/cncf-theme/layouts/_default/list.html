@@ -25,43 +25,32 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const countdownEl = document.getElementById('countdown');
-        
-        // Calculate total seconds until next rotation (Monday-aligned from rotation.yaml when available)
-        const now = new Date();
-        const nextRotationIso = "{{ $current.nextRotationDate }}";
-        let nextRotationDate;
-        if (nextRotationIso) {
-            nextRotationDate = new Date(`${nextRotationIso}T00:00:00Z`);
-        } else {
-            const startOfYear = new Date(now.getFullYear(), 0, 1);
-            const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24)) + 1;
-            const weekNum = Math.floor((dayOfYear + 6) / 7);
-            const twoWeekPeriod = Math.floor((weekNum - 1) / 2);
-            const nextRotationWeek = (twoWeekPeriod + 1) * 2 + 1;
-            nextRotationDate = new Date(now.getFullYear(), 0, 1 + (nextRotationWeek - 1) * 7);
-        }
-        
-        let totalSeconds = Math.max(0, Math.floor((nextRotationDate - now) / 1000));
+        const statusEl = document.getElementById('countdown-status');
+        if (!countdownEl) return;
 
-        function updateCountdown() {
-             if(totalSeconds > 0) {
-                totalSeconds--;
-                const d = Math.floor(totalSeconds / (24 * 3600));
-                const h = Math.floor((totalSeconds % (24 * 3600)) / 3600);
-                const m = Math.floor((totalSeconds % 3600) / 60);
-                const s = totalSeconds % 60;
-                if (countdownEl) {
-                    countdownEl.textContent = `${d}d ${h}h ${m}m ${s}s`;
-                }
-             } else {
-                if (countdownEl) {
-                    countdownEl.textContent = "Rotating...";
-                }
-             }
+        const targetMs = Date.parse(countdownEl.dataset.unlockAt || '');
+        if (Number.isNaN(targetMs)) return;
+
+        let timer;
+        function render() {
+            const remaining = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+            if (remaining === 0) {
+                countdownEl.textContent = '0d 0h 0m 0s';
+                if (statusEl) statusEl.textContent = 'Next letter shipping soon';
+                clearInterval(timer);
+                return;
+            }
+            const d = Math.floor(remaining / 86400);
+            const h = Math.floor((remaining % 86400) / 3600);
+            const m = Math.floor((remaining % 3600) / 60);
+            const s = remaining % 60;
+            countdownEl.textContent = `${d}d ${h}h ${m}m ${s}s`;
         }
-        
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+
+        render();
+        if (targetMs > Date.now()) {
+            timer = setInterval(render, 1000);
+        }
     });
 </script>
 {{ end }}
