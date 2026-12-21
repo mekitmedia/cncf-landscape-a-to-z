@@ -326,16 +326,16 @@ items:
     tasks:
       research:
         status: completed
-        started_at: 2026-10-02 17:14:35.036563+00:00
-        completed_at: 2026-10-02 17:14:35.036563+00:00
+        started_at: '2026-10-02T17:14:35.036563Z'
+        completed_at: '2026-10-02T17:14:35.036563Z'
         output_file: data/weeks/03-D/research/direktiv.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
         status: completed
-        started_at: 2026-10-02 17:14:35.036563+00:00
-        completed_at: 2026-10-02 17:14:35.036563+00:00
+        started_at: '2026-10-02T17:14:35.036563Z'
+        completed_at: '2026-10-02T17:14:35.036563Z'
         output_file: website/content/tools/direktiv.md
         error_message: null
         retry_count: 0
@@ -645,6 +645,25 @@ items:
         retry_count: 0
         agent: writer
     removed: false
+  Databasus:
+    tasks:
+      research:
+        status: pending
+        started_at: null
+        completed_at: null
+        output_file: null
+        error_message: null
+        retry_count: 0
+        agent: researcher
+      content:
+        status: pending
+        started_at: null
+        completed_at: null
+        output_file: null
+        error_message: null
+        retry_count: 0
+        agent: writer
+    removed: false
 week_tasks:
   tasks:
     blog_post:
@@ -658,5 +677,5 @@ week_tasks:
 metadata:
   created_at: '2026-02-01T19:37:47.131236'
   week_letter: D
-  last_synced: '2026-08-08T15:46:35.377151'
-  etl_item_count: 35
+  last_synced: '2026-12-21T03:01:47.623396'
+  etl_item_count: 36
