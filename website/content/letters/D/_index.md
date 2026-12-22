@@ -8,7 +8,7 @@ layout: "list"
 
 # Summary for 03-D
 
-This week has a total of 35 items.
+This week has a total of 36 items.
 
 
 - **Provisioning Container Registry**: 2 items
@@ -21,7 +21,7 @@ This week has a total of 35 items.
 
 - **Orchestration Management Remote Procedure Call**: 1 items
 
-- **App Definition And Development Database**: 5 items
+- **App Definition And Development Database**: 6 items
 
 - **App Definition And Development Streaming Messaging**: 1 items
 

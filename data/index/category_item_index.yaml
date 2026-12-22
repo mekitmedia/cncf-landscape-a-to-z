@@ -73,7 +73,6 @@ AI Native Infra:
   Gateway:
   - Agentgateway
   - Envoy-ai-gateway
-  - Kgateway
   - MCP Gateway Registry
   Governance, Policy and Security:
   - Kyverno-JSON
@@ -226,6 +225,7 @@ App Definition and Development:
   - Crate.io
   - Crunchy Postgres Operator
   - XTDB
+  - Databasus
   - Databend
   - Dgraph
   - Doris

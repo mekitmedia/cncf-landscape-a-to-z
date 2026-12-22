@@ -1,6 +1,6 @@
 # Summary for 10-K
 
-This week has a total of 110 items.
+This week has a total of 109 items.
 
 
 - **Provisioning Automation Configuration**: 11 items
@@ -60,8 +60,6 @@ This week has a total of 110 items.
 - **Training Post Training**: 1 items
 
 - **Ai Native Infra Orchestration And Scheduling**: 2 items
-
-- **Ai Native Infra Gateway**: 1 items
 
 - **Ai Native Infra Governance Policy And Security**: 1 items
 

@@ -1,5 +1,11 @@
 # Data Update Changelog
 
+## [2026-12-21] Data Update
+
+### 🚀 Added Tools
+
+- **Databasus** ([Repo](https://github.com/databasus/databasus))
+
 ## [2026-12-14] Data Update
 
 ### 🚀 Added Tools
