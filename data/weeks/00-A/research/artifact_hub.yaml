@@ -1,27 +1,96 @@
 project_name: Artifact Hub
 homepage_url: https://artifacthub.io
 repo_url: https://github.com/artifacthub/hub
+docs_url: https://artifacthub.io/docs/
 cncf_status: incubating
-summary: Artifact Hub is a web-based application for finding, installing, and publishing cloud-native packages and configurations.
+latest_release:
+  version: v1.26.0
+  date: '2026-12-14T16:45:12Z'
+  release_notes_url: https://github.com/artifacthub/hub/releases/tag/v1.26.0
+summary: Artifact Hub is a CNCF Incubating web-based discovery and publishing platform uniting 27 vendor-neutral cloud-native artifact kinds behind a PostgreSQL + Go architecture, Trivy vulnerability scanning, OPA/Rego organization RBAC, and the `ah` CI linter.
 key_features:
-- Discover, install, and publish packages and configurations
-- Explore content like Helm chart schemas and templates interactively
-- Subscribe to package release and security alert notifications
-- Visualize packages' security reports
-- Inspect package changelogs
-recent_updates: Artifact Hub v1.23.0 was released on July 7, 2026, with release notes directing users to the project changelog on artifacthub.io.
-use_cases: Finding and managing Helm charts, Falco configurations, OPA policies, OLM operators, Tinkerbell actions, KEDA scalers, CoreDNS plugins, and more.
-interesting_facts: Artifact Hub supports 25+ artifact kinds, and its FAQ says repositories are processed every 30 minutes, with changes typically visible in less than 5 minutes.
-get_started: Users can discover and install packages through the artifacthub.io portal or deploy their own instance via the provided Helm chart.
+- 'Unified Multi-Artifact Catalog (27 Kinds): Indexes vendor-neutral cloud-native artifacts including Helm charts and plugins, Argo templates, Backstage plugins, Bootable containers (`bootc`), OCI container images, CoreDNS plugins, Falco configurations, Gatekeeper policies, Headlamp plugins, Inspektor Gadgets, Kagent agents, KCL modules, KEDA scalers, Keptn integrations, Knative client plugins, KubeArmor policies, Krew plugins, Kubewarden policies, Kyverno policies, Meshery designs, OLM operators, OpenCost plugins, OPA policies, Radius Recipes, Tekton tasks/pipelines/stepactions, and Tinkerbell actions.'
+- 'Layered Go + PostgreSQL Architecture: Separates PostgreSQL schema and stored SQL functions (managed via Tern `db-migrator-install`/`db-migrator-upgrade` jobs), internal Go API packages (`internal/*`), three backend binaries (`hub` HTTP API/UI server, `tracker` 30-minute CronJob indexer, and `scanner` Trivy CronJob), a React/TypeScript SPA (`web`), an embeddable `widget`, and the `ah` CLI.'
+- 'Trivy Security Scanning & Trust Badges: Automatically scans latest package versions daily and older versions weekly using Trivy (excluding versions older than 1 year or exceeding 15 images); distinguishes automated `Verified Publisher` ownership proof (via `artifacthub-repo.yml`) from manually reviewed `Official` status.'
+- 'Fine-Grained OPA / Rego Authorization: Organizations enforce customizable access policies evaluated by Open Policy Agent (`data.artifacthub.authz.allowed_actions`), shipping a predefined `rbac.v1` role policy plus custom Rego support across 10 granular organization/repository actions.'
+- 'CI Packaging Quality with `ah lint`: Standalone CLI (Homebrew, Scoop, Docker, Go) validates packages before listing, including git-based versioning checks for Tekton catalogs and regex version ignores for immutable historical releases.'
+- 'Interactive Exploration & Integration APIs: Exposes Helm values schemas, rendered templates, changelogs, email/webhook subscriptions, security report APIs (`/Packages/getPackageSecurityReport`), and bulk Harbor replication dumps.'
+recent_updates: Published v1.26.0 on December 14, 2026, maintaining a steady release cadence after v1.25.0 (December 5, 2026) and v1.24.0 (November 17, 2026). Detailed version changelogs are published directly inside the Artifact Hub package UI at artifacthub.io.
+use_cases: Serving as the official CNCF discovery hub (artifacthub.io) for consuming charts, operators, policies, plugins, and AI agent packages (such as Kagent agents); hosting private internal enterprise catalogs on Kubernetes via the Helm chart; automating CI package validation with `ah lint`; and integrating vulnerability reports or bulk replication dumps into platform supply-chain tooling.
+ecosystem_perspectives:
+  strengths: Eliminates per-project hub fragmentation with one standardized, vendor-neutral catalog (~2,128 GitHub stars, Apache-2.0 licensed, CLOMonitor/CII Best Practices/OpenSSF Scorecard tracked), clean layered Go + PostgreSQL stored-function architecture, built-in Trivy scanning, native OPA/Rego org RBAC, `ah` CLI linting, and battle-tested AWS reference architecture (Route 53 → CloudFront → WAF → ALB → EKS → Multi-AZ RDS PostgreSQL + SES).
+  considerations: Artifact Hub is a metadata indexer, not a package store or proxy—you still host underlying Helm, Git, or OCI registries separately. Security scanning cannot scan private registry images, skips versions older than 1 year or with >15 images, and relies on regex dry-run image detection unless publishers supply `artifacthub.io/images`. For self-hosted installs, default Helm values are evaluation-only (`dbMigrator.loadSampleData` defaults to `true`, seeding `demo@artifacthub.io` / `changeme`), and detailed release notes live externally on artifacthub.io rather than inside the GitHub release body.
+  community_discussions:
+  - CNCF Slack #artifact-hub (https://slack.cncf.io/)
+  - Monthly community meeting (2nd Tuesday at 10:30am PT / 1:30pm ET)
+interesting_facts: Production `artifacthub.io` runs on CNCF-owned AWS infrastructure using Multi-AZ RDS PostgreSQL behind EKS, AWS Load Balancer Controller, WAF, CloudFront, Route 53, and SES—and pushes commit-level CI images to private ECR while publishing public release images to Docker Hub. Its built-in RBAC engine is powered by Open Policy Agent (Rego), and the `get_package` PostgreSQL function returns JSON proxied directly through the Go API layer.
+get_started: "Deploy a self-hosted instance on Kubernetes with Helm: `helm repo add artifact-hub https://artifacthub.github.io/helm-charts && helm install hub artifact-hub/artifact-hub`, then optionally trigger an immediate index with `kubectl create job initial-tracker-job --from=cronjob/tracker`. Publishers can lint repositories locally in CI using `brew install artifacthub/cmd/ah` and `ah lint`."
 related_tools:
 - Helm
 - Falco
-- Open Policy Agent (OPA)
+- Argo
+- Tekton
 sources:
 - id: src_readme
   title: Artifact Hub GitHub README
-  url: https://github.com/artifact_hub
+  url: https://github.com/artifacthub/hub/blob/master/README.md
   source_type: github_readme
   quotes:
-  - '[Artifact Hub](https://artifacthub.io) is a web-based application that enables finding, installing, and publishing packages and configurations for Cloud Native packages.'
-  - 'At the moment, the following artifacts kinds are supported *(with plans to support more projects to follow)*:'
+  - "[Artifact Hub](https://artifacthub.io) is a web-based application that enables finding, installing, and publishing packages and configurations for Cloud Native packages."
+  - "The Artifact Hub attempts to solve that by providing a single experience for consumers that any CNCF project can leverage."
+  - "Artifact Hub is a [CNCF Incubating Project](https://www.cncf.io/projects/)."
+- id: src_release
+  title: Artifact Hub v1.26.0 Release
+  url: https://github.com/artifacthub/hub/releases/tag/v1.26.0
+  source_type: github_release
+  quotes:
+  - "Please see the [changelog](https://artifacthub.io/packages/helm/artifact-hub/artifact-hub?modal=changelog) for more details."
+- id: src_helm_chart
+  title: Artifact Hub Helm Chart README
+  url: https://github.com/artifacthub/hub/blob/master/charts/artifact-hub/README.md
+  source_type: official_docs
+  quotes:
+  - "The default values are just intended to provide users with a quick and easy way to try the software."
+  - "The chart installs one `cronjob` in charge of launching periodically (every 30m) the tracker, which indexes packages from the registered repositories."
+- id: src_architecture
+  title: Artifact Hub Architecture Documentation
+  url: https://github.com/artifacthub/hub/blob/master/docs/architecture.md
+  source_type: official_docs
+  quotes:
+  - "Artifact Hub uses PostgreSQL as datastore."
+  - "Migrations use [Tern](https://github.com/jackc/tern), and are automatically applied during the installation and upgrades by the `db-migrator-install` and `db-migrator-upgrade` Kubernetes [jobs](https://github.com/artifacthub/hub/blob/master/charts/artifact-hub/templates/db_migrator_job.yaml)."
+  - "this component scans Docker images in registered packages for security vulnerabilities using [Trivy](https://github.com/aquasecurity/trivy)."
+- id: src_authorization
+  title: Artifact Hub Authorization Documentation
+  url: https://github.com/artifacthub/hub/blob/master/docs/authorization.md
+  source_type: official_docs
+  quotes:
+  - "It is based on customizable authorization policies that are enforced by the [Open Policy Agent](https://www.openpolicyagent.org)."
+  - "At the moment only one predefined policy, named [`rbac.v1`](#rbacv1), is available."
+  - "At the moment, the only query your authorization policy will receive is `data.artifacthub.authz.allowed_actions`."
+- id: src_cli
+  title: Artifact Hub CLI (`ah`) Documentation
+  url: https://github.com/artifacthub/hub/blob/master/docs/cli.md
+  source_type: official_docs
+  quotes:
+  - "You can check that your packages are ready to be listed on AH by using the `lint` subcommand."
+  - "brew install artifacthub/cmd/ah"
+- id: src_faq
+  title: Artifact Hub FAQ Documentation
+  url: https://github.com/artifacthub/hub/blob/master/docs/faq.md
+  source_type: official_docs
+  quotes:
+  - "Note that Artifact Hub does not store or proxy the content of the repositories. It only collects some metadata from them."
+  - "The `Verified Publisher` status is automated and shows that the publisher has verified ownership of the repository."
+  - "The latest package version available is scanned **daily**, whereas previous versions are scanned **weekly**."
+  - "No, Artifact Hub does not support scanning images on private registries."
+- id: src_infrastructure
+  title: Artifact Hub Infrastructure Documentation
+  url: https://github.com/artifacthub/hub/blob/master/docs/infrastructure.md
+  source_type: official_docs
+  quotes:
+  - "`artifacthub.io` runs on AWS, using an account owned by the [CNCF](https://www.cncf.io) and managed by the Artifact Hub [maintainers](https://github.com/artifacthub/hub/blob/master/OWNERS)."
+  - "the PostgreSQL instance used as the main datastore for Artifact Hub is managed by RDS. Each environment has its own database instance running in a Multi-AZ setup."
+editorial_lock: false
+last_researched_at: '2026-12-23T10:45:00Z'
+research_version: 2
