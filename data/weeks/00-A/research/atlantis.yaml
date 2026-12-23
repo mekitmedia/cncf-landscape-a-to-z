@@ -1,25 +1,98 @@
 project_name: Atlantis
 homepage_url: https://www.runatlantis.io/
 repo_url: https://github.com/runatlantis/atlantis
+docs_url: https://www.runatlantis.io/docs
 cncf_status: sandbox
-summary: Terraform Pull Request Automation for Teams.
+latest_release:
+  version: v0.50.0
+  date: '2026-11-21T21:15:18Z'
+  release_notes_url: https://github.com/runatlantis/atlantis/releases/tag/v0.50.0
+summary: Atlantis is a CNCF Sandbox self-hosted Go application that automates Terraform pull request workflows via webhooks—acquiring directory/workspace locks, running plan, import, policy checks, and apply remotely, and commenting structured output directly back onto pull requests.
 key_features:
-- 'Fewer Mistakes: Catch errors in Terraform plan output before applying changes.'
-- 'Empower Developers: Developers can safely submit Terraform pull requests without credentials.'
-- 'Instant Audit Logs: Detailed logs for infrastructure changes, approvals, and user actions.'
-- 'Self-Hosted: Deployable on VMs, Kubernetes, Fargate, etc. Supports GitHub, GitLab, Bitbucket, Azure DevOps.'
-recent_updates: Actively maintained open-source project powered by volunteer contributions.
-use_cases: Running Terraform workflows directly from pull requests.
-interesting_facts: Used by top companies to manage over 600 repos with 300 developers. In production since 2017.
-get_started: Check out the guide at https://www.runatlantis.io/guide
+- 'Pull Request Execution Loop: Listens for VCS webhook events (GitHub, GitLab, Gitea, Bitbucket Cloud/Server, Azure DevOps), runs `terraform plan`, `import`, and `apply` remotely, and posts results directly to the PR thread without giving developers direct cloud credentials.'
+- 'Directory & Workspace Locking (Fail-Closed): Locks only the specific repository directory and Terraform workspace (not the entire repo) until the PR is merged, closed, or unlocked (`atlantis unlock` or UI discard); complements Terraform state locking by preventing concurrent PRs from diverging on the same state, and fails closed if the global apply lock backend is unreachable.'
+- 'Server-Side Repo Config & Conftest Policy Checking: Centralizes governance in `repos.yaml` (`--repo-config` / `--repo-config-json`), enforcing `plan_requirements`/`apply_requirements` (`approved`, `mergeable`, `undiverged`), `team_authz.command`, and server-side Conftest/OPA policies (`--enable-policy-checks`, `policy_sets`, `sticky_policy_approvals`, `atlantis approve_policies`).'
+- 'S3 External Plan Storage: Supports persisting `.tfplan` files to S3 or S3-compatible stores (e.g. MinIO) via `external_stores.plan_store` + `--enable-external-stores`, binding each object to the PR head commit SHA and validating bucket access via `HeadBucket` at startup (plans are still written locally and uploaded/restored around plan/apply).'
+- 'Security Controls & Threat-Model Guardrails: Enforces `--repo-allowlist`, VCS webhook secrets (or Azure DevOps Basic Auth over HTTPS), `--var-file-allowlist` (mitigating `-var-file` reads with symlink resolution), `--ssl-cert-file`/`--ssl-key-file`, `--web-basic-auth`, and provider restrictions via `~/.terraformrc` / `~/.tofurc` (`provider_installation`).'
+- 'Explicit Experiment Gates (v0.50.0): Gates experimental features behind `--experiments` (`api`, `drift-detection`, `durable-storage`), refusing startup if `api-secret` or drift flags are set without matching permission and returning HTTP 404 on unpermitted routes.'
+recent_updates: Released v0.50.0 on November 21, 2026 — a breaking security release fixing high-severity advisory GHSA-7v86-958w-j7hj (CVSS 7.2), where unquoted VCS repository names in `team_authz.command` could allow shell injection on Bitbucket Server or Azure DevOps. It also introduces the `experiments` server flag (`api`, `drift-detection`) as a mandatory opt-in (refusing startup if `api-secret` or drift flags are set without opt-in and returning HTTP 404 for unpermitted `/api/*` routes), suppresses self-reply loops on bot comments, updates Alpine/OpenSSH/Git/Go dependencies, publishes versioned docs back to v0.28.0, accepts ADR 0002 (API & drift detection) and ADR 0005 (durable storage), adopts the official CNCF Atlantis logos, welcomes ClickUp as an adopter, and adds Ross Strickland as a maintainer.
+use_cases: Standardizing team-wide Terraform and OpenTofu workflows across monorepos and multi-repo estates; preventing conflicting concurrent changes via PR-scoped directory/workspace locking before merging to `main`; enforcing centralized Conftest/OPA security and compliance policies before applies; enabling self-service infrastructure PRs without handing out IAM credentials; and persisting plans across restarts using S3 external plan storage.
+ecosystem_perspectives:
+  strengths: Minimal single-binary Go runtime requiring no external database by default (~9,410 GitHub stars, Apache-2.0 licensed, production heritage since 2017), clear PR-native UX with pre-merge apply locking, built-in Conftest policy enforcement, S3 external plan storage for restart resilience, OpenTofu compatibility (`~/.tofurc`), and rigorous security documentation and advisories.
+  considerations: Atlantis executes `terraform plan` on pull request code (meaning malicious `external` data sources, providers, or PR-branch `atlantis.yaml` custom commands can exfiltrate server credentials unless restricted via server-side config, `~/.terraformrc` `provider_installation`, egress controls, and disabled `--allow-fork-prs`). It should not be exposed unprotected on public repos, requires bidirectional VCS network reachability, and requires careful migration for `v0.50.0` `experiments` flags and `team_authz.command` (on Bitbucket Server/Azure DevOps). Additionally, Atlantis does not encrypt uploaded S3 plan files itself—relying on bucket default SSE-S3/SSE-KMS and Block Public Access.
+  community_discussions:
+  - CNCF Slack #atlantis and #atlantis-contributors (https://slack.cncf.io/)
+  - Atlantis community meetings (https://zoom-lfx.platform.linuxfoundation.org/meetings/atlantis)
+  - Accepted ADRs 0002 (API and drift detection) and 0005 (durable storage)
+interesting_facts: "Atlantis uses the `atlantis.yaml` file from the pull request branch—not `main`—which is why server-side repo config (`--repo-config`) is critical in higher-security environments. Even when drift detection runs via the API with `PR: 0`, Atlantis still acquires and releases working-directory locks internally to prevent races, without cluttering the PR Locks UI."
+get_started: "Deploy via the official Helm chart: `helm repo add runatlantis https://runatlantis.github.io/helm-charts && helm inspect values runatlantis/atlantis > values.yaml`, then configure VCS credentials, webhook secret, `orgAllowlist`, and `defaultTFVersion`. Enable server-side governance with `--repo-config=repos.yaml` and optional `--enable-policy-checks`, and pass `--experiments=api,drift-detection` on v0.50.0+ only if using those experimental routes."
 related_tools:
 - Terraform
+- OpenTofu
 - Kubernetes
+- Argo
 sources:
 - id: src_readme
   title: Atlantis GitHub README
-  url: https://github.com/atlantis
+  url: https://github.com/runatlantis/atlantis/blob/main/README.md
   source_type: github_readme
   quotes:
-  - '[What is Atlantis?](#what-is-atlantis)'
-  - '[What does it do?](#what-does-it-do)'
+  - "A self-hosted golang application that listens for Terraform pull request events via webhooks."
+  - "Runs `terraform plan`, `import`, `apply` remotely and comments back on the pull request with the output."
+  - "Make Terraform changes visible to your whole team."
+- id: src_release
+  title: Atlantis v0.50.0 Release Notes
+  url: https://github.com/runatlantis/atlantis/releases/tag/v0.50.0
+  source_type: github_release
+  quotes:
+  - "v0.50.0 fixes one **high-severity** security advisory and is a **breaking release** for anyone using the API or drift detection, which now require an explicit experiment opt-in."
+  - "When `team_authz.command` is set in the server-side repo config, Atlantis built the external command as one string and ran it with `sh -c`. The repository full name was not quoted."
+  - "Atlantis **refuses to start** if `api-secret`, `enable-drift-detection` or `enable-drift-remediation` is set without the matching experiment."
+- id: src_docs
+  title: Atlantis Deployment Documentation
+  url: https://www.runatlantis.io/docs/deployment.html
+  source_type: official_docs
+  quotes:
+  - "Atlantis has no external database. Atlantis stores Terraform plan files on disk."
+  - "Atlantis and your Git host need to be able to route and communicate with one another."
+- id: src_locking
+  title: Atlantis Locking Documentation
+  url: https://github.com/runatlantis/atlantis/blob/main/runatlantis.io/docs/locking.md
+  source_type: official_docs
+  quotes:
+  - "When `plan` is run, the directory and Terraform workspace are **Locked** until the pull request is merged or closed, or the plan is manually deleted."
+  - "Only the directory in the repo and Terraform workspace are locked, not the whole repo."
+  - "If Atlantis cannot reach the lock backend while checking that global lock, it fails closed and rejects the apply until the backend is reachable again."
+- id: src_security
+  title: Atlantis Security Documentation
+  url: https://github.com/runatlantis/atlantis/blob/main/runatlantis.io/docs/security.md
+  source_type: official_docs
+  quotes:
+  - "Atlantis uses the `atlantis.yaml` file from the pull request branch, **not** `main`."
+  - "Even with the `--repo-allowlist` flag set, without a webhook secret, attackers could make requests to Atlantis posing as a repository that is allowlisted."
+  - "If you use OpenTofu, put this block in `~/.tofurc` and use `registry.opentofu.org` in provider addresses."
+- id: src_policy
+  title: Atlantis Conftest Policy Checking Documentation
+  url: https://github.com/runatlantis/atlantis/blob/main/runatlantis.io/docs/policy-checking.md
+  source_type: official_docs
+  quotes:
+  - "Atlantis supports running server-side [conftest](https://www.conftest.dev/) policies against the plan output."
+  - "When using team allowlists, Atlantis checks if the user is authorized to run `policy_check`"
+- id: src_server_cfg
+  title: Atlantis Server-Side Repo Config Documentation
+  url: https://github.com/runatlantis/atlantis/blob/main/runatlantis.io/docs/server-side-repo-config.md
+  source_type: official_docs
+  quotes:
+  - "Atlantis can persist plan files to an S3 bucket so they survive restarts and"
+  - "Each object records the pull request's head commit as metadata. Before an apply,"
+  - "Plan files can contain sensitive values. Atlantis does not set encryption"
+- id: src_experiments
+  title: Atlantis Experiments Documentation
+  url: https://github.com/runatlantis/atlantis/blob/main/runatlantis.io/docs/experiments.md
+  source_type: official_docs
+  quotes:
+  - "The `experiments` server setting grants permission to use experimental features. It is empty by default and read at startup."
+  - "Repository `atlantis.yaml` files cannot grant experiment permissions."
+editorial_lock: false
+last_researched_at: '2026-12-23T10:45:00Z'
+research_version: 2

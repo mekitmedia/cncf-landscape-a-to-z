@@ -884,9 +884,9 @@ items:
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-23T10:45:00Z'
+        completed_at: '2026-12-23T10:45:00Z'
         output_file: website/content/tools/argo.md
         error_message: null
         retry_count: 0
@@ -955,14 +955,14 @@ items:
         status: completed
         started_at: '2026-08-15T01:41:36.747977'
         completed_at: '2026-08-15T01:41:36.748070'
-        output_file: research/artifact_hub.yaml
+        output_file: data/weeks/00-A/research/artifact_hub.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-23T10:45:00Z'
+        completed_at: '2026-12-23T10:45:00Z'
         output_file: website/content/tools/artifact_hub.md
         error_message: null
         retry_count: 0
@@ -1031,14 +1031,14 @@ items:
         status: completed
         started_at: '2026-08-31T01:38:31.623944Z'
         completed_at: '2026-08-31T01:38:31.623944Z'
-        output_file: research/atlantis.yaml
+        output_file: data/weeks/00-A/research/atlantis.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-23T10:45:00Z'
+        completed_at: '2026-12-23T10:45:00Z'
         output_file: website/content/tools/atlantis.md
         error_message: null
         retry_count: 0

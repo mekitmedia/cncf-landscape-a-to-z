@@ -1,39 +1,100 @@
 project_name: Argo
 homepage_url: https://argoproj.github.io/
 repo_url: https://github.com/argoproj/argo-cd
-docs_url: https://argoproj.github.io/docs
+docs_url: https://argo-cd.readthedocs.io/
 cncf_status: graduated
 latest_release:
-  version: v2.12.0
-  date: '2026-06-01T00:00:00Z'
-  release_notes_url: https://github.com/argoproj/argo-cd/releases
-summary: A CNCF graduated suite of open-source Kubernetes-native tools for workflows, events, continuous delivery (CD), and progressive rollouts.
+  version: v3.6.7
+  date: '2026-12-15T17:59:32Z'
+  release_notes_url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.7
+summary: Argo is a CNCF Graduated suite of Kubernetes-native tools for declarative GitOps continuous delivery (Argo CD), container-native workflow orchestration (Argo Workflows), progressive delivery (Argo Rollouts), and event-driven dependency automation (Argo Events).
 key_features:
-- 'Argo CD: Declarative GitOps continuous delivery keeping cluster state in sync with Git.'
-- 'Argo Workflows: Kubernetes-native workflow engine for parallel compute and ML DAGs.'
-- 'Argo Rollouts: Advanced progressive delivery controller for Canary and Blue-Green deployments.'
-- 'Argo Events: Event-driven workflow automation framework triggered by webhooks, Kafka, S3.'
-recent_updates: Graduated CNCF project, expanding multi-cluster management at scale and enterprise RBAC.
-use_cases: Automating GitOps continuous delivery across Kubernetes fleets and orchestrating distributed ML workflows.
+- 'Argo CD Core Architecture: Separates control-plane concerns across three stateless/Kubernetes-backed components—the gRPC/REST API Server (UI/CLI/webhooks/RBAC), Repository Server (Git cache and manifest generation for Kustomize, Helm, Jsonnet, plain YAML/JSON, and CMP plugins), and Application Controller (continuous drift detection, reconciliation, and PreSync/Sync/PostSync hooks)—plus the bundled ApplicationSet controller (since v2.3) and Redis as a disposable cache.'
+- 'Argo Workflows: Container-native Kubernetes workflow engine for parallel compute, CI/CD pipelines, and ML DAGs (latest release v4.1.8, December 18, 2026).'
+- 'Argo Rollouts: Progressive delivery controller supporting canary and blue-green deployment strategies with service mesh integrations such as Istio (latest release v1.11.0, December 9, 2026).'
+- 'Argo Events: Event-based dependency manager triggering workflows and Kubernetes resources from external event sources (latest release v1.9.14, December 14, 2026).'
+- 'Applications in Any Namespace (Multi-Tenancy): Since v2.5, unprivileged teams can manage Applications declaratively outside the control-plane namespace when both global `--application-namespaces` (or `application.namespaces` in `argocd-cmd-params-cm`) and the referenced `AppProject.spec.sourceNamespaces` permit the namespace.'
+- 'High Availability & Sharding: Largely stateless design backed by Kubernetes etcd with disposable Redis; supports HA manifests (requiring at least 3 nodes with pod anti-affinity; IPv6-only clusters unsupported), controller sharding via `ARGOCD_CONTROLLER_REPLICAS` with `legacy`, `round-robin`, or `consistent-hashing` algorithms, and tuning flags such as `--status-processors`, `--operation-processors`, `--hydration-processors`, `--parallelismlimit`, `--git-ls-remote-optimized`, and `controller.reconciled.at.heartbeat`.'
+- 'Supply Chain Security & Provenance: Argo CD container images are signed by cosign, and provenance generated for container images and CLI binaries meets SLSA Level 3 specifications.'
+recent_updates: Argo CD v3.6.7 shipped on December 15, 2026, focusing on security hardening and reliability—escaping text inserted into status badge SVGs, blocking client-supplied Argo CD headers from being forwarded to extension backends, refusing implicit bare Git repositories, preventing stack overflows in PodLogs on cyclic parentRefs, fixing ARGOCD_GPG_ENABLED=false so it only skips the first source integrity check, hiding Azure Workload Identity in the UI for OCI repositories, and refusing Helm post-renderers in the Kustomize Helm wrapper. Companion suite projects also published December 2026 releases (Argo Workflows v4.1.8, Argo Events v1.9.14, Argo Rollouts v1.11.0).
+use_cases: Managing declarative, auditable GitOps deployments across single and multi-cluster Kubernetes fleets; delegating self-service app-of-apps and Application management to product teams via Apps-in-any-namespace and AppProject boundaries; scaling monorepo GitOps with `--git-ls-remote-optimized` and consistent-hashing controller sharding; orchestrating distributed ML/data DAGs with Argo Workflows; and executing canary/blue-green rollouts with Argo Rollouts and Istio.
 ecosystem_perspectives:
-  strengths: High performance and strong cloud native integration for Argo.
-  considerations: Requires architectural evaluation and cluster operational planning.
+  strengths: Industry-standard adoption (~24,908 GitHub stars on argoproj/argo-cd), modular four-project Argoproj suite (plus argoproj-labs community org), stateless Kubernetes/etcd persistence with disposable Redis, strong multi-tenant RBAC (Casbin-based global RBAC + AppProject roles + sourceNamespaces), mature HA/sharding knobs, and SLSA Level 3 signed release provenance.
+  considerations: Installation requires `--server-side --force-conflicts` because CRDs such as ApplicationSet exceed the 262KB client-side `kubectl apply` annotation limit; default installs ship with a self-signed TLS certificate; HA requires at least 3 nodes due to pod anti-affinity and does not support IPv6-only clusters; Casbin `policy.default` grants baseline access that cannot be blocked by a `deny` rule (and applies to anonymous access if enabled); enabling Applications in any namespace requires cluster-scoped Argo CD, annotation tracking (to avoid the 63-character label value limit), and explicit server/controller RBAC extensions.
   community_discussions:
-  - Active discussions across the cloud native community regarding Argo adoption.
-interesting_facts: Argo is widely utilized across the cloud native and open source ecosystem.
-get_started: Install Argo CD via `kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml`.
+  - GitHub Discussions (https://github.com/argoproj/argo-cd/discussions)
+  - Weekly Contributors Office Hours (Thursdays) and monthly User Community meeting (first Wednesday of the month)
+  - CNCF Slack #argo-cd and #argo-contributors channels
+  - Argoproj Generative AI Contribution Policy (https://github.com/argoproj/argoproj/blob/main/community/genai.md)
+interesting_facts: Argo CD is largely stateless because all data is persisted in Kubernetes etcd while Redis serves solely as a disposable cache that can be rebuilt without service disruption. All Argo CD container images are signed by cosign with SLSA Level 3 provenance, and the project hosts a live read-only demo at https://cd.apps.argoproj.io/.
+get_started: "Create the `argocd` namespace and install Argo CD v3.6.7 using server-side apply: `kubectl create namespace argocd && kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml` (or `manifests/ha/install.yaml` for high availability). Pin explicit release tags in production and configure TLS instead of the default self-signed certificate."
 related_tools:
 - Flux
 - Tekton
 - Spinnaker
+- Istio
+- Helm
+- Artifact Hub
 sources:
 - id: src_readme
-  title: Argo GitHub README
-  url: https://github.com/argoproj/argo-cd
+  title: Argo CD GitHub README
+  url: https://github.com/argoproj/argo-cd/blob/master/README.md
   source_type: github_readme
   quotes:
-  - Argo CD - Declarative Continuous Delivery for Kubernetes
-  - Argo CD is a declarative GitOps continuous delivery tool for Kubernetes.
+  - "Argo CD is a declarative GitOps continuous delivery tool for Kubernetes."
+  - "Application definitions, configurations, and environments should be declarative and version controlled."
+  - "Application deployment and lifecycle management should be automated, auditable, and easy to understand."
+- id: src_argoproj
+  title: Argoproj Umbrella Repository README
+  url: https://github.com/argoproj/argoproj/blob/main/README.md
+  source_type: github_readme
+  quotes:
+  - "Argoproj is a collection of tools for getting work done with Kubernetes."
+  - "Also [argoproj-labs](https://github.com/argoproj-labs) is a separate GitHub org that we setup for community contributions related to the Argoproj ecosystem."
+- id: src_release
+  title: Argo CD v3.6.7 Release Notes
+  url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.7
+  source_type: github_release
+  quotes:
+  - "All Argo CD container images are signed by cosign.  A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications."
+  - "fix(extension): don't forward client-supplied Argo CD headers to backends"
+  - "fix(git): refuse implicit bare repositories"
+- id: src_docs
+  title: Argo CD Getting Started Documentation
+  url: https://argo-cd.readthedocs.io/en/stable/getting_started/
+  source_type: official_docs
+  quotes:
+  - "The `--server-side` flag is required because some Argo CD CRDs (like ApplicationSet) exceed the 262KB annotation size limit imposed by client-side `kubectl apply`."
+- id: src_architecture
+  title: Argo CD Architectural Overview
+  url: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/architecture.md
+  source_type: official_docs
+  quotes:
+  - "The API server is a gRPC/REST server which exposes the API consumed by the Web UI, CLI, and CI/CD"
+  - "The repository server is an internal service which maintains a local cache of the Git repository"
+  - "The application controller is a Kubernetes controller which continuously monitors running"
+- id: src_ha
+  title: Argo CD High Availability Operator Manual
+  url: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/high_availability.md
+  source_type: official_docs
+  quotes:
+  - "Argo CD is largely stateless. All data is persisted as Kubernetes objects, which in turn is stored in Kubernetes' etcd."
+  - "Redis is only used as a disposable cache and can be safely rebuilt without service disruption."
+  - "The HA installation will require at least three different nodes due to pod anti-affinity rule in the"
+  - "`consistent-hashing` uses the consistent hashing with bounded loads algorithm which tends to equal distribution"
+- id: src_app_any_ns
+  title: Argo CD Applications in Any Namespace Docs
+  url: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/app-any-namespace.md
+  source_type: official_docs
+  quotes:
+  - "As of version 2.5, Argo CD supports managing `Application` resources in namespaces other than the control plane's namespace (which is usually `argocd`), but this feature has to be explicitly enabled and configured appropriately."
+  - "If an `Application` specifies an `AppProject` that is not allowed, Argo CD refuses to process this `Application`."
+- id: src_rbac
+  title: Argo CD RBAC Configuration Docs
+  url: https://github.com/argoproj/argo-cd/blob/master/docs/operator-manual/rbac.md
+  source_type: official_docs
+  quotes:
+  - "The model syntax is based on [Casbin](https://casbin.org/docs/overview) (an open source ACL/ACLs)."
 editorial_lock: false
-last_researched_at: '2026-09-23T21:37:50Z'
-research_version: 1
+last_researched_at: '2026-12-23T10:45:00Z'
+research_version: 2

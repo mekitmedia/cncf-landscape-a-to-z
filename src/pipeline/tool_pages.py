@@ -16,7 +16,7 @@ import yaml
 import jinja2
 
 from src.config import load_config, letter_from_week_id
-from src.tracker.lifecycle import LifecycleStage, determine_lifecycle_stage
+from src.tracker.lifecycle import LifecycleStage, determine_lifecycle_stage, parse_frontmatter
 
 
 def sanitize_for_filename(name: str) -> str:
@@ -147,6 +147,20 @@ def _extract_existing_date(file_path: Path) -> Optional[str]:
     return None
 
 
+def _is_protected_tool_page(file_path: Path) -> bool:
+    """Return True if an existing tool page is marked custom_content or editorial_lock."""
+    if not file_path.exists():
+        return False
+    try:
+        content = file_path.read_text(encoding="utf-8")
+        fm = parse_frontmatter(content)
+        if isinstance(fm, dict):
+            return bool(fm.get("custom_content") or fm.get("editorial_lock"))
+    except Exception:
+        pass
+    return False
+
+
 def generate_tool_page_content(
     project_name: str,
     item: dict,
@@ -275,6 +289,10 @@ def generate_single_tool_page(
 
     sanitized_name = sanitize_for_filename(project_name)
     output_file = tools_content_dir / f"{sanitized_name}.md"
+    if _is_protected_tool_page(output_file):
+        print(f"↷ Skipping protected tool page {output_file}")
+        return output_file
+
     existing_date = _extract_existing_date(output_file)
 
     content = generate_tool_page_content(
@@ -326,6 +344,10 @@ def generate_tool_pages() -> int:
                 pass
 
         output_file = tools_content_dir / f"{sanitized_name}.md"
+        if _is_protected_tool_page(output_file):
+            skipped_count += 1
+            continue
+
         existing_date = _extract_existing_date(output_file)
 
         try:

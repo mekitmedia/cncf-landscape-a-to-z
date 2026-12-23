@@ -257,7 +257,7 @@
         font-weight: 500;
         word-break: break-word;
     }
-    .tool-content pre {
+    .tool-content pre:not(.mermaid) {
         background-color: #0f172a;
         color: #f8fafc;
         padding: 1.125rem 1.25rem;
@@ -267,7 +267,7 @@
         margin-bottom: 1.5rem;
         border: 1px solid #1e293b;
     }
-    .tool-content pre code {
+    .tool-content pre:not(.mermaid) code {
         background-color: transparent;
         color: inherit;
         padding: 0;
@@ -275,6 +275,44 @@
         font-size: 0.875rem;
         line-height: 1.6;
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .tool-content pre.mermaid {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        overflow-x: auto;
+        text-align: center;
+    }
+    .tool-content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        display: block;
+        overflow-x: auto;
+    }
+    .tool-content th {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        font-weight: 700;
+        text-align: left;
+        padding: 0.65rem 0.875rem;
+        border: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+    .tool-content td {
+        padding: 0.65rem 0.875rem;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        vertical-align: top;
+    }
+    .tool-content tr:nth-child(even) td {
+        background-color: #f8fafc;
     }
 </style>
 {{ end }}
