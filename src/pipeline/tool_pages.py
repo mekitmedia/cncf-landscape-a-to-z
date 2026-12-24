@@ -130,6 +130,13 @@ def _get_item_tracker(week_id_value: str, project_name: str, item_name: Optional
         if k_san in (sanitized, sanitized_item):
             return copy.deepcopy(v)
     return None
+@lru_cache(maxsize=4)
+def _get_releases_cache(releases_dir: str) -> dict:
+    from src.pipeline.releases import load_all_releases
+
+    return load_all_releases(Path(releases_dir))
+
+
 def _extract_existing_date(file_path: Path) -> Optional[str]:
     """Extract existing date from tool page frontmatter if present."""
     if not file_path.exists():
@@ -169,6 +176,7 @@ def generate_tool_page_content(
     existing_date: Optional[str] = None,
 ) -> Optional[str]:
     """Generate Markdown tool page content using Jinja2 template."""
+    cfg = load_config()
     letter = letter_from_week_id(week_id_value)
     cncf_status = item.get("project")
     if not cncf_status or str(cncf_status).lower() in ("null", "none", ""):
@@ -189,6 +197,22 @@ def generate_tool_page_content(
         front_matter["homepage_url"] = item["homepage_url"]
     if item.get("description"):
         front_matter["description"] = item["description"]
+
+    releases_cache = _get_releases_cache(str(cfg.releases_dir))
+    release_entry = releases_cache.get(project_name) or releases_cache.get(
+        sanitize_for_filename(project_name)
+    )
+    if release_entry and release_entry.get("latest_release"):
+        latest_rel = str(release_entry["latest_release"])
+        front_matter["latest_release"] = latest_rel
+        if release_entry.get("repo"):
+            from src.pipeline.releases import release_url_for
+
+            front_matter["release_url"] = release_url_for(
+                str(release_entry["repo"]),
+                latest_rel,
+                str(release_entry.get("datasource", "github-releases")),
+            )
 
     item_tracker = _get_item_tracker(week_id_value, project_name, item.get("name"))
     research_data = None
@@ -232,7 +256,6 @@ def generate_tool_page_content(
         front_matter, default_flow_style=False, allow_unicode=True
     )
 
-    cfg = load_config()
     template_file = cfg.templates_dir / "tool_page.md.j2"
     if template_file.exists():
         loader = jinja2.FileSystemLoader(searchpath=str(cfg.templates_dir))

@@ -18,6 +18,12 @@ class RunCommands:
         """Runs the ETL pipeline."""
         run_etl(input_path=input_path, output_dir=output_dir)
 
+    def releases(self, seed: bool = False, output_dir: str | None = None):
+        """Syncs data/releases manifests for Tier-1 CNCF projects (optionally seeding via GitHub GraphQL)."""
+        from src.pipeline.releases import sync_releases
+        stats = sync_releases(output_dir=output_dir, seed_missing=seed)
+        print(stats)
+
     def models(self):
         """Lists available AI models and current configuration."""
         from scripts.list_models import list_models

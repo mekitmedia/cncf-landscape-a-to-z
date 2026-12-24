@@ -1,0 +1,44 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Lima
+  slug: lima
+  cncf_status: incubating
+  datasource: github-releases
+  repo: lima-vm/lima
+  versioning: semver
+  latest_release: v2.3.1
+- name: Linkerd
+  slug: linkerd
+  cncf_status: graduated
+  datasource: github-releases
+  repo: linkerd/linkerd2
+  versioning: semver
+  latest_release: edge-26.12.4
+- name: Litmus
+  slug: litmus
+  cncf_status: incubating
+  datasource: github-releases
+  repo: litmuschaos/litmus
+  versioning: semver
+  latest_release: 3.33.0
+- name: Logging Operator (Kube Logging)
+  slug: logging_operator_(kube_logging)
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: kube-logging/logging-operator
+  versioning: semver
+  latest_release: 6.10.0
+- name: Longhorn
+  slug: longhorn
+  cncf_status: incubating
+  datasource: github-releases
+  repo: longhorn/longhorn
+  versioning: semver
+  latest_release: v1.13.1
+- name: LoxiLB
+  slug: loxilb
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: loxilb-io/loxilb
+  versioning: semver
+  latest_release: v0.9.8.8

@@ -1,0 +1,9 @@
+# Per-project release tracking overrides (keyed by project name or slug).
+# Supported fields per entry:
+#   repo: "owner/repo"           # Override GitHub repo slug (useful for org-only URLs)
+#   datasource: github-tags      # github-releases | github-tags
+#   versioning: semver           # semver | loose | calver | regex:...
+#   extractVersion: "^v?(?<version>.*)$"
+#   exclude: true                # Exclude from release tracking
+#   include: true                # Opt-in a non-CNCF project into tracking
+{}

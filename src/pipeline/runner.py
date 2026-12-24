@@ -22,6 +22,7 @@ from src.pipeline.load import (
     build_changelog,
     update_rotation_state,
 )
+from src.pipeline.releases import sync_releases
 from src.logger import get_logger
 from src.tracker import get_tracker
 from pathlib import Path
@@ -123,5 +124,10 @@ def run_etl(
 
     build_changelog(old_items, new_items, output_dir)
     update_rotation_state(output_dir)
+    sync_releases(
+        landscape_by_letter=landscape_by_letter,
+        output_dir=output_dir,
+        seed_missing=False,
+    )
 
     logger.info("Landscape processing finished")

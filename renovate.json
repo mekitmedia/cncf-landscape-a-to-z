@@ -1,0 +1,63 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Continuous CNCF project release tracking via custom regex manager on data/releases/",
+  "enabledManagers": [
+    "custom.regex"
+  ],
+  "dependencyDashboard": true,
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 15,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track latest releases for Tier-1 CNCF projects in data/releases/<week>.yaml",
+      "managerFilePatterns": [
+        "/^data/releases/\\d{2}-[A-Z]\\.yaml$/"
+      ],
+      "matchStrings": [
+        "datasource:\\s*(?<datasource>github-releases|github-tags)\\n\\s*repo:\\s*[\"']?(?<depName>[^\"'\\s]+)[\"']?\\n\\s*versioning:\\s*[\"']?(?<versioning>[^\"'\\s]+)[\"']?(?:\\n\\s*extractVersion:\\s*[\"']?(?<extractVersion>[^\"'\\n]+)[\"']?)?\\n\\s*latest_release:\\s*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Ignore pre-releases by default to avoid alpha/beta/rc churn",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "ignoreUnstable": true
+    },
+    {
+      "description": "Group minor and patch release bumps per letter manifest (schedule is controlled by .github/workflows/renovate.yml)",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "CNCF releases ({{packageFile}})",
+      "groupSlug": "cncf-releases-{{packageFile}}",
+      "labels": [
+        "cncf-release",
+        "automated"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Keep major releases individual with upstream release notes for editorial visibility",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "cncf-release",
+        "cncf-major-release",
+        "editorial-review"
+      ],
+      "automerge": false
+    }
+  ]
+}

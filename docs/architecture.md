@@ -109,6 +109,7 @@ To prevent race conditions and merge conflicts across workflows, each component 
 |---|---|---|---|---|
 | `data/index/*.yaml` | ✅ Write | ❌ Read-only | ❌ Read-only | ❌ Read-only |
 | `data/weeks/*/categories/*.yaml` | ✅ Write | ❌ Read-only | ❌ Read-only | ❌ Read-only |
+| `data/releases/*.yaml` | ✅ Seed/Prune only | ❌ Read-only | ❌ Read-only | 🔄 Renovate (`latest_release`) |
 | `data/weeks/*/research/*.yaml` | ❌ Never | ✅ Write | ❌ Read-only | ❌ Read-only |
 | `data/weeks/*/tracker.yaml` | ❌ Init only | ❌ Read-only | ❌ Read-only | ✅ Write |
 | `website/content/tools/*.md` | ❌ Never | ❌ Never | ✅ Write | ❌ Read-only |

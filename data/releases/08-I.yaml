@@ -1,0 +1,30 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Inclavare Containers
+  slug: inclavare_containers
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: inclavare-containers/inclavare-containers
+  versioning: semver
+  latest_release: v0.6.2
+- name: Inspektor Gadget
+  slug: inspektor_gadget
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: inspektor-gadget/inspektor-gadget
+  versioning: semver
+  latest_release: v0.59.1
+- name: Interlink
+  slug: interlink
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: interlink-hq/interLink
+  versioning: semver
+  latest_release: 0.6.4
+- name: Istio
+  slug: istio
+  cncf_status: graduated
+  datasource: github-releases
+  repo: istio/istio
+  versioning: semver
+  latest_release: 1.32.2

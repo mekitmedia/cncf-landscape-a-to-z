@@ -95,6 +95,11 @@
                         <i data-lucide="external-link" class="w-4 h-4"></i> Official Website
                     </a>
                     {{ end }}
+                    {{ if .Params.latest_release }}
+                    <a href="{{ .Params.release_url | default .Params.repo_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Params.project_name }} latest release {{ .Params.latest_release }} (opens in a new tab)" title="View latest release {{ .Params.latest_release }}" class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg hover:bg-emerald-100 hover:text-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none transition-colors font-medium">
+                        <i data-lucide="tag" class="w-4 h-4"></i> Latest Release: <code class="font-mono text-xs font-bold">{{ .Params.latest_release }}</code>
+                    </a>
+                    {{ end }}
                 </div>
             </div>
 

@@ -1,0 +1,30 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Easegress
+  slug: easegress
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: easegress-io/easegress
+  versioning: semver
+  latest_release: v2.11.0
+- name: Emissary-Ingress
+  slug: emissary-ingress
+  cncf_status: incubating
+  datasource: github-releases
+  repo: emissary-ingress/emissary
+  versioning: semver
+  latest_release: v4.2.0
+- name: Envoy
+  slug: envoy
+  cncf_status: graduated
+  datasource: github-releases
+  repo: envoyproxy/envoy
+  versioning: semver
+  latest_release: v1.40.2
+- name: Eraser
+  slug: eraser
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: eraser-dev/eraser
+  versioning: semver
+  latest_release: v1.4.2

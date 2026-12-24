@@ -1,0 +1,44 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Velero
+  slug: velero
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: velero-io/velero
+  versioning: semver
+  latest_release: v1.19.0
+- name: Virtual Kubelet
+  slug: virtual_kubelet
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: virtual-kubelet/virtual-kubelet
+  versioning: semver
+  latest_release: v1.14.1
+- name: Visual Studio Code Kubernetes Tools
+  slug: visual_studio_code_kubernetes_tools
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: vscode-kubernetes-tools/vscode-kubernetes-tools
+  versioning: semver
+  latest_release: 2.0.0
+- name: Vitess
+  slug: vitess
+  cncf_status: graduated
+  datasource: github-releases
+  repo: vitessio/vitess
+  versioning: semver
+  latest_release: v24.0.6
+- name: VMAPI
+  slug: vmapi
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: vm-api/vm-api
+  versioning: semver
+  latest_release_pending: true
+- name: Volcano
+  slug: volcano
+  cncf_status: incubating
+  datasource: github-releases
+  repo: volcano-sh/volcano
+  versioning: semver
+  latest_release: v1.16.1

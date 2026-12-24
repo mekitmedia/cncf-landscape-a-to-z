@@ -1,0 +1,9 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Jaeger
+  slug: jaeger
+  cncf_status: graduated
+  datasource: github-releases
+  repo: jaegertracing/jaeger
+  versioning: semver
+  latest_release: v2.23.0

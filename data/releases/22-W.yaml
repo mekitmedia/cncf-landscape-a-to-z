@@ -1,0 +1,9 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: WasmEdge Runtime
+  slug: wasmedge_runtime
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: WasmEdge/WasmEdge
+  versioning: semver
+  latest_release: 0.19.0

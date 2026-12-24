@@ -1,0 +1,132 @@
+name: Renovate Release Tracker
+
+on:
+  schedule:
+    # Twice weekly (Mon & Thu 04:00 UTC)
+    - cron: '0 4 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: 'Manifest shard to scan (use "all" for Tier-1, or a letter range shard)'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - a-g
+          - h-m
+          - n-s
+          - t-z
+      dry_run:
+        description: 'Renovate dry-run mode'
+        required: true
+        default: 'none'
+        type: choice
+        options:
+          - none
+          - extract
+          - lookup
+          - full
+      log_level:
+        description: 'Renovate log verbosity'
+        required: true
+        default: 'info'
+        type: choice
+        options:
+          - info
+          - debug
+
+# Uses only the built-in GITHUB_TOKEN (no extra PAT or GitHub App secret required).
+# Note: PRs created with GITHUB_TOKEN do not automatically trigger `pull_request`
+# workflows; merging a PR manually triggers `releases.yml` (ad-hoc enqueue) and
+# `website.yaml` (Hugo Pages deploy).
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: renovate-${{ github.ref }}-${{ inputs.shard || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # When scaling to all ~860 repos, switch the scheduled default from
+        # '["all"]' to '["a-g", "h-m", "n-s", "t-z"]' so each shard runs with
+        # its own branchPrefix, Dependency Dashboard issue, and cache key.
+        shard: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.shard) || '["all"]') }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Resolve shard configuration
+        id: shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          case "$SHARD" in
+            all)
+              echo 'include_paths=["/^data/releases/\\d{2}-[A-Z]\\.yaml$/"]' >> "$GITHUB_OUTPUT"
+              echo 'branch_prefix=renovate/' >> "$GITHUB_OUTPUT"
+              echo 'dashboard_title=CNCF Release Tracking Dashboard' >> "$GITHUB_OUTPUT"
+              ;;
+            a-g)
+              echo 'include_paths=["/^data/releases/0[0-6]-[A-G]\\.yaml$/"]' >> "$GITHUB_OUTPUT"
+              echo 'branch_prefix=renovate/shard-a-g/' >> "$GITHUB_OUTPUT"
+              echo 'dashboard_title=CNCF Release Tracking Dashboard (A-G)' >> "$GITHUB_OUTPUT"
+              ;;
+            h-m)
+              echo 'include_paths=["/^data/releases/(0[7-9]|1[0-2])-[H-M]\\.yaml$/"]' >> "$GITHUB_OUTPUT"
+              echo 'branch_prefix=renovate/shard-h-m/' >> "$GITHUB_OUTPUT"
+              echo 'dashboard_title=CNCF Release Tracking Dashboard (H-M)' >> "$GITHUB_OUTPUT"
+              ;;
+            n-s)
+              echo 'include_paths=["/^data/releases/1[3-8]-[N-S]\\.yaml$/"]' >> "$GITHUB_OUTPUT"
+              echo 'branch_prefix=renovate/shard-n-s/' >> "$GITHUB_OUTPUT"
+              echo 'dashboard_title=CNCF Release Tracking Dashboard (N-S)' >> "$GITHUB_OUTPUT"
+              ;;
+            t-z)
+              echo 'include_paths=["/^data/releases/(19|2[0-5])-[T-Z]\\.yaml$/"]' >> "$GITHUB_OUTPUT"
+              echo 'branch_prefix=renovate/shard-t-z/' >> "$GITHUB_OUTPUT"
+              echo 'dashboard_title=CNCF Release Tracking Dashboard (T-Z)' >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Unsupported shard: $SHARD" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Restore Renovate repository cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/renovate/cache/renovate/repository
+          key: renovate-repo-cache-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            renovate-repo-cache-${{ matrix.shard }}-
+
+      - name: Run Renovate (${{ matrix.shard }})
+        uses: renovatebot/github-action@v48.0.4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          LOG_LEVEL: ${{ inputs.log_level || 'info' }}
+          GITHUB_COM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENOVATE_AUTODISCOVER: 'false'
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_REPOSITORY_CACHE: enabled
+          RENOVATE_INCLUDE_PATHS: ${{ steps.shard.outputs.include_paths }}
+          RENOVATE_BRANCH_PREFIX: ${{ steps.shard.outputs.branch_prefix }}
+          RENOVATE_DEPENDENCY_DASHBOARD_TITLE: ${{ steps.shard.outputs.dashboard_title }}
+          RENOVATE_DRY_RUN: ${{ inputs.dry_run != 'none' && inputs.dry_run || '' }}
+
+      - name: Save Renovate repository cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/renovate/cache/renovate/repository
+          key: renovate-repo-cache-${{ matrix.shard }}-${{ github.run_id }}
