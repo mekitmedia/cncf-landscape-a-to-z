@@ -1,0 +1,128 @@
+name: Release Tracking
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'data/releases/**'
+      - 'renovate.json'
+      - 'src/pipeline/releases.py'
+      - 'tests/test_releases.py'
+      - '.github/workflows/releases.yml'
+      - '.github/workflows/renovate.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'data/releases/[0-9][0-9]-[A-Z].yaml'
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: 'Seed missing initial versions via GitHub GraphQL and open a PR'
+        required: false
+        default: 'false'
+        type: boolean
+
+concurrency:
+  group: release-tracking-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-releases:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Validate release manifests
+        run: uv run python -m src.pipeline.releases validate
+
+      - name: Run release tracking unit tests
+        run: PYTHONPATH=. uv run pytest tests/test_releases.py
+
+  enqueue-release-refresh:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout (with previous commit for diff)
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Enqueue significant release bumps to ad-hoc queue
+        run: uv run python -m src.pipeline.releases enqueue --base-ref HEAD~1
+
+      - name: Commit ad-hoc queue updates
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore(releases): enqueue significant release refresh tasks [skip ci]"
+          file_pattern: data/adhoc_tasks.yaml
+          branch: main
+
+  seed-releases:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' && inputs.seed == true
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Seed missing Tier-1 CNCF releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run python -m src.pipeline.releases sync --seed
+
+      - name: Validate seeded manifests
+        run: uv run python -m src.pipeline.releases validate
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "chore(releases): seed initial CNCF release versions"
+          title: "chore(releases): seed initial CNCF release versions"
+          body: "Seeds missing initial `latest_release` entries in `data/releases/` via GitHub GraphQL so Renovate can track subsequent releases."
+          branch: "releases-seed-automated"
+          base: "main"
+          add-paths: data/releases
+          delete-branch: true

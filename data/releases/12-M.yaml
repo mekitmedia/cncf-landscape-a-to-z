@@ -1,0 +1,37 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: MatrixHub
+  slug: matrixhub
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: matrixhub-ai/matrixhub
+  versioning: semver
+  latest_release: v0.2.0
+- name: Meshery
+  slug: meshery
+  cncf_status: incubating
+  datasource: github-releases
+  repo: meshery/meshery
+  versioning: semver
+  latest_release: v1.0.88
+- name: MetalLB
+  slug: metallb
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: metallb/metallb
+  versioning: semver
+  latest_release: v0.16.2
+- name: Microcks
+  slug: microcks
+  cncf_status: incubating
+  datasource: github-releases
+  repo: microcks/microcks
+  versioning: semver
+  latest_release: 1.16.0
+- name: ModelPack
+  slug: modelpack
+  cncf_status: sandbox
+  datasource: github-tags
+  repo: modelpack/model-spec
+  versioning: semver
+  latest_release: v0.0.7

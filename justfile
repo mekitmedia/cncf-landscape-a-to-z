@@ -48,6 +48,18 @@ etl:
 pr-summary:
     uv run python -m src.pipeline.pr_summary
 
+# Sync data/releases manifests from ETL data (offline, preserves Renovate versions)
+releases-sync:
+    uv run python -m src.pipeline.releases sync
+
+# Sync and seed missing Tier-1 CNCF release versions via GitHub GraphQL
+releases-seed:
+    uv run python -m src.pipeline.releases sync --seed
+
+# Validate Renovate release manifests schema
+releases-validate:
+    uv run python -m src.pipeline.releases validate
+
 # Run agentic workflow (optional limit, local)
 workflow limit="" local="":
     #!/usr/bin/env bash

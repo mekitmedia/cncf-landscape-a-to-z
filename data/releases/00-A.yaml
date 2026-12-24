@@ -1,0 +1,86 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Aeraki Mesh
+  slug: aeraki_mesh
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: aeraki-mesh/aeraki
+  versioning: semver
+  latest_release: 1.4.1
+- name: Agent Substrate
+  slug: agent_substrate
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: agent-substrate/substrate
+  versioning: semver
+  latest_release: v1.1.0
+- name: Agones
+  slug: agones
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: agones-dev/agones
+  versioning: semver
+  latest_release: v1.63.0
+- name: AI Runway
+  slug: ai_runway
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: ai-runway/airunway
+  versioning: semver
+  latest_release: v0.8.0
+- name: Akri
+  slug: akri
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: project-akri/akri
+  versioning: semver
+  latest_release: v0.14.0
+- name: Antrea
+  slug: antrea
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: antrea-io/antrea
+  versioning: semver
+  latest_release: v2.8.0
+- name: Apicurio Registry
+  slug: apicurio_registry
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: Apicurio/apicurio-registry
+  versioning: semver
+  latest_release: 3.3.7
+- name: Argo
+  slug: argo
+  cncf_status: graduated
+  datasource: github-releases
+  repo: argoproj/argo-cd
+  versioning: semver
+  latest_release: v3.6.7
+- name: Armada
+  slug: armada
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: armadaproject/armada
+  versioning: semver
+  latest_release: v0.22.26
+- name: Artifact Hub
+  slug: artifact_hub
+  cncf_status: incubating
+  datasource: github-releases
+  repo: artifacthub/hub
+  versioning: semver
+  latest_release: v1.26.0
+- name: Athenz
+  slug: athenz
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: AthenZ/athenz
+  versioning: semver
+  latest_release: v1.12.54
+- name: Atlantis
+  slug: atlantis
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: runatlantis/atlantis
+  versioning: semver
+  latest_release: v0.50.0

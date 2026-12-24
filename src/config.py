@@ -63,6 +63,7 @@ class AppConfig:
     stats_dir: Path
     extras_dir: Path
     weeks_dir: Path
+    releases_dir: Path
     website_dir: Path
     hugo_content_dir: Path
     hugo_posts_dir: Path
@@ -111,6 +112,10 @@ class Config:
     @property
     def weeks_dir(self) -> Path:
         return self.data_dir / "weeks"
+
+    @property
+    def releases_dir(self) -> Path:
+        return self.data_dir / "releases"
     
     @property
     def website_dir(self) -> Path:
@@ -159,6 +164,7 @@ class Config:
             stats_dir=self.stats_dir,
             extras_dir=self.extras_dir,
             weeks_dir=self.weeks_dir,
+            releases_dir=self.releases_dir,
             website_dir=self.website_dir,
             hugo_content_dir=self.hugo_content_dir,
             hugo_posts_dir=self.hugo_posts_dir,
@@ -216,6 +222,7 @@ def resolve_data_dirs(output_dir: Optional[str] = None) -> Dict[str, Path]:
             "stats": base / "stats",
             "extras": base / "extras",
             "weeks": base / "weeks",
+            "releases": base / "releases",
         }
 
     cfg = load_config()
@@ -225,6 +232,7 @@ def resolve_data_dirs(output_dir: Optional[str] = None) -> Dict[str, Path]:
         "stats": cfg.stats_dir,
         "extras": cfg.extras_dir,
         "weeks": cfg.weeks_dir,
+        "releases": cfg.releases_dir,
     }
 
 

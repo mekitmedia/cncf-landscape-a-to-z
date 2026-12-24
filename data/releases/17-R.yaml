@@ -1,0 +1,30 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Radius
+  slug: radius
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: radius-project/radius
+  versioning: semver
+  latest_release: v0.63.0
+- name: Ratify
+  slug: ratify
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: ratify-project/ratify
+  versioning: semver
+  latest_release: v1.4.10
+- name: Rook
+  slug: rook
+  cncf_status: graduated
+  datasource: github-releases
+  repo: rook/rook
+  versioning: semver
+  latest_release: v1.21.5
+- name: Runme Notebooks
+  slug: runme_notebooks
+  cncf_status: sandbox
+  datasource: github-releases
+  repo: runmedev/runme
+  versioning: semver
+  latest_release: v3.17.8

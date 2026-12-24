@@ -1,0 +1,37 @@
+# Managed by ETL (add/remove) & Renovate (latest_release updates).
+# Per-repo overrides belong in data/releases/overrides.yaml.
+- name: Falco
+  slug: falco
+  cncf_status: graduated
+  datasource: github-releases
+  repo: falcosecurity/falco
+  versioning: semver
+  latest_release: 0.45.2
+- name: Flatcar Container Linux
+  slug: flatcar_container_linux
+  cncf_status: incubating
+  datasource: github-releases
+  repo: flatcar/Flatcar
+  versioning: semver
+  latest_release_pending: true
+- name: Fluentd
+  slug: fluentd
+  cncf_status: graduated
+  datasource: github-releases
+  repo: fluent/fluentd
+  versioning: semver
+  latest_release: v1.20.1
+- name: Fluid
+  slug: fluid
+  cncf_status: incubating
+  datasource: github-releases
+  repo: fluid-cloudnative/fluid
+  versioning: semver
+  latest_release: v1.0.8
+- name: Flux
+  slug: flux
+  cncf_status: graduated
+  datasource: github-releases
+  repo: fluxcd/flux2
+  versioning: semver
+  latest_release: v2.10.2
