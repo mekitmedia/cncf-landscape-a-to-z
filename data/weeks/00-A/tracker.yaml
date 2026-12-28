@@ -138,14 +138,14 @@ items:
         status: completed
         started_at: '2026-08-28T01:50:22.317665Z'
         completed_at: '2026-08-28T01:50:22.317665Z'
-        output_file: research/aeraki_mesh.yaml
+        output_file: data/weeks/00-A/research/aeraki_mesh.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:34:00Z'
+        completed_at: '2026-12-28T16:34:00Z'
         output_file: website/content/tools/aeraki_mesh.md
         error_message: null
         retry_count: 0
