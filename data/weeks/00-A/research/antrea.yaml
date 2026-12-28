@@ -1,39 +1,74 @@
 project_name: Antrea
-homepage_url: https://antrea.io/
+homepage_url: https://antrea.io
 repo_url: https://github.com/antrea-io/antrea
-docs_url: https://antrea.io/docs
+docs_url: https://antrea.io/docs/
 cncf_status: sandbox
 latest_release:
-  version: v2.1.0
-  date: '2026-06-01T00:00:00Z'
-  release_notes_url: https://github.com/antrea-io/antrea/releases
-summary: A CNCF Container Network Interface (CNI) plugin based on Open vSwitch (OVS) providing high-performance pod networking and security policies.
+  version: v2.8.0
+  date: '2026-12-17T06:47:58Z'
+  release_notes_url: https://github.com/antrea-io/antrea/releases/tag/v2.8.0
+summary: Antrea is a CNCF Sandbox Kubernetes-native Layer 3/4 networking and security CNI powered by Open vSwitch (OVS), delivering Pod networking, tiered NetworkPolicies, dual-stack Egress, multi-cluster federation, and live flow observability on both Linux and Windows Nodes.
 key_features:
-- Open vSwitch (OVS) data plane supporting Linux, Windows, and hardware offload.
-- Rich network policy enforcement with Antrea Tiering and ClusterNetworkPolicies.
-- WireGuard and IPsec pod-to-pod traffic encryption.
-- Built-in network observability (traceflow, flow aggregator).
-recent_updates: Introduced advanced egress gateway enhancements and optimized Cilium service mesh interoperability.
-use_cases: Enterprise Kubernetes networking across heterogeneous Linux/Windows clusters with encrypted traffic.
+- 'Open vSwitch Data Plane: Uses programmable OVS on both Linux and Windows Nodes to implement Pod networking, Kubernetes Service load-balancing (`AntreaProxy`), NetworkPolicies, and hardware offloading.'
+- 'Controller + DaemonSet Architecture: Runs an in-memory, Protobuf-streaming `Antrea Controller` API server that computes and pushes incremental NetworkPolicy updates only to Nodes hosting matching Pods, paired with a per-Node DaemonSet running `antrea-agent` and OVS daemons.'
+- 'Antrea-Native Tiered Policies: Extends standard Kubernetes `NetworkPolicy` with `Tier`, `Antrea ClusterNetworkPolicy` (ACNP), and `Antrea NetworkPolicy` (ANP) CRDs supporting priority ordering, cluster-level policies, Node policies, L7 rules, and ICMP/IGMP/multicast controls.'
+- 'Multi-Mode Traffic & Dual-Stack Egress: Supports overlay and `noEncap`/hybrid modes; v2.8.0 adds Antrea Egress in `noEncap` mode and dual-stack IPv4/IPv6 Egress via `crd.antrea.io/v1beta2`.'
+- 'Flow Visibility & `antctl observe`: Combines Flow Exporter/Flow Aggregator (`FlowStreamService` with Kubernetes RBAC/bearer-token auth and resume tokens) and the new `antctl observe` CLI command to stream live and historical flow records.'
+- 'Traceflow & PacketCapture Diagnostics: Injects or matches real packets inside OVS via `Traceflow` CRDs (visualizable in the Antrea web UI) and captures packets via `PacketCapture` and `SupportBundleCollection` CRDs.'
+- 'Multi-Cluster Networking: Federates multiple Kubernetes clusters with a unified data plane, Multi-cluster Services, and unified security posture.'
+recent_updates: Antrea v2.8.0 shipped on December 17, 2026 with major observability, Egress, and security upgrades. Highlights include `antctl observe` for streaming flow records from Flow Aggregator, `FlowStreamService` sequence numbers/resume tokens and Kubernetes RBAC authentication, `noEncap` Antrea Egress, dual-stack Egress (`crd.antrea.io/v1beta2` with `v1beta1` kept as storage version), policy-ready Pod startup gating (`waitForControllerBeforePodStart`), host network allow rules for default-drop firewalls, and CNI plugins v1.10.0. Breaking/important changes remove standalone Windows service Agents (Pod Agents only), drop `linux/arm/v7` images/binaries, require SFTP host key verification by default for SupportBundleCollection/PacketCapture, and make ExternalIPPool gateway IPs non-allocatable and immutable.
+use_cases: High-performance Kubernetes Pod networking and microsegmentation across Linux and Windows clusters; enforcing tiered, zero-trust cluster-wide and namespace-scoped security policies; diagnosing Pod-to-Pod packet drops with Traceflow and `antctl observe`; running dual-stack and `noEncap` Egress IPs; and federating Services and policies across multi-cluster environments.
 ecosystem_perspectives:
-  strengths: High performance and strong cloud native integration for Antrea.
-  considerations: Requires architectural evaluation and cluster operational planning.
+  strengths: Mature CNCF Sandbox project (~1,822 GitHub stars on antrea-io/antrea), Apache-2.0 license, CII Best Practices badge, unified OVS data plane across both Linux and Windows Nodes, efficient incremental Protobuf policy distribution without an external controller datastore, rich built-in troubleshooting (`Traceflow`, `PacketCapture`, `antctl observe`, SupportBundleCollection), and active ~v2.8.0 release cadence.
+  considerations: Antrea Controller currently supports only a single replica (in-memory state; not required if you only need Pod connectivity without NetworkPolicy); the OVS kernel module must be present on every Linux Node, and `NodeIPAMController` (via kubeadm `--pod-network-cidr` or Antrea Controller NodeIPAM) must be enabled; v2.8.0 drops `linux/arm/v7` and standalone Windows service Agents (requiring migration to Pod Agents with no in-place upgrade); SFTP uploads now require `spec.fileServer.hostPublicKey` unless opted out; and `ExternalIPPool` gateway IPs are no longer allocatable.
   community_discussions:
-  - Active discussions across the cloud native community regarding Antrea adoption.
-interesting_facts: Antrea is widely utilized across the cloud native and open source ecosystem.
-get_started: 'Deploy Antrea on Kubernetes via official manifests: `kubectl apply -f https://github.com/antrea-io/antrea/releases/latest/download/antrea.yml`.'
+  - Kubernetes Slack #antrea channel (https://kubernetes.slack.com/messages/CR2J23M0X)
+  - Bi-weekly Antrea community meeting (Tuesdays, 5AM GMT+1) and wiki meeting minutes
+  - Mailing lists projectantrea-announce, projectantrea, and projectantrea-dev
+  - Antrea live office hours archives (https://antrea.io/live)
+interesting_facts: All Antrea Controller, Agent, OVS daemon, and `antrea-cni` components ship inside a single container image, and the Controller embeds the Kubernetes `apiserver` library to stream incremental Protobuf-encoded NetworkPolicies strictly to Nodes that host matching Pods—requiring zero persistent datastore.
+get_started: "Ensure `NodeIPAMController` is enabled (e.g., `--pod-network-cidr` with `kubeadm`) and the Open vSwitch kernel module is available on every Node, then deploy Antrea v2.8.0: `kubectl apply -f https://github.com/antrea-io/antrea/releases/download/v2.8.0/antrea.yml` (or use `docs/helm.md` for Helm installation)."
 related_tools:
-- Calico
 - Cilium
 - Flannel
+- Kubernetes
+- Prometheus
 sources:
 - id: src_readme
   title: Antrea GitHub README
-  url: https://github.com/antrea-io/antrea
+  url: https://github.com/antrea-io/antrea/blob/main/README.md
   source_type: github_readme
   quotes:
-  - '![Antrea Logo](docs/assets/logo/antrea_logo.svg)'
-  - Antrea is a [Kubernetes](https://kubernetes.io) networking solution intended
+  - "Antrea is a [Kubernetes](https://kubernetes.io) networking solution intended to be Kubernetes native. It operates at Layer 3/4 to provide networking and security services for a Kubernetes cluster, leveraging [Open vSwitch](https://www.openvswitch.org/) as the networking data plane."
+  - "Thanks to the portability of Open vSwitch, Antrea can use the same data plane implementation on both Linux and Windows Kubernetes Nodes."
+- id: src_release
+  title: Antrea v2.8.0 Release Notes
+  url: https://github.com/antrea-io/antrea/releases/tag/v2.8.0
+  source_type: github_release
+  quotes:
+  - "Add `antctl observe` to stream flow records from Flow Aggregator, with Namespace, Pod, Service, IP, label, and direction filters, historical queries, live following, and text, table, and JSON output."
+  - "Support Antrea Egress in `noEncap` mode, using tunnels for Egress traffic while preserving direct routing for regular Pod-to-Pod traffic."
+  - "Wait for NetworkPolicies selecting a new Pod to be realized before enabling its network."
+- id: src_architecture
+  title: Antrea Architecture Documentation
+  url: https://github.com/antrea-io/antrea/blob/main/docs/design/architecture.md
+  source_type: official_docs
+  quotes:
+  - "In a Kubernetes cluster, Antrea creates a Deployment that runs Antrea Controller, and a DaemonSet that includes two containers to run Antrea Agent and OVS daemons respectively, on every Node."
+  - "The API server keeps all the state in in-memory caches and does not require a datastore to persist the data."
+  - "Right now Antrea Controller supports only a single replica."
+- id: src_traceflow
+  title: Antrea Traceflow User Guide
+  url: https://github.com/antrea-io/antrea/blob/main/docs/traceflow-guide.md
+  source_type: official_docs
+  quotes:
+  - "Antrea supports using Traceflow for network diagnosis. It can inject a packet into OVS on a Node and trace the forwarding path of the packet across Nodes, and it can also trace a matched packet of real traffic from or to a Pod."
+- id: src_getting_started
+  title: Antrea Getting Started Documentation
+  url: https://github.com/antrea-io/antrea/blob/main/docs/getting-started.md
+  source_type: official_docs
+  quotes:
+  - "Antrea relies on `NodeIPAM` for per-Node CIDR allocation. `NodeIPAM` can run within the Kubernetes `kube-controller-manager`, or within the Antrea Controller."
 editorial_lock: false
-last_researched_at: '2026-09-23T21:37:50Z'
-research_version: 1
+last_researched_at: '2026-12-28T16:29:00Z'
+research_version: 2
