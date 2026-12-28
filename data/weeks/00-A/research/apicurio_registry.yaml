@@ -1,39 +1,70 @@
 project_name: Apicurio Registry
-homepage_url: https://www.apicur.io
+homepage_url: https://www.apicur.io/registry/
 repo_url: https://github.com/Apicurio/apicurio-registry
-docs_url: https://www.apicur.io/docs
+docs_url: https://www.apicur.io/registry/docs/
 cncf_status: sandbox
 latest_release:
-  version: v3.0.0
-  date: '2026-06-01T00:00:00Z'
-  release_notes_url: https://github.com/Apicurio/apicurio-registry/releases
-summary: A CNCF sandbox schema and API registry providing centralized management, storage, and evolution tracking for schemas and API contracts.
+  version: '3.3.7'
+  date: '2026-12-14T15:12:46Z'
+  release_notes_url: https://github.com/Apicurio/apicurio-registry/releases/tag/3.3.7
+summary: Apicurio Registry is a CNCF Sandbox Quarkus-based datastore for storing, validating, and governing event schemas, API designs (OpenAPI, AsyncAPI, Avro, Protobuf, JSON Schema, OpenRPC), and AI/agent artifacts (PROMPT_TEMPLATE, AGENT_CARD, MCP_TOOL, MCP_SERVER, SKILL) across event-driven and API architectures.
 key_features:
-- 'Comprehensive format support: OpenAPI, AsyncAPI, Avro, Protobuf, JSON Schema, GraphQL.'
-- Schema validation and compatibility rules preventing breaking changes in event streams.
-- Pluggable storage backends (PostgreSQL, Kafka Streams, In-Memory).
-- Integration with Kafka client serializers/deserializers (SerDes).
-recent_updates: Apicurio Registry 3.0 modernized UI and decoupled storage connector architecture.
-use_cases: Managing schema evolution in event-driven Kafka architectures and governing enterprise API contracts.
+- 'Broad Schema & API Artifact Support: Stores and versions Apache Avro, JSON Schema, Google Protobuf, AsyncAPI, OpenAPI, and OpenRPC artifacts with immutable versioning and reference tracking.'
+- 'AI/ML & Agentic Artifact Types: Extends schema governance to `PROMPT_TEMPLATE`, `AGENT_CARD` (A2A agent cards), `MCP_TOOL`, `MCP_SERVER`, and `SKILL` (`SKILL.md`) definitions, with experimental AI Agent Registry discovery and compatibility rules.'
+- 'Pluggable Storage Backends: Supports PostgreSQL/SQL databases, Apache Kafka (KafkaSQL), in-memory storage for local dev, and read-only Git repository (GitOps) storage.'
+- 'Governance Rules Engine: Enforces optional content validation, backward/forward compatibility, and integrity rules before new artifact versions can be registered.'
+- 'Kafka SerDes & Confluent Compatibility: Ships Kafka client serializers/deserializers (SerDes) and Kafka Connect integration, alongside compatibility with Confluent Schema Registry clients.'
+- 'Cloud-Native Quarkus Runtime & Operator: Built on Quarkus (Java 21 server/operator; Java 17 client SDKs/SerDes/Maven plugin) with a Kubernetes/OpenShift Operator, OLM channels (`3.3.x`, `3.x`), and OIDC authentication across REST API and UI.'
+- 'LTS & Semantic Release Policy: Follows strict SemVer with quarterly minor releases and 18-month LTS support windows (`3.3` is the current LTS series; `3.4.x` is also shipping).'
+recent_updates: Apicurio Registry `3.3.7` (GitHub latest release tag, current **3.3 LTS** branch) shipped on December 14, 2026, fixing a cross-namespace RBAC write vulnerability in the Operator via KubernetesOps and ungated ConsolePlugin creation (`CVE-2026-133354`), removing an ineffective Java4Shell workaround, and fixing a vulnerable support-chat base image. On the same day, the `3.4` minor line also published `3.4.1` (following `3.4.0` on December 10, 2026). The README notes that `3.2` and earlier are EOL and users should upgrade to `3.3` for security fixes.
+use_cases: Decoupling message schemas from Kafka producers and consumers to shrink payloads and prevent breaking changes; governing enterprise OpenAPI/AsyncAPI contracts in CI/CD via REST API, CLI, or Maven plugin; hosting Iceberg/Flink catalogs; and cataloging A2A Agent Cards, MCP servers/tools, and prompt templates in one versioned registry.
 ecosystem_perspectives:
-  strengths: High performance and strong cloud native integration for Apicurio Registry.
-  considerations: Requires architectural evaluation and cluster operational planning.
+  strengths: Apache-2.0 licensed CNCF Sandbox project (~978 GitHub stars on Apicurio/apicurio-registry) with a low-memory Quarkus Java runtime, flexible storage backends (including GitOps read-only mode), built-in Confluent Schema Registry API compatibility, OIDC security federation, a clear LTS support policy (`3.3` LTS), and early leadership on A2A/MCP AI agent artifact governance.
+  considerations: Building from source requires JDK 21+ (servers and operator target Java 21; client libraries target Java 17); `3.2` and earlier releases are no longer supported for security patches; the experimental AI Agent Registry Docker Compose quickstart ships with no authentication (local evaluation only); and Operator users on `3.3.x` should patch promptly to `3.3.7` to resolve `CVE-2026-133354`.
   community_discussions:
-  - Active discussions across the cloud native community regarding Apicurio Registry adoption.
-interesting_facts: Apicurio Registry is widely utilized across the cloud native and open source ecosystem.
-get_started: 'Run via Docker: `docker run -it -p 8080:8080 apicurio/apicurio-registry-mem:latest`.'
+  - CNCF Slack #apicurio-registry channel (https://cloud-native.slack.com/archives/C0BDWTC1DTM)
+  - Apicurio Registry GitHub Releases & Operator OLM channels
+  - FOSSA license scanning & Verify Build Workflow CI badges
+interesting_facts: Apicurio Registry runs on Quarkus for fast startup and low memory footprint, and has expanded beyond traditional Kafka/OpenAPI schemas into LLMOps and AI agents—supporting `PROMPT_TEMPLATE`, `AGENT_CARD`, `MCP_TOOL`, `MCP_SERVER`, and even `SKILL` (`SKILL.md`) artifacts.
+get_started: "Run the registry locally with Docker (`docker run -it -p 8080:8080 apicurio/apicurio-registry:3.3.7` and optionally the UI container `apicurio/apicurio-registry-ui:3.3.7` on port 8888), or try the unauthenticated local AI Agent Registry demo stack via `docker compose -f distro/docker-compose/ai-agent-registry/docker-compose.yml up -d`."
 related_tools:
-- Confluent Schema Registry
-- Buf
+- Kafka
+- Avro
+- Apache Flink
 - SchemaHero
+- Kubernetes
+- Helm
 sources:
 - id: src_readme
   title: Apicurio Registry GitHub README
-  url: https://github.com/Apicurio/apicurio-registry
+  url: https://github.com/Apicurio/apicurio-registry/blob/main/README.md
   source_type: github_readme
   quotes:
-  - '![Apicurio Registry](branding/logos/svg/apicurio_registry_logo_default.svg)'
-  - An API/Schema registry - stores and retrieves APIs and Schemas.
+  - "An API/Schema registry - stores and retrieves APIs and Schemas."
+  - "**3.3 is the current LTS version**; 3.2 and earlier are no longer supported, so upgrade to 3.3 to keep receiving security fixes."
+  - "You can enable authentication for both the REST APIs and the user interface using an OpenID Connect (OIDC) server."
+- id: src_release
+  title: Apicurio Registry 3.3.7 Release Notes
+  url: https://github.com/Apicurio/apicurio-registry/releases/tag/3.3.7
+  source_type: github_release
+  quotes:
+  - "Operator: cross-namespace RBAC write via KubernetesOps and ungated ConsolePlugin creation (CVE-2026-133354) (3.3.x) (#11739)"
+  - "3.3.x: remove ineffective Java4Shell workaround and fix vulnerable support-chat base image (#11577)"
+- id: src_intro
+  title: Introduction to Apicurio Registry Documentation
+  url: https://github.com/Apicurio/apicurio-registry/blob/main/docs/modules/ROOT/pages/getting-started/assembly-intro-to-the-registry.adoc
+  source_type: official_docs
+  quotes:
+  - "Multiple payload formats for standard event schema and API specifications such as Apache Avro, JSON Schema, Google Protobuf, AsyncAPI, OpenAPI, OpenRPC, and more."
+  - "AI/ML artifact types for LLMOps and AI agents: PROMPT_TEMPLATE for version-controlled prompts with variable schemas, AGENT_CARD for Agent-to-Agent (A2A) agent cards, MCP_TOOL and MCP_SERVER for Model Context Protocol (MCP) tool and server definitions, and SKILL for Agent Skills (`SKILL.md`)."
+  - "Pluggable {registry} storage options for storing content in Apache Kafka or PostgreSQL database, or for serving read-only content from a Git repository."
+- id: src_release_341
+  title: Apicurio Registry 3.4.1 Release Notes
+  url: https://github.com/Apicurio/apicurio-registry/releases/tag/3.4.1
+  source_type: github_release
+  quotes:
+  - "Operator: cross-namespace RBAC write via KubernetesOps and ungated ConsolePlugin creation (CVE-2026-133354) (3.4.x) (#11738)"
+  - "Operator versions released after a newer minor have no OLM upgrade path (#11694)"
 editorial_lock: false
-last_researched_at: '2026-09-23T21:37:50Z'
-research_version: 1
+last_researched_at: '2026-12-28T16:32:00Z'
+research_version: 2
