@@ -1,0 +1,76 @@
+project_name: AI Runway
+homepage_url: https://ai-runway.github.io/airunway/
+repo_url: https://github.com/ai-runway/airunway
+docs_url: https://ai-runway.github.io/airunway/
+cncf_status: sandbox
+latest_release:
+  version: v0.8.0
+  date: '2026-09-10T07:56:16Z'
+  release_notes_url: https://github.com/ai-runway/airunway/releases/tag/v0.8.0
+summary: AI Runway is a CNCF Sandbox Kubernetes-native platform that provides a web UI and a unified ModelDeployment CRD (plus v1alpha1 AgentDeployment APIs) to deploy and manage AI inference workloads across multiple providers and engines.
+key_features:
+- 'Unified Kubernetes CRDs (`airunway.ai/v1alpha1`): Defines a single `ModelDeployment` API across inference providers—automatically selecting engines/providers and reporting unified status—alongside `AgentDeployment` and `AgentProviderConfig` APIs introduced in v0.8.0.'
+- 'Multi-Provider Shims: Supports NVIDIA Dynamo, KubeRay, KAITO (including CPU-only via llama.cpp), llm-d, and Direct vLLM through pluggable provider shim manifests registered as `InferenceProviderConfig` CRDs.'
+- 'Multiple Inference Engines: Orchestrates vLLM, SGLang, TensorRT-LLM, and llama.cpp with OpenAI-compatible `/v1/chat/completions` endpoints.'
+- 'Decoupled Architecture: Separates the core Go (Kubebuilder) operator and provider adapters from an optional TypeScript (Hono/Bun) REST API and swappable frontends (bundled React UI, Headlamp plugin, or custom CLI).'
+- 'Gateway API Inference Extension Integration: Automatically provisions an `InferencePool`, Endpoint Picker (EPP), and `HTTPRoute` per `ModelDeployment` to expose models through one unified Gateway endpoint (pinned to GAIE `v1.5.0` in repo docs).'
+- 'Observability, Cost & Storage Controls: Includes real-time status, log streaming, Prometheus metrics, GPU fit checks, cost estimation, and persistent `modelCache`/`compilationCache` PVC volume wiring.'
+- 'Agent Runtime Support (v0.8.0): Adds early YAML/API-driven agent deployments for CrewAI, LangGraph, OpenClaw, and Hermes across container, kagent, and Orka providers.'
+recent_updates: AI Runway v0.8.0 shipped on September 10, 2026 under the project's new GitHub organization `ai-runway/airunway` (moving container images to `ghcr.io/ai-runway/airunway/<component>:0.8.0`). Highlights include initial `AgentDeployment` and `AgentProviderConfig` APIs (CrewAI, LangGraph, OpenClaw, Hermes), integration and runtime setup diagnostics in both the dashboard and Headlamp plugin, namespace-preserving gateway updates that avoid restarting the shared router when adding models, explicit `IncompatibleUpstream` status reporting for runtime mismatches, llm-d serving health probes, and a three-phase controller/webhook installation and upgrade sequence.
+use_cases: Standardizing multi-engine LLM and model inference deployments across Kubernetes GPU/CPU clusters with one CRD; providing self-service HuggingFace model browsing and GPU fit checks via a standalone UI or Headlamp plugin; unifying OpenAI-compatible model routing behind Gateway API Inference Extension; and experimenting with declarative Kubernetes agent deployments (CrewAI, LangGraph, OpenClaw, Hermes).
+ecosystem_perspectives:
+  strengths: Cleanly decouples the Kubebuilder control plane from swappable UIs (React dashboard and Headlamp plugin), abstracts five distinct inference runtimes behind a single `ModelDeployment` API, integrates natively with Kubernetes Gateway API Inference Extension (`InferencePool`, EPP, `HTTPRoute`), and publishes Apache-2.0 licensed multi-arch (`amd64`/`arm64`) binaries and 15 container image families.
+  considerations: APIs remain `v1alpha1` and under heavy development (not yet considered stable); checked-in manifests reference `latest`, so production upgrades require pulling the `v0.8.0` tag and pinning `0.8.0` images explicitly; fresh installs and upgrades require a strict three-phase webhook guard sequence; v0.8.0 release notes document known provider issues with default KubeRay/llm-d scheduler images, single-GPU vLLM/llm-d updates, and Direct vLLM scale-to-zero/readiness; and the standalone CLI's `--version` flag still reports an older `v1.0.0` string (use `/api/health/version` instead).
+  community_discussions:
+  - CNCF Slack #airunway channel (https://slack.cncf.io/)
+  - GitHub Issues (https://github.com/ai-runway/airunway/issues)
+  - AI Runway Project Roadmap (https://github.com/orgs/ai-runway/projects/2)
+  - AI-assisted prompt request guidelines in CONTRIBUTING.md
+interesting_facts: AI Runway migrated from `ghcr.io/kaito-project/airunway` to its dedicated `ai-runway/airunway` organization with v0.8.0. It also provides a full-featured Headlamp dashboard plugin and accepts documented AI-assisted prompt requests alongside traditional pull requests.
+get_started: "Run locally with the standalone binary (`./airunway` and open `http://localhost:3001`), or deploy to Kubernetes using the documented three-phase webhook-guard sequence: apply `deploy/agentdeployment-webhook-guard.yaml`, apply `deploy/controller.yaml` and restart/wait for `airunway-controller-manager`, apply `deploy/agentdeployment-webhook.yaml` and wait for `caBundle` injection before deleting the guard, then optionally apply `deploy/dashboard.yaml` and at least one provider shim (e.g., `providers/vllm/deploy/vllm.yaml` or `providers/kaito/deploy/kaito.yaml`)."
+related_tools:
+- KAITO
+- KubeRay
+- vLLM
+- Headlamp
+- Gateway API
+sources:
+- id: src_readme
+  title: AI Runway GitHub README
+  url: https://github.com/ai-runway/airunway/blob/main/README.md
+  source_type: github_readme
+  quotes:
+  - "AI Runway gives you a web UI and a unified Kubernetes CRD (`ModelDeployment`) to deploy models across multiple inference providers."
+  - "AI Runway is still under heavy development and the APIs are not currently considered stable."
+  - "We are a Cloud Native Computing Foundation sandbox project. Participation in the AI Runway community is governed by the [CNCF Code of Conduct](CODE_OF_CONDUCT.md)."
+- id: src_release
+  title: AI Runway v0.8.0 Release Notes
+  url: https://github.com/ai-runway/airunway/releases/tag/v0.8.0
+  source_type: github_release
+  quotes:
+  - "This release introduces the first agent deployment APIs and runtime images, alongside clearer provider setup and fixes for model serving and gateway routing."
+  - "when an installed upstream runtime does not support fields emitted by its provider, deployment status now reports `IncompatibleUpstream` instead of silently dropping those fields."
+  - "Use container images under `ghcr.io/ai-runway/airunway/<component>:0.8.0`. The v0.7.0 images remain under `ghcr.io/kaito-project/airunway`."
+- id: src_architecture
+  title: AI Runway Architecture Documentation
+  url: https://github.com/ai-runway/airunway/blob/main/docs/architecture.md
+  source_type: official_docs
+  quotes:
+  - "AI Runway is a **fully decoupled** platform. The core value lives in the Kubernetes controller and CRDs."
+  - "The UI is an optional, swappable layer that communicates exclusively through a REST API."
+- id: src_gateway
+  title: AI Runway Gateway API Inference Extension Documentation
+  url: https://github.com/ai-runway/airunway/blob/main/docs/gateway.md
+  source_type: official_docs
+  quotes:
+  - "When gateway integration is active, AI Runway automatically creates an **InferencePool**, **Endpoint Picker (EPP)**, and an **HTTPRoute** for each `ModelDeployment`."
+  - "Instead of accessing each model's Service individually, you deploy a single Gateway and call **all** models through one endpoint using the standard OpenAI-compatible API."
+- id: src_crd
+  title: AI Runway CRD Reference
+  url: https://github.com/ai-runway/airunway/blob/main/docs/crd-reference.md
+  source_type: official_docs
+  quotes:
+  - "Unified API for deploying ML models."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:26:00Z'
+research_version: 1
