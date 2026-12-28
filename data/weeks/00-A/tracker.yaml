@@ -138,14 +138,14 @@ items:
         status: completed
         started_at: '2026-08-28T01:50:22.317665Z'
         completed_at: '2026-08-28T01:50:22.317665Z'
-        output_file: research/aeraki_mesh.yaml
+        output_file: data/weeks/00-A/research/aeraki_mesh.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:34:00Z'
+        completed_at: '2026-12-28T16:34:00Z'
         output_file: website/content/tools/aeraki_mesh.md
         error_message: null
         retry_count: 0
@@ -219,9 +219,9 @@ items:
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:30:00Z'
+        completed_at: '2026-12-28T16:30:00Z'
         output_file: website/content/tools/akri.md
         error_message: null
         retry_count: 0
@@ -352,9 +352,9 @@ items:
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:29:00Z'
+        completed_at: '2026-12-28T16:29:00Z'
         output_file: website/content/tools/antrea.md
         error_message: null
         retry_count: 0
@@ -770,9 +770,9 @@ items:
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:32:00Z'
+        completed_at: '2026-12-28T16:32:00Z'
         output_file: website/content/tools/apicurio_registry.md
         error_message: null
         retry_count: 0
@@ -936,14 +936,14 @@ items:
         status: completed
         started_at: '2026-08-12T13:27:22'
         completed_at: '2026-08-12T13:27:22'
-        output_file: research/armada.yaml
+        output_file: data/weeks/00-A/research/armada.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:33:00Z'
+        completed_at: '2026-12-28T16:33:00Z'
         output_file: website/content/tools/armada.md
         error_message: null
         retry_count: 0
@@ -1012,14 +1012,14 @@ items:
         status: completed
         started_at: '2026-08-30T01:46:42.500399Z'
         completed_at: '2026-08-30T01:46:42.500399Z'
-        output_file: research/athenz.yaml
+        output_file: data/weeks/00-A/research/athenz.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:31:00Z'
+        completed_at: '2026-12-28T16:31:00Z'
         output_file: website/content/tools/athenz.md
         error_message: null
         retry_count: 0
@@ -1264,9 +1264,9 @@ items:
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:27:00Z'
+        completed_at: '2026-12-28T16:27:00Z'
         output_file: website/content/tools/agones.md
         error_message: null
         retry_count: 0
@@ -1359,9 +1359,9 @@ items:
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:28:00Z'
+        completed_at: '2026-12-28T16:28:00Z'
         output_file: website/content/tools/agent_substrate.md
         error_message: null
         retry_count: 0
@@ -1389,10 +1389,10 @@ items:
   AI Runway:
     tasks:
       research:
-        status: pending
-        started_at: null
-        completed_at: null
-        output_file: null
+        status: completed
+        started_at: '2026-12-28T16:26:00Z'
+        completed_at: '2026-12-28T16:26:00Z'
+        output_file: data/weeks/00-A/research/ai_runway.yaml
         error_message: null
         retry_count: 0
         agent: researcher

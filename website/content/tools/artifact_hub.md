@@ -5,10 +5,12 @@ date: '2026-10-04T18:37:38.935534'
 description: Artifact Hub is a web-based application that enables finding, installing,
   and publishing Cloud Native packages
 homepage_url: https://artifacthub.io
+latest_release: v1.26.0
 layout: single
 letter: A
 lifecycle_stage: tech_writing
 project_name: Artifact Hub
+release_url: https://github.com/artifacthub/hub/releases/tag/v1.26.0
 repo_url: https://github.com/artifacthub/hub
 status: completed
 title: Artifact Hub

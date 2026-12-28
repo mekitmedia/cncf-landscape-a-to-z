@@ -1,25 +1,87 @@
 project_name: Agones
-homepage_url: https://agones.dev/site/
+homepage_url: https://agones.dev
 repo_url: https://github.com/agones-dev/agones
+docs_url: https://agones.dev/site/docs/
 cncf_status: sandbox
-summary: Agones is a library for hosting, running and scaling dedicated game servers on Kubernetes.
+latest_release:
+  version: v1.63.0
+  date: '2026-12-17T00:15:42Z'
+  release_notes_url: https://github.com/agones-dev/agones/releases/tag/v1.63.0
+summary: Agones is a CNCF Sandbox open-source platform for hosting, running, scaling, and orchestrating dedicated multiplayer game servers on Kubernetes using custom controllers, GameServer/Fleet CRDs, and an integrated game server SDK.
 key_features:
-- Define a single GameServer, and/or large game server Fleets within Kubernetes - either through yaml or via the API
-- Manage GameServer lifecycles - including health checking and connection information
-- Fleet Autoscaling capabilities that integrate with Kubernetes' native cluster autoscaling
-- Gameserver specific metric exports and dashboards for ops teams
-recent_updates: Active development and continuous updates via GitHub releases.
-use_cases: Hosting multiplayer games requiring dedicated servers on Kubernetes.
-interesting_facts: Agones is derived from the Greek word agōn which roughly translates to 'contest', 'competition at games' and 'gathering'.
-get_started: Check out the official documentation on the Agones website at agones.dev.
+- 'GameServer & Port Policies (`agones.dev/v1`): Models individual dedicated game servers as Kubernetes custom resources with `Dynamic`, `Static`, `Passthrough`, or `None` port policies to expose direct client connections.'
+- 'Fleet & Warm-Pool Management: Maintains warm sets of `Ready` or `Allocated` GameServers with `RollingUpdate` (`maxSurge`/`maxUnavailable`, default 25%) or `Recreate` strategies so active player sessions are never terminated during rollouts.'
+- 'Scheduling Modes (`Packed` vs `Distributed`): Uses `Packed` scheduling (default) to bin-pack servers onto dynamic cloud node pools, or `Distributed` scheduling to spread load evenly across static bare-metal or on-premises clusters.'
+- 'FleetAutoscaler (`autoscaling.agones.dev/v1`): Automatically scales Fleets to preserve an absolute or percentage Ready buffer above Allocated game server counts, integrating with native Kubernetes cluster autoscaling.'
+- 'Integrated Game Server SDK (Stable Counters & Lists): Provides lifecycle management (health checking, `Ready()` state transitions, configuration) and, as of v1.63.0, stable Counter and List RPCs in the Go, C#, and Rust SDKs.'
+- 'Wasm Allocation Plugins (Alpha in v1.63.0): Optional `WasmAllocation` feature gate lets a WebAssembly plugin inspect and mutate the selected `GameServer` JSON during `GameServerAllocation` (including through the allocator service).'
+- 'Operations & Observability: Exports GameServer-specific metrics and dashboards, includes a Helm-managed ping service and PodDisruptionBudgets, and supports arbitrary extra manifests via `agones.extraObjects` (v1.63.0).'
+recent_updates: Agones v1.63.0 shipped on December 17, 2026, promoting Counters and Lists to the stable SDK proto and the Go, C#, and Rust SDKs, while removing the alpha `PlayerTracking` feature and `PlayerAllocationFilter` feature gate (a breaking change requiring migration to Counters and Lists). It also promotes `WasmAllocation` plugins to Alpha (off by default), updates supported Kubernetes versions to 1.35, 1.36, and 1.37, adds exponential backoff (10s up to 5m with `SidecarContainers`) for GameServers becoming Unhealthy before `Ready()`, fixes concurrency/reconnect bugs in the batch processor allocator handler, and adds `agones.extraObjects` to the Helm chart.
+use_cases: Hosting stateful, latency-sensitive dedicated multiplayer game servers on cloud or on-premises Kubernetes clusters; running warm Fleet pools with zero-disruption rolling updates for live game patches; integrating external matchmakers directly with Kubernetes APIs or the allocator service via `GameServerAllocation`; and running Linux game server binaries alongside backend game services on a unified Kubernetes platform.
+ecosystem_perspectives:
+  strengths: Strong community and ecosystem adoption (~7,129 GitHub stars on agones-dev/agones), Apache-2.0 license, OpenSSF Best Practices badge, language-agnostic Linux container support, built-in cloud vs on-prem scheduling strategies (`Packed`/`Distributed`), active ~1.63 release cadence supporting Kubernetes 1.35–1.37, and clear consolidation on Counters and Lists for capacity tracking.
+  considerations: Production deployments should isolate Agones control-plane pods on dedicated node pools labeled `agones.dev/agones-system=true` (with matching `NoExecute` taint); Helm chart installation docs now specify Helm 4.1.3+ (use `--skip-schema-validation` if an edge case trips Helm schema validation); v1.63.0 removes alpha `PlayerTracking` (`spec.players`, `status.players`, SDK methods), breaking callers that have not migrated to Counters and Lists; and `WasmAllocation` remains Alpha and disabled by default.
+  community_discussions:
+  - Annual Agones Survey (open until 15 February 2027, linked in v1.63.0 release notes)
+  - Agones Slack workspace and agones-discuss mailing list (https://groups.google.com/forum/#!forum/agones-discuss)
+  - Agones Release Process docs (https://github.com/agones-dev/agones/blob/main/docs/governance/release_process.md)
+  - OpenSSF Best Practices & FOSSA license checks
+interesting_facts: The name Agones derives from the Greek word agōn, roughly translating to 'contest', 'competition at games', and 'gathering'. The project originally launched at Google (`googleforgames/agones`) in 2018 and is now hosted under `agones-dev/agones` with its first Annual Agones Survey running through February 15, 2027.
+get_started: "With Helm 4.1.3+ and a supported Kubernetes cluster (1.35, 1.36, or 1.37), install Agones into a dedicated namespace: `helm repo add agones https://agones.dev/chart/stable && helm repo update && helm install my-release --namespace agones-system --create-namespace agones/agones`."
 related_tools:
 - Kubernetes
-- Docker
+- Helm
+- Prometheus
+- Armada
 sources:
 - id: src_readme
   title: Agones GitHub README
-  url: https://github.com/agones
+  url: https://github.com/agones-dev/agones/blob/main/README.md
   source_type: github_readme
   quotes:
-  - Agones is a library for hosting, running and scaling [dedicated game servers](https://en.wikipedia.org/wiki/Game_server#Dedicated_server) on [Kubernetes](https://kubernetes.io).
-  - _Agones, is derived from the Greek word agōn which roughly translates to “contest”, “competition at games” and “gathering”.
+  - "Agones is a library for hosting, running and scaling [dedicated game servers](https://en.wikipedia.org/wiki/Game_server#Dedicated_server) on [Kubernetes](https://kubernetes.io)."
+  - "With Agones, Kubernetes gets native abilities to create, run, manage and scale dedicated game server processes within Kubernetes clusters using standard Kubernetes tooling and APIs."
+  - "Define a single `GameServer`, and/or large game server `Fleets` within Kubernetes - either through yaml or via the API"
+- id: src_release
+  title: Agones v1.63.0 Release Notes
+  url: https://github.com/agones-dev/agones/releases/tag/v1.63.0
+  source_type: github_release
+  quotes:
+  - "This release makes Counters and Lists stable in the Go, C# and Rust SDKs, includes a breaking change that removes the Alpha PlayerTracking feature and its feature gate, and promotes Wasm allocation plugins to Alpha, so a WebAssembly plugin can change a GameServer as part of allocation."
+  - "Agones now supports Kubernetes 1.35, 1.36, and 1.37."
+  - "Added the agones.extraObjects Helm value, which renders arbitrary extra Kubernetes manifests through the chart."
+- id: src_overview
+  title: Agones Overview Documentation
+  url: https://github.com/agones-dev/agones/blob/main/site/content/en/docs/Overview/_index.md
+  source_type: official_docs
+  quotes:
+  - "Any game server that can run on Linux can be hosted and orchestrated on Agones - in any language, or set of dependencies."
+  - "Run and update Fleets of Game Servers, without worrying about having Game Servers shutdown that have active players"
+- id: src_fleet
+  title: Agones Fleet Specification
+  url: https://github.com/agones-dev/agones/blob/main/site/content/en/docs/Reference/fleet.md
+  source_type: official_docs
+  quotes:
+  - "A `Fleet` is a set of warm GameServers that are available to be allocated from."
+  - "To allocate a `GameServer` from a `Fleet`, use a `GameServerAllocation`."
+- id: src_gameserver
+  title: Agones GameServer Specification
+  url: https://github.com/agones-dev/agones/blob/main/site/content/en/docs/Reference/gameserver.md
+  source_type: official_docs
+  quotes:
+  - "Like any other Kubernetes resource you describe a GameServer's desired state via a specification written in YAML or JSON to the Kubernetes API."
+- id: src_fleetautoscaler
+  title: Agones Fleet Autoscaler Specification
+  url: https://github.com/agones-dev/agones/blob/main/site/content/en/docs/Reference/fleetautoscaler.md
+  source_type: official_docs
+  quotes:
+  - "Fleet autoscaling with a buffer can be used to maintain a configured number of game server instances ready to serve players based on number of allocated instances in a Fleet."
+- id: src_helm
+  title: Agones Helm Installation Documentation
+  url: https://github.com/agones-dev/agones/blob/main/site/content/en/docs/Installation/Install%20Agones/helm.md
+  source_type: official_docs
+  quotes:
+  - "When running in production, Agones should be scheduled on a dedicated pool of nodes, distinct from where Game Servers are scheduled for better isolation and resiliency."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:27:00Z'
+research_version: 2

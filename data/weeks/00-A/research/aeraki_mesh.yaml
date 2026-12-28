@@ -1,27 +1,65 @@
 project_name: Aeraki Mesh
-homepage_url: https://www.aeraki.net/
+homepage_url: https://www.aeraki.net
 repo_url: https://github.com/aeraki-mesh/aeraki
+docs_url: https://www.aeraki.net/docs/v1.x/quickstart/
 cncf_status: sandbox
-summary: A CNCF sandbox project providing a non-intrusive, extendable way to manage any layer-7 traffic in a service mesh, extending beyond HTTP/gRPC.
+latest_release:
+  version: '1.4.1'
+  date: '2023-08-20T03:17:48Z'
+  release_notes_url: https://github.com/aeraki-mesh/aeraki/releases/tag/1.4.1
+summary: Aeraki Mesh is a CNCF Sandbox project that extends Istio and Envoy to manage non-HTTP Layer-7 protocols—such as Dubbo, Thrift, bRPC, Redis, Kafka, and proprietary RPC protocols—via its MetaProtocol Proxy, MetaRDS dynamic route server, and Istio EnvoyFilter integration.
 key_features:
-- Extends Istio to support various layer-7 protocols like Dubbo, Thrift, Kafka, Redis.
-- Uses MetaProtocol Proxy for unified traffic management.
-- Dynamic route updates through Aeraki MetaRDS.
-- Provides request-level metrics, distributed tracing, and access logs for all supported protocols.
-- Supports advanced traffic management like load balancing, circuit breaking, traffic splitting, and rate limiting.
-recent_updates: Aeraki Mesh continues to expand its protocol support and improve integration with Envoy and Istio. It allows users to write custom codecs to support proprietary layer-7 protocols.
-use_cases: Ideal for microservices architectures that use a mix of protocols (RPC, messaging, caching, databases) and need a unified service mesh to manage all of them, rather than just HTTP traffic.
-interesting_facts: Aeraki (Air-rah-ki) is the Greek word for 'breeze'. It avoids reinventing the wheel by letting existing tools handle HTTP while it manages other layer-7 protocols.
-get_started: Visit the Aeraki Mesh quickstart guide on aeraki.net to deploy it alongside an Istio installation, or install it via Helm.
+- 'Non-HTTP Layer-7 Traffic Management: Intentionally leaves HTTP/gRPC traffic to Istio while extending the mesh to Dubbo, Thrift, bRPC, Redis, Kafka, and custom proprietary RPC protocols.'
+- 'MetaProtocol Proxy Data Plane: Provides a reusable Envoy-based proxy framework with load balancing, circuit breaking, routing, rate limiting, fault injection, and auth—requiring only a protocol codec implementation and an `ApplicationProtocol` CRD to onboard new protocols.'
+- 'Aeraki MetaRDS Dynamic Routing: Solves the Envoy HTTP-only RDS limitation by delivering dynamic route updates for non-HTTP Layer-7 protocols without dropping active connections on route changes.'
+- 'Istio `EnvoyFilter` Control Plane: Watches services and high-level traffic rules, translates them into Envoy filter configurations, and pushes updates to sidecar proxies via Istio’s `EnvoyFilter` API.'
+- 'Native Envoy Filter Support (Stateful/Slot Protocols): Continues supporting Envoy’s native Dubbo, Thrift, Kafka, and Redis filters for protocols like Redis Cluster whose slot-based routing cannot be normalized under MetaProtocol.'
+- 'Observability & Traffic Controls: Supports request-level load balancing (consistent hash/sticky sessions), traffic splitting/mirroring, local and global rate limiting, message mutation, metrics, distributed tracing, access logs, and peer authorization on interface/method.'
+recent_updates: Aeraki Mesh's latest tagged release remains `1.4.1` (published August 20, 2023), which upgraded Istio dependencies to `1.18.1`, moved API and `client-go` packages into standalone repositories, added Steering Committee governance (including Alauda and Boss Zhipin), replaced `map[string]string` with `sync.Map`, and updated Go dependencies (`golang.org/x/net`, `jwx`, `runc`). Although the repository is not archived, commit activity has been sparse since March–May 2025 (dependency bumps and a README update on May 12, 2025; last push December 5, 2025).
+use_cases: Bringing legacy or polyglot RPC protocols (Dubbo, Thrift, bRPC, tRPC, proprietary internal RPC) under Istio observability and dynamic traffic management; applying consistent-hash load balancing, traffic splitting, rate limiting, and tracing across non-HTTP microservices; and managing Redis/Kafka traffic alongside HTTP services in one mesh.
+ecosystem_perspectives:
+  strengths: Solves a genuine service-mesh blind spot (non-HTTP Layer-7 protocols in Istio/Envoy) without reinventing HTTP handling; clean MetaProtocol codec extension model (~758 GitHub stars on aeraki-mesh/aeraki, Apache-2.0 license); dynamic MetaRDS updates that avoid breaking connections; and real-world IstioCon talks from adopters such as Tencent Music.
+  considerations: Tagged releases have stalled since `1.4.1` (August 2023, targeting Istio `1.18.1`) with only sporadic dependency/README commits through May 2025—teams evaluating Aeraki Mesh for modern Istio/Kubernetes releases should verify compatibility carefully; Request Authorization remains unchecked on the README feature checklist; and Envoy native filters support only a subset of MetaProtocol features.
+  community_discussions:
+  - IstioCon 2022 talk — Tencent Music’s service mesh practice with Istio and Aeraki
+  - IstioCon 2021 talk — How to Manage Any Layer-7 Traffic in an Istio Service Mesh?
+  - Aeraki Adopters / Use Cases tracker (https://github.com/aeraki-mesh/aeraki/issues/105)
+interesting_facts: The name Aeraki (`Air-rah-ki`) is the Greek word for "breeze". Rather than competing with Istio or Linkerd on HTTP traffic, Aeraki explicitly leaves HTTP to the underlying mesh so it avoids reinventing the wheel while filling the non-HTTP Layer-7 gap.
+get_started: "Follow the official v1.x installation and quickstart guides at https://www.aeraki.net/docs/v1.x/install/ and https://www.aeraki.net/docs/v1.x/quickstart/, or build locally with Go and Docker via `make build` and `make docker-build` from `https://github.com/aeraki-mesh/aeraki`."
 related_tools:
 - Istio
 - Envoy
 - Linkerd
+- Kubernetes
 sources:
 - id: src_readme
   title: Aeraki Mesh GitHub README
-  url: https://github.com/aeraki_mesh
+  url: https://github.com/aeraki-mesh/aeraki/blob/master/README.md
   source_type: github_readme
   quotes:
-  - Unless required by applicable law or agreed to in writing, software
-  - WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  - "**Aeraki** [Air-rah-ki] is the Greek word for 'breeze'."
+  - "Aeraki only handles non-HTTP layer-7 traffic in a service mesh, and leaves the HTTP traffic to other existing service mesh projects."
+  - "Contrary to Envoy RDS, which focuses on HTTP, Aeraki RDS is aimed to provide a general dynamic route capability for all layer-7 protocols."
+- id: src_release
+  title: Aeraki Mesh 1.4.1 Release Notes
+  url: https://github.com/aeraki-mesh/aeraki/releases/tag/1.4.1
+  source_type: github_release
+  quotes:
+  - "Upgrade istio dependencies to 1.18.1 by @zhaohuabing in https://github.com/aeraki-mesh/aeraki/pull/385"
+  - "Refactory: move api and client-go to standalone repos by @zhaohuabing in https://github.com/aeraki-mesh/aeraki/pull/366"
+- id: src_metaprotocol
+  title: Aeraki Mesh MetaProtocol Documentation
+  url: https://github.com/aeraki-mesh/aeraki/blob/master/docs/metaprotocol.md
+  source_type: official_docs
+  quotes:
+  - "With the help of Aeraki Mesh, you can manage proprietary protocols in Istio Service Mesh."
+  - "Aeraki watches services and traffic rules, generate the configurations for the sidecar proxies, and send the configurations to the data plane via EnvoyFilter and MetaRoute RDS."
+- id: src_metaprotocol_repo
+  title: Aeraki MetaProtocol Proxy Repository Reference
+  url: https://github.com/aeraki-mesh/meta-protocol-proxy
+  source_type: official_docs
+  quotes:
+  - "If you have special requirements which can’t be accommodated by the built-in capabilities, MetaProtocol Proxy also has an application-level filter chain mechanism, allowing users to write their own layer-7 filters to add custom logic into MetaProtocol Proxy."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:34:00Z'
+research_version: 2

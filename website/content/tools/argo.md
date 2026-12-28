@@ -5,10 +5,12 @@ date: '2026-10-04T18:37:39.350279'
 description: Kubernetes-native tools to run workflows, manage clusters, and do GitOps
   right.
 homepage_url: https://argoproj.github.io/
+latest_release: v3.6.7
 layout: single
 letter: A
 lifecycle_stage: tech_writing
 project_name: Argo
+release_url: https://github.com/argoproj/argo-cd/releases/tag/v3.6.7
 repo_url: https://github.com/argoproj/argo-cd
 status: completed
 title: Argo
