@@ -4,10 +4,12 @@ custom_content: true
 date: '2026-10-04T18:37:39.450398'
 description: Terraform Pull Request Automation for Teams
 homepage_url: https://www.runatlantis.io/
+latest_release: v0.50.0
 layout: single
 letter: A
 lifecycle_stage: tech_writing
 project_name: Atlantis
+release_url: https://github.com/runatlantis/atlantis/releases/tag/v0.50.0
 repo_url: https://github.com/runatlantis/atlantis
 status: completed
 title: Atlantis
