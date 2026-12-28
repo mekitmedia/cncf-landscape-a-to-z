@@ -1,24 +1,67 @@
 project_name: Athenz
 homepage_url: https://www.athenz.io
 repo_url: https://github.com/AthenZ/athenz
+docs_url: https://www.athenz.io
 cncf_status: sandbox
-summary: Open source platform for X.509 certificate based service authentication and fine grained access control in dynamic infrastructures.
+latest_release:
+  version: v1.12.54
+  date: '2026-12-12T07:51:05Z'
+  release_notes_url: https://github.com/AthenZ/athenz/releases/tag/v1.12.54
+summary: Athenz is a CNCF Sandbox open-source platform for X.509 certificate-based service authentication and fine-grained role-based access control (RBAC) across dynamic multi-cloud and on-premises infrastructures, supporting both centralized control-plane and decentralized data-plane authorization.
 key_features:
-- X.509 Certificate Based Authentication
-- Fine-grained Authorization (RBAC with JWT)
-- Decentralized Access Control
-- Zero Trust capabilities (traffic encryption, AuthN, AuthZ)
-recent_updates: Adopted by LY Corporation as the core authorization engine for Flava IAM.
-use_cases: Service identity in the form of short-lived X.509 certificates to all workloads deployed in private or public clouds, Authorization and identity provider solution for Kubernetes clusters, Service to service authorization.
-interesting_facts: Enables zero trust core principles like traffic encryption, AuthN, AuthZ, Dynamic Trust and least privilege access.
-get_started: Read the documentation or clone the GitHub repo at https://github.com/AthenZ/athenz
+- 'ZMS (authZ Management System): Central source of truth for domains, roles, and policies—supporting CRUD operations, delegated multi-tenant self-service administration, centralized access checks, and per-domain replication to ZTS.'
+- 'ZTS (authZ Token System): Distributed regional token and certificate authority service that validates principals, replicates ZMS domain data, issues signed role/mTLS-bound OAuth2 access tokens, and mints AWS temporary IAM credentials for on-prem services.'
+- 'Copper Argos & SIA (Service Identity Agent): Automates dynamic X.509 identity bootstrapping across Kubernetes, OpenStack, AWS EC2/ECS/Fargate/Lambda, and Screwdriver using callback-based provider verification, HSM-backed Certificate Signer Daemons, 30-day certificates, and daily SIA rotation.'
+- 'ZPE & ZPU Decentralized Enforcement: Distributes signed policy bundles via ZPU (authZ PolicyEngine Updater) so ZPE (authZ Policy Engine) enforces low-latency runtime RBAC decisions locally without calling ZMS on the hot path.'
+- 'AWS Temporary Credentials & mTLS-Bound OAuth2: Replaces static cloud keys by letting on-premises workloads request scoped AWS IAM temporary credentials from ZTS, alongside industry-standard mTLS-bound OAuth2 access tokens.'
+- 'Post-Quantum & Additional Key Types (v1.12.54): Adds support for ML-DSA keys and additional server key types for ZMS and ZTS, plus self-issued `sys.auth.zts` client certificates in ZTS.'
+recent_updates: Athenz v1.12.54 shipped on December 12, 2026, adding support for ML-DSA (post-quantum) keys, allowing additional key types for ZMS and ZTS server keys, implementing self-issued `sys.auth.zts` client certificates in ZTS, improving the ZMS resource access role name lookup SQL query, fixing non-ASCII `Y-Audit-Ref` justification handling across the UI and ZMS, adding regression coverage for role CSR CNs exceeding 64 characters, and advancing external PDP changes. Note that `v1.12.54` includes a required ZMS schema update (`servers/zms/schema/updates/update-20261201.sql`).
+use_cases: Issuing short-lived, automatically rotated X.509 service identities across hybrid Kubernetes, VM, and AWS workloads; enforcing delegated multi-tenant RBAC for both centralized provisioning APIs and decentralized high-QPS runtime services; brokering temporary AWS IAM credentials to on-premises services without static keys; and serving as core enterprise IAM authorization infrastructure.
+ecosystem_perspectives:
+  strengths: Proven enterprise production pedigree (~1,016 GitHub stars on AthenZ/athenz, Apache-2.0 license, CII Best Practices badge), clean separation between centralized management (ZMS) and horizontally scalable regional issuance/enforcement (ZTS/ZPE/ZPU), strong HSM-friendly Copper Argos attestation flow, mTLS-bound OAuth2 access tokens, and forward-looking ML-DSA key support in v1.12.54.
+  considerations: Full decentralized deployments require operating multiple components (ZMS, ZTS, UI, database schema, Certificate Signer Daemon/HSM, and per-host/pod SIA); releases such as `v1.12.54` can include mandatory ZMS SQL schema updates (`update-20261201.sql`) that must be applied during upgrades; and adopting X.509-first identity requires solid PKI/CSR operational literacy.
+  community_discussions:
+  - GitHub Discussions (https://github.com/AthenZ/athenz/discussions)
+  - CII Best Practices & FOSSA license checks linked in repository README
+  - Athenz official docs & Copper Argos architecture guides
+interesting_facts: The name "Athenz" derives from "AuthNZ"—with N for authentication and Z for authorization. Service identity certificates issued via Copper Argos expire after 30 days and are refreshed daily by SIA automatically, and `v1.12.54` adds support for post-quantum ML-DSA keys.
+get_started: "Start with the official local Docker or server setup guides for ZMS, ZTS, and the UI at https://github.com/AthenZ/athenz/blob/master/docs/setup_zms.md and https://github.com/AthenZ/athenz/blob/master/docs/local_athenz_on_docker.md (or follow `docs/aws_athenz_setup.md` for AWS production deployments)."
 related_tools:
 - SPIRE
+- SPIFFE
+- Istio
+- Kubernetes
 sources:
 - id: src_readme
   title: Athenz GitHub README
-  url: https://github.com/athenz
+  url: https://github.com/AthenZ/athenz/blob/master/README.md
   source_type: github_readme
   quotes:
-  - '![Athenz](docs/images/athenz-logo.png)'
-  - '> Athenz is an open source platform for X.509 certificate based service authentication and fine-grained'
+  - "Athenz is an open source platform for X.509 certificate based service authentication and fine-grained access control in dynamic infrastructures."
+  - "The name “Athenz” is derived from “AuthNZ” (N for authentication and Z for authorization)."
+  - "The service identity certificates are valid for 30 days only, and the service identity agents (SIA) part of those frameworks automatically refresh them daily."
+- id: src_release
+  title: Athenz v1.12.54 Release Notes
+  url: https://github.com/AthenZ/athenz/releases/tag/v1.12.54
+  source_type: github_release
+  quotes:
+  - "add support for ml-dsa keys"
+  - "allow using additional key types for zms and zts server keys"
+  - "This release includes a required schema update:"
+- id: src_system_view
+  title: Athenz Architecture - System View
+  url: https://github.com/AthenZ/athenz/blob/master/docs/system_view.md
+  source_type: official_docs
+  quotes:
+  - "ZMS is the source of truth for domains, roles, and policies for centralized authorization."
+  - "ZTS, the authentication token service, is only needed to support decentralized or data plane functionality."
+- id: src_copper_argos
+  title: Athenz Copper Argos X.509 Identity Documentation
+  url: https://github.com/AthenZ/athenz/blob/master/docs/copper_argos.md
+  source_type: official_docs
+  quotes:
+  - "Copper Argos is Athenz generalized model for service providers to launch other service identities in an authorized way through a callback-based verification model."
+  - "Once verified, ZTS contacts Certificate Signer Daemon to generate a X.509 Certificate valid for 30 days for the given CSR and returns to instance."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:31:00Z'
+research_version: 2

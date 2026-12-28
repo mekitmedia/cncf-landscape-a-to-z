@@ -1012,14 +1012,14 @@ items:
         status: completed
         started_at: '2026-08-30T01:46:42.500399Z'
         completed_at: '2026-08-30T01:46:42.500399Z'
-        output_file: research/athenz.yaml
+        output_file: data/weeks/00-A/research/athenz.yaml
         error_message: null
         retry_count: 0
         agent: researcher
       content:
-        status: pending
-        started_at: null
-        completed_at: null
+        status: completed
+        started_at: '2026-12-28T16:31:00Z'
+        completed_at: '2026-12-28T16:31:00Z'
         output_file: website/content/tools/athenz.md
         error_message: null
         retry_count: 0
