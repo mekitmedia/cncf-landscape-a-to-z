@@ -1,27 +1,70 @@
 project_name: Armada
-homepage_url: https://armadaproject.io/
+homepage_url: https://armadaproject.io
 repo_url: https://github.com/armadaproject/armada
+docs_url: https://armadaproject.io/docs/core-concepts
 cncf_status: sandbox
-summary: Armada is a multi-Kubernetes cluster batch job meta-scheduler designed to handle massive-scale workloads. Built on top of Kubernetes, Armada enables organizations to distribute millions of batch jobs per day across tens of thousands of nodes spanning multiple clusters, making it an ideal solution for high-throughput computational workloads.
+latest_release:
+  version: v0.22.26
+  date: '2026-12-11T14:43:00Z'
+  release_notes_url: https://github.com/armadaproject/armada/releases/tag/v0.22.26
+summary: Armada is a CNCF Sandbox multi-Kubernetes-cluster batch job meta-scheduler engineered to queue, fairly share, gang-schedule, and execute millions of high-throughput jobs per day across fleets of worker clusters through a single API.
 key_features:
-- Multi-cluster orchestration to schedule jobs across many Kubernetes clusters seamlessly
-- High-throughput queueing capable of handling millions of queued jobs
-- Advanced batch scheduling including fair queuing, gang scheduling, preemption, and resource limits
-- Enterprise-grade reliability with secure, highly available components designed for production use
-- Support for external storage backends (e.g., PostgreSQL and Redis) for high-throughput batch job queueing and scheduling
-recent_updates: Armada is actively maintained as a CNCF Sandbox project and used in production environments, such as G-Research where it processes millions of jobs daily.
-use_cases: High-Performance Computing (HPC) such as Machine Learning Training, Scientific Computing, and Financial Modeling. Data Processing Pipelines like ETL Workloads, Data Analytics, and Backup/Archival. CI/CD and Development for Build Systems, Integration Testing, and Deployment Automation.
-interesting_facts: G-Research, a leading quantitative research company, uses Armada in production to process millions of jobs per day and manage tens of thousands of nodes.
-get_started: Users can try Armada locally by following the quickstart guide on the Armada project website.
+- 'Multi-Cluster Meta-Scheduling (One API): Sits above any number of Kubernetes worker clusters; jobs wait in the control plane (`queued`), get leased to a target cluster and node (`leased`), and are created by per-cluster `Executor` components (`pending` -> `running` -> `succeeded`/`failed`).'
+- 'Event-Sourced Control Plane: Built around Apache Pulsar log-based message routing (plus PostgreSQL and Redis dependencies), separating job submission, state querying/streaming, scheduler, event/lookout/scheduler ingesters, Binoculars, and Lookout UI.'
+- 'Dominant Resource Fairness (DRF) Queuing: Balances throughput, timeliness, and fairness across teams and queues, with priority classes, preemption, and hierarchical fair-share weights.'
+- 'Fine-Grained Gang Scheduling: Schedules distributed jobs requiring all workers to start together (such as MPI, PyTorch, and Spark) atomically or holds them in the queue, integrated with fairness and preemption.'
+- 'Bypasses `kube-scheduler` for Placement: Computes cluster and node assignments directly inside Armada’s scheduler subsystem so queued jobs do not clog individual Kubernetes API servers.'
+- 'Lookout UI, Prometheus & OIDC Security: Includes the Lookout web UI for inspecting jobs/queues/clusters, Prometheus metrics for utilization and queue health, HA deployment bundles, and OIDC authentication support.'
+recent_updates: Armada v0.22.26 shipped on December 11, 2026, setting queue weight to the hierarchical fair-share value on hierarchy-enabled pools (`#5620`). It publishes universal macOS (`armadactl`) and multi-component container images (`gresearch/armada`, `armada-server`, `armada-scheduler`, `armada-executor`, `armada-lookout`, ingesters, and `armada-binoculars`) at tag `0.22.26`.
+use_cases: Running high-throughput HPC, quantitative research, ML training (PyTorch/MPI), and Spark/ETL batch jobs across tens of thousands of nodes spanning multiple Kubernetes clusters; enforcing fair-share resource allocation and preemption across competing teams; and offloading massive job queues from individual Kubernetes API servers.
+ecosystem_perspectives:
+  strengths: Proven at massive scale in production at G-Research since 2020 (millions of jobs per day across tens of thousands of nodes), Apache-2.0 licensed CNCF Sandbox project (~655 GitHub stars on armadaproject/armada), OpenSSF Best Practices badge, true multi-cluster queuing above Kubernetes, and strong fairness/preemption/gang-scheduling guarantees bypassing `kube-scheduler`.
+  considerations: Carries a heavier operational dependency stack than single-cluster schedulers (Apache Pulsar, PostgreSQL, Redis, plus Server/Scheduler/Ingesters/Lookout/Binoculars and per-cluster Executors); bypasses `kube-scheduler` so cluster admins must understand Armada's scheduling/eviction model; and container images are still published under the `gresearch/armada*` Docker Hub namespace.
+  community_discussions:
+  - CNCF Slack #armada channel (https://cloud-native.slack.com/archives/C03T9CBCEMC)
+  - Artifact Hub Helm chart (https://artifacthub.io/packages/helm/gresearch/armada)
+  - LFX Health Score & OpenSSF Best Practices badges
+  - Armada Operator (https://github.com/armadaproject/armada-operator)
+interesting_facts: Armada has run in production at G-Research since 2020 processing millions of batch jobs daily. Its scheduler deliberately bypasses `kube-scheduler` and aims for classic game-theoretic fairness properties—sharing incentive, strategy-proofness, envy-freeness, Pareto efficiency, and preemption stability.
+get_started: "The fastest way to try Armada locally is via the Armada Operator (`git clone https://github.com/armadaproject/armada-operator.git && cd armada-operator && make kind-all`), which also installs `armadactl`. For local component development with Goreman, use `mage kind`, `mage dev:up no-auth` (or `auth` / `fake-executor`), and `mage dev:down`."
 related_tools:
 - Kubernetes
-- Agones
+- Kueue
+- Volcano
+- Apache Pulsar
 - Apache Mesos
+- Prometheus
+- Helm
 sources:
 - id: src_readme
   title: Armada GitHub README
-  url: https://github.com/armada
+  url: https://github.com/armadaproject/armada/blob/master/README.md
   source_type: github_readme
   quotes:
-  - 'Armada addresses the following limitations of Kubernetes:'
-  - Fair queuing and scheduling across multiple users. Based on dominant resource fairness.
+  - "Kubernetes was built for services. Armada was built for batch."
+  - "When your job volume exceeds what a single cluster can handle, you need a control plane that sits above your fleet — routing jobs intelligently, fairly, and at scale. Armada is that layer."
+  - "Armada is used in production at [G-Research](https://www.gresearch.co.uk/) since 2020, processing **millions of batch jobs per day** across tens of thousands of nodes."
+- id: src_release
+  title: Armada v0.22.26 Release Notes
+  url: https://github.com/armadaproject/armada/releases/tag/v0.22.26
+  source_type: github_release
+  quotes:
+  - "Set queue weight to hierarchical fair share value on hierarchy-enabled pools (#5620) (@MustafaI)"
+  - "`armadactl` controls the Armada batch job queueing system and is used for interacting with the system."
+- id: src_system_overview
+  title: Armada System Overview Documentation
+  url: https://github.com/armadaproject/armada/blob/master/docs/system_overview.md
+  source_type: official_docs
+  quotes:
+  - "At a high level, Armada is a multi-Kubernetes cluster batch job scheduler."
+  - "The services that make up these subsystems communicate according to event-sourcing principles. Message routing is handled by a log-based message broker shared by all services. In particular, Armada relies on Apache Pulsar for message routing."
+- id: src_scheduling
+  title: Armada Scheduling and Preempting Jobs Documentation
+  url: https://github.com/armadaproject/armada/blob/master/docs/scheduling_and_preempting_jobs.md
+  source_type: official_docs
+  quotes:
+  - "Note that Armada does not rely on `kube-scheduler` (or other in-cluster schedulers) for scheduling and preemption."
+  - "fairness: Schedule jobs from queues allocated a smaller fraction of their fair share of resources before those allocated a larger fraction."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:33:00Z'
+research_version: 2
