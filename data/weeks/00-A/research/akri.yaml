@@ -1,27 +1,67 @@
 project_name: Akri
-homepage_url: https://docs.akri.sh
+homepage_url: https://docs.akri.sh/
 repo_url: https://github.com/project-akri/akri
+docs_url: https://docs.akri.sh/
 cncf_status: sandbox
-summary: Akri (A Kubernetes Resource Interface for the Edge) is a Cloud Native Computing Foundation (CNCF) Sandbox project that easily exposes heterogeneous leaf devices—such as IP cameras, USB sensors, and OPC UA equipment—as resources in a Kubernetes cluster.
+latest_release:
+  version: v0.14.0
+  date: '2026-09-01T10:42:04Z'
+  release_notes_url: https://github.com/project-akri/akri/releases/tag/v0.14.0
+summary: Akri ("A Kubernetes Resource Interface for the Edge") is a CNCF Sandbox project built in Rust that extends the Kubernetes device plugin framework to discover, advertise, and manage heterogeneous, dynamically appearing leaf devices (such as IP cameras, USB sensors, and OPC UA equipment) as cluster resources.
 key_features:
-- Automated discovery of IoT edge devices (ONVIF, udev, OPC UA, etc.)
-- Exposes devices as Kubernetes Custom Resources (CRDs)
-- Extends the Kubernetes device plugin framework for the edge
-- Schedules workloads automatically on nodes where devices are detected
-- Supports high availability and device failover
-recent_updates: Akri continues to grow its ecosystem of discovery handlers, enabling support for a wider array of industrial and edge protocols, and it remains an active CNCF Sandbox project.
-use_cases: Simplifying edge computing deployments by automating the connection of cameras in retail, sensors in warehouses, and OPC UA equipment in industrial environments to Kubernetes clusters.
-interesting_facts: Akri means 'edge' in Greek and acts as an acronym for 'A Kubernetes Resource Interface.' It was originally created by Microsoft to make Kubernetes a viable edge computing solution. Perspectives vary on its complexity, with some engineers highlighting how it drastically reduces the manual effort of maintaining dynamic hardware configurations (e.g. automatically recovering workloads when devices fail over), while others point out a steep learning curve related to writing custom discovery handlers for proprietary edge protocols.
-get_started: Install Akri using its Helm charts (`helm install akri akri-helm-charts/akri`), apply an Akri Configuration (like ONVIF or udev) to your cluster, and deploy pods requesting those resources. See documentation at https://project-akri.github.io/akri/ and learn more about real-world discovery setups at https://oneuptime.com/blog/post/2026-02-09-akri-iot-device-discovery/view.
+- 'Five-Component Architecture: Combines two CRDs (`Configuration` and `Instance`), pluggable Discovery Handlers, a Rust-based `Agent` implementing Kubernetes Device Plugins, and a custom `Controller` that schedules broker Pods for discovered devices.'
+- 'Configuration CRD (`you name it`): Specifies the discovery protocol, resource sharing `capacity`, `brokerPodSpec`, per-device `instanceServiceSpec`, and fleet-wide `configurationServiceSpec` so applications avoid tracking individual nodes or pods.'
+- 'Instance CRD & High-Availability Sharing: Tracks each discovered leaf device and coordinates multi-node access up to `spec.capacity`, enabling failover when a node goes offline.'
+- 'Pluggable Discovery Handlers (`Akri finds it`): Ships ONVIF, udev, OPC UA, and debug-echo handlers (deployable as separate DaemonSets since v0.4.0 to keep the Agent slim, or bundled via `agent.full=true`), with an extensible handler interface for custom protocols.'
+- 'Automated Broker & Service Lifecycle (`you use it`): Deploys broker Pods automatically when matching devices appear and creates stable Kubernetes Services for both individual devices and all devices of a Configuration.'
+- 'Rust Stack Modernization (v0.14.0): Built on `kube-rs` 1.0, `tonic` 0.13, `prost` 0.13, `hyper` 1.0, `rustls` 0.23, and Rust 1.88, with ArgoCD-safe CRD sync and `kubectl get all` support.'
+recent_updates: Akri v0.14.0 shipped on September 1, 2026—its first release since v0.13.8. It modernizes the Rust and Kubernetes stack (`kube-rs` 1.0, `tonic` 0.13, `hyper` 1.0, `rustls` 0.23, Rust 1.88; removing `async-std`), raises the supported Kubernetes baseline to ≥ 1.33 (CI matrix covering 1.33, 1.34, and 1.36), clears multiple RUSTSEC advisories (including `RUSTSEC-2024-0437`, `RUSTSEC-2025-0052`, `RUSTSEC-2025-0134`, and `RUSTSEC-2026-0098/-0099/-0104`), adds toleration support for agent/controller/webhook, configurable `udev` device mount permissions and webhook checks, YAML `udev` `discoveryDetails` validation, ArgoCD-safe CRD sync, and moves sample brokers/apps to `project-akri/examples`.
+use_cases: Discovering and consuming IP/ONVIF cameras in retail or smart-city edge clusters; exposing USB sensors and serial devices on K3s, MicroK8s, or KubeEdge nodes; integrating industrial OPC UA machinery with containerized brokers; and exposing embedded hardware resources such as GPUs and FPGAs where dynamic availability and node failover matter.
+ecosystem_perspectives:
+  strengths: Purpose-built for intermittent edge leaf devices rather than static cloud GPUs; slim modular Rust implementation (~1,270 GitHub stars on project-akri/akri, Apache-2.0 license); automatic broker scheduling plus stable Instance/Configuration Services; multi-arch support (`amd64`, `arm64v8`, `arm32v7`); and modernized `kube-rs` 1.0 / `rustls` 0.23 dependency hygiene with cleared RUSTSEC advisories in v0.14.0.
+  considerations: Requires Kubernetes ≥ 1.33 as of v0.14.0; sample brokers/apps moved out to `project-akri/examples`, so older tutorials may reference relocated manifests; proprietary industrial protocols require writing a custom Discovery Handler and broker Pod; and `Instance` CRDs store internal coordination state and should not be manually edited.
+  community_discussions:
+  - Kubernetes Slack #akri channel (https://kubernetes.slack.com/messages/akri)
+  - Monthly community calls (first Tuesday of the month, 8:00–9:00 AM PT)
+  - Documentation repository (https://github.com/project-akri/akri-docs)
+  - Relocated sample brokers & apps (https://github.com/project-akri/examples)
+interesting_facts: Akri means 'edge' in Greek and serves as the acronym for 'A Kubernetes Resource Interface'. Its core tagline sums up the entire control loop in one sentence—"you name it, Akri finds it, you use it."
+get_started: "On Kubernetes v1.33+ with Helm installed, add the stable Akri chart repository and install Akri with the Discovery Handler you need: `helm repo add akri-helm-charts https://project-akri.github.io/akri/ && helm install akri akri-helm-charts/akri --set udev.discovery.enabled=true` (or use `onvif.discovery.enabled=true` / `opcua.discovery.enabled=true`)."
 related_tools:
-- K3s
+- Kubernetes
+- Helm
 - MicroK8s
 - KubeEdge
 sources:
 - id: src_readme
   title: Akri GitHub README
-  url: https://github.com/akri
+  url: https://github.com/project-akri/akri/blob/main/README.md
   source_type: github_readme
   quotes:
-  - Akri is a [Cloud Native Computing Foundation (CNCF) Sandbox project](https://www.cncf.io/sandbox-projects/).
-  - Akri lets you easily expose heterogeneous leaf devices (such as IP cameras and USB devices) as resources in a Kubernetes cluster, while also supporting the exposure of embedded hardware resources such as GPUs and FPGAs.
+  - "Akri lets you easily expose heterogeneous leaf devices (such as IP cameras and USB devices) as resources in a Kubernetes cluster, while also supporting the exposure of embedded hardware resources such as GPUs and FPGAs."
+  - "Simply put: you name it, Akri finds it, you use it."
+  - "Akri is made for the edge, **handling the dynamic appearance and disappearance of leaf devices**."
+- id: src_release
+  title: Akri v0.14.0 Release Notes
+  url: https://github.com/project-akri/akri/releases/tag/v0.14.0
+  source_type: github_release
+  quotes:
+  - "It is a large modernization release: the Kubernetes and Rust stacks are brought current (`kube-rs` 1.0, `tonic` 0.13, Rust 1.88), the supported Kubernetes baseline moves to **≥ 1.33**, several RUSTSEC advisories are cleared, and the sample brokers/apps have moved to the [`project-akri/examples`](https://github.com/project-akri/examples) repository."
+  - "ArgoCD-safe CRD sync: strip null values"
+- id: src_architecture
+  title: Akri Architecture Overview
+  url: https://github.com/project-akri/akri-docs/blob/main/docs/architecture/architecture-overview.md
+  source_type: official_docs
+  quotes:
+  - "Akri's architecture is made up of five key components: two custom resources, Discovery Handlers, an Agent (device plugin implementation), and a custom Controller."
+  - "Each Instance represents an individual resource that is visible to the cluster. So, if there are 5 IP cameras visible to the cluster, there will be 5 Instances."
+- id: src_getting_started
+  title: Akri Getting Started Documentation
+  url: https://github.com/project-akri/akri-docs/blob/main/docs/user-guide/getting-started.md
+  source_type: official_docs
+  quotes:
+  - "Before deploying Akri, you must have a Kubernetes cluster (v1.33 or higher) running with `kubectl` and `Helm` installed."
+  - "Akri currently supports Linux Nodes on amd64, arm64v8, or arm32v7."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:30:00Z'
+research_version: 2
