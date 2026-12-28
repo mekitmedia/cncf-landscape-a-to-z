@@ -1,28 +1,68 @@
 project_name: Agent Substrate
-homepage_url: https://github.com/agent-substrate/substrate
+homepage_url: https://ate.dev/
 repo_url: https://github.com/agent-substrate/substrate
-cncf_status: non-cncf
-summary: A security-hardened, zero-trust runtime for sandboxed agents, engineered to safely run millions of agents and tools with 10x higher density than standard containers.
-key_features:
-- Always sandboxed, VM-grade boundaries with gVisor or Cloud Hypervisor
-- Per-agent cryptographic identity using SPIFFE X.509 certificates
-- Zero credentials in the sandbox via atenet-egress
-- Default-deny networking with private network stacks
-- Pluggable policy at the edge for external PEP
+docs_url: https://ate.dev/docs/
+cncf_status: sandbox
 latest_release:
-  version: v0.0.1
-  date: '2026-10-27'
-  url: https://github.com/agent-substrate/substrate/releases
-recent_updates: Initial release of Agent Substrate featuring zero-trust sandboxing for millions of agents on Kubernetes.
-use_cases: Running autonomous, untrusted, mostly-idle AI agents on standard Kubernetes.
-interesting_facts: Built for 10x higher density than standard containers, delivering fast resume operations in less than 400ms.
-get_started: Follow the Quickstart Guide in the GitHub repository.
-related_tools: []
+  version: v1.1.0
+  date: '2026-12-15T00:18:50Z'
+  release_notes_url: https://github.com/agent-substrate/substrate/releases/tag/v1.1.0
+summary: Agent Substrate is a CNCF Sandbox zero-trust runtime for sandboxed, stateful AI agents ("actors"), decoupling actor lifecycles from pre-warmed Kubernetes worker Pods to deliver 10x–30x oversubscription, VM-grade isolation via gVisor or Cloud Hypervisor/Kata microVMs, and sub-500ms suspend/resume.
+key_features:
+- 'Decoupled Actor-to-Worker Multiplexing: Maps a large registry of mostly idle stateful actors onto a small pool of pre-started Kubernetes worker Pods, capturing full RAM and filesystem snapshots on suspend and achieving 10x–30x oversubscription.'
+- 'Always-Sandboxed, VM-Grade Isolation: Runs every actor inside a dedicated gVisor (`runsc`) or Cloud Hypervisor / Kata Containers microVM sandbox with segregated compute, network, and storage; plain Linux containers are not supported.'
+- 'Zero Credentials in the Sandbox: Issues short-lived SPIFFE X.509 certificates per active actor and injects approved outbound credentials outside the sandbox via the `atenet-egress` gateway so compromised agents hold no secrets to exfiltrate.'
+- 'Default-Deny Networking & Pluggable PEP: Provides private per-actor network stacks with ingress strictly through `atenet-router`, no lateral actor-to-actor or control-plane access, and a replaceable egress gateway acting as an external Policy Enforcement Point (PEP).'
+- 'High-Scale Control Plane: Runs a focused control plane (`ate-api-server`) engineered for high QPS and low-latency suspend/resume (>500 activations/second, <500ms resume) while delegating worker Pod scheduling to Kubernetes.'
+- 'Framework & Harness Agnostic: Runs standard OCI container images without SDK changes—hosting Google ADK, LangChain, coding harnesses (Claude Code, Codex, Antigravity), and MCP servers; integrated with `kagent` and Google Agent Executor (`google/ax`).'
+- 'v1.0+ Stability & IPv6/Egress Enhancements: Reached v1.0 API stability commitment; v1.1.0 adds IPv6 actor networking, WebSocket over HTTP/1.1 egress, RFC 8693 token exchange, HTTPS client-cert injection, custom CA bundles, and preview `ExternalVolumes`.'
+recent_updates: Agent Substrate v1.1.0 shipped on December 15, 2026 (following its v1.0 API stability milestone). It adds IPv6 actor networking, WebSocket over HTTP/1.1 through `atenet-egress`, RFC 8693 token exchange, HTTPS client-cert injection, custom CA bundles, preview `ExternalVolumes` and volume snapshots, Kata 4.4.0 / Cloud Hypervisor v53.1 (default microVM SandboxConfig `v3` addressing `GHSA-3r3x-6hgg-2m38`), and gVisor `20261207.3` (default `gvisor-default` SandboxConfig `v9`). Breaking changes tighten WorkerPool `NetworkPolicy` egress to `atenet-egress` (TCP 443/8443) and DNS (port 53), enforce stricter `credential_uri` validation, and send EOF on stdin for microVM containers.
+use_cases: Running millions of autonomous, untrusted, mostly-idle AI agents and tool sandboxes on Kubernetes with 10x–30x higher density; hosting stateful coding agent environments and sandboxed MCP servers with persistent RAM/filesystem across hibernation; and enforcing zero-trust egress policy and external credential injection for prompt-injection-resistant multi-tenant agent platforms.
+ecosystem_perspectives:
+  strengths: Rapid community adoption (~9,376 GitHub stars on agent-substrate/substrate), Apache-2.0 license, v1.0 compatibility commitment, strict zero-trust security posture (no plain Linux containers, SPIFFE identity, out-of-sandbox credential injection), sub-500ms resume with >500 activations/second, and ecosystem integrations with kagent and Agent Executor (`google/ax`).
+  considerations: Host nodes running >1,000 sandboxes need larger kernel neighbor tables (`net.ipv4.neigh.default.gc_thresh1/2/3` = 4096/16384/32768); v1.1.0 upgrade notes warn that suspended actors on older microVM `v2` or gVisor `v6`/`v7` SandboxConfigs lose RAM state (retaining files) when promoted to `v3`/`v9` security fixes; WorkerPool `NetworkPolicy` now blocks non-`atenet-egress`/DNS egress unless explicitly added; rolling `ate-api-server` updates between v1.0.x and v1.1 can transiently reject `UpdateActor` calls; and PR contributors must link a `ready-for-pr` issue.
+  community_discussions:
+  - Google Group ate-dev (https://groups.google.com/g/ate-dev)
+  - Weekly community meeting every Thursday, 10:00–11:00am PST
+  - CNCF Slack #substrate-users and #substrate-dev channels
+  - Agent Substrate YouTube channel (Counter Demo multiplexing ~250 stateful actors across 8 pods)
+interesting_facts: Agent Substrate uses the term "actor" for any bursty, untrusted, agent-like workload—and its Counter Demo showcases ~250 stateful actors multiplexed across just 8 physical pods with full RAM and filesystem snapshots preserved across hibernation. In `CONTRIBUTING.md`, every PR must link an issue labeled `ready-for-pr` or it is closed without review.
+get_started: "Clone `https://github.com/agent-substrate/substrate.git` with Go, `kubectl`, and Docker (`buildx`) installed, create a local `kind` cluster via `hack/create-kind-cluster.sh`, export `ATE_INSTALL_KIND=true`, run `go run ./cmd/ate-setup deploy ate-system --credential-provider='{\"name\":\"k8s.io\"}' --ingress-allowed-spiffe-ids=spiffe://cluster.local/ns/ate-system/sa/atenet-client`, deploy the Counter demo (`go run ./cmd/ate-setup deploy demo counter`), and install/use `kubectl-ate` (`go install ./cmd/kubectl-ate`)."
+related_tools:
+- Kubernetes
+- SPIFFE
+- SPIRE
+- Agent Development Kit
 sources:
 - id: src_readme
-  title: Agent Substrate README
+  title: Agent Substrate GitHub README
   url: https://github.com/agent-substrate/substrate/blob/main/README.md
   source_type: github_readme
   quotes:
-  - Agent Substrate is a security-hardened, zero-trust runtime for sandboxed agents, engineered to safely run millions of agents and tools with 10x higher density than standard containers.
-  - "Every actor runs inside a dedicated [gVisor](https://gvisor.dev/) (`runsc`) or [Cloud Hypervisor](https://www.cloudhypervisor.org/) microVM sandbox with segregated compute, network, and storage."
+  - "Every actor runs inside a dedicated [gVisor](https://gvisor.dev/) (`runsc`) or [Cloud Hypervisor](https://www.cloudhypervisor.org/) microVM sandbox with segregated compute, network, and storage. Plain Linux containers are not supported."
+  - "Actors never hold actor identity JWTs/certs, API keys, or cloud tokens. The built-in egress gateway ([`atenet-egress`](docs/guides/egress-credential-injection.md)) injects credentials into approved outbound requests outside the sandbox, so a prompt-injected or compromised agent has nothing to exfiltrate."
+  - "Agent Substrate has reached 1.0. We are committed to compatibility and stability of the public API, CLI, and configuration formats."
+- id: src_release
+  title: Agent Substrate v1.1.0 Release Notes
+  url: https://github.com/agent-substrate/substrate/releases/tag/v1.1.0
+  source_type: github_release
+  quotes:
+  - "Substrate v1.1.0 adds IPv6 actor networking, new egress features (WebSocket over HTTP/1.1, RFC 8693 token exchange, HTTPS client-cert injection, and custom CA bundles), Kata 4.4.0 / Cloud Hypervisor v53.1 (default microVM SandboxConfig `v3`), gVisor release 20261207.3 (default gVisor SandboxConfig `v9`, disabling `v6` and `v7` for security fixes), tighter worker isolation, preview ExternalVolumes and volume snapshots, and control-plane and dataplane reliability and performance improvements."
+  - "Each WorkerPool's NetworkPolicy now allows worker egress only to `atenet-egress` (TCP 443 and 8443) and DNS (port 53)."
+- id: src_architecture
+  title: Agent Substrate Architecture Documentation
+  url: https://github.com/agent-substrate/substrate/blob/main/docs/concepts/architecture.md
+  source_type: official_docs
+  quotes:
+  - "Agent Substrate is a security-hardened, zero-trust runtime for sandboxed agents, engineered to safely run millions of agents and tools with 10x higher density than standard containers. Purpose-built for the era of autonomous agents, Substrate delivers fast resume operations in less than 500ms, with more than 500 activations per second."
+  - "At its core, Agent Substrate maps a larger set of “actors” (applications such as agents) onto a smaller set of ready “workers”, relying on the fact that agent-like applications tend to be idle most of the time to achieve heavy multiplexing."
+- id: src_quickstart
+  title: Agent Substrate Quickstart & Installation Guide
+  url: https://github.com/agent-substrate/substrate/blob/main/docs/get-started/quickstart.md
+  source_type: official_docs
+  quotes:
+  - "Deploy the Agent Substrate control plane and the stateful **Counter** sample application on a local [kind](https://kind.sigs.k8s.io/) cluster."
+  - "A Linux host that will run more than about a thousand sandboxes also needs a larger kernel neighbor table (`net.ipv4.neigh.default.gc_thresh1/2/3` = 4096/16384/32768); `hack/create-kind-cluster.sh` warns when the host is at the default of 1024."
+editorial_lock: false
+last_researched_at: '2026-12-28T16:28:00Z'
+research_version: 2
