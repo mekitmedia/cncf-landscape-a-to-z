@@ -6,7 +6,7 @@
   datasource: github-releases
   repo: lima-vm/lima
   versioning: semver
-  latest_release: v2.3.1
+  latest_release: v2.3.2
 - name: Linkerd
   slug: linkerd
   cncf_status: graduated
