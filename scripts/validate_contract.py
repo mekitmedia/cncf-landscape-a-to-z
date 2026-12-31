@@ -20,7 +20,7 @@ from typing import List, Dict, Any, Tuple
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
-from src.agentic.models import ResearchOutput
+from src.agentic.models import DeepDiveGrounding, ResearchOutput
 from src.tracker.models import WeekTracker
 from src.tracker.lifecycle import (
     LifecycleStage,
@@ -164,6 +164,86 @@ def validate_blog_post_file(file_path: Path) -> Tuple[bool, str]:
         return False, str(e)
 
 
+def validate_deep_dive_file(file_path: Path) -> Tuple[bool, str]:
+    """Validate a Hugo deep-dive Markdown file and ensure sibling grounding.yaml exists."""
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        if not content.startswith("---"):
+            return False, "Deep dive must start with Hugo frontmatter delimiter '---'"
+
+        frontmatter_match = re.search(r"^---\r?\n(.*?)\r?\n---", content, re.DOTALL)
+        if not frontmatter_match:
+            return False, "Invalid or unclosed Hugo frontmatter block ('---')"
+
+        fm_text = frontmatter_match.group(1)
+        fm_data = yaml.safe_load(fm_text)
+
+        if not isinstance(fm_data, dict):
+            return False, "Frontmatter YAML is not a valid key-value mapping"
+
+        if "title" not in fm_data:
+            return False, "Missing 'title' in frontmatter"
+        if "date" not in fm_data:
+            return False, "Missing 'date' in frontmatter"
+        if "draft" not in fm_data:
+            return False, "Missing 'draft' status in frontmatter"
+
+        tools = fm_data.get("tools")
+        if (
+            not isinstance(tools, list)
+            or len(tools) == 0
+            or not all(isinstance(t, str) and t.strip() for t in tools)
+        ):
+            return False, "Missing or invalid 'tools' list in frontmatter (must be a non-empty list of tool slugs)"
+
+        grounding_file = file_path.parent / "grounding.yaml"
+        if not grounding_file.is_file():
+            return False, f"Missing sibling grounding file: '{grounding_file}'"
+
+        return True, ""
+    except Exception as e:
+        return False, str(e)
+
+
+def validate_deep_dive_grounding_file(file_path: Path) -> Tuple[bool, str]:
+    """Validate a deep-dive grounding.yaml file against DeepDiveGrounding Pydantic model."""
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+
+        if not isinstance(data, dict):
+            return False, f"YAML content must be a dictionary, got {type(data).__name__}"
+
+        DeepDiveGrounding.model_validate(data)
+        return True, ""
+    except Exception as e:
+        return False, str(e)
+
+
+def filter_deep_dive_files(file_paths: List[str], must_exist: bool = False) -> Tuple[List[Path], List[Path]]:
+    """Classify input files into deep-dive markdown files and co-located grounding.yaml files."""
+    deep_dive_files = []
+    grounding_files = []
+
+    for path_str in file_paths:
+        p = Path(path_str)
+        if must_exist and not p.is_file():
+            continue
+        try:
+            rel_str = str(p.relative_to(REPO_ROOT) if p.is_absolute() else p)
+        except ValueError:
+            rel_str = str(p)
+
+        if re.match(r"^website/content/deep-dives/.+\.md$", rel_str) and not rel_str.endswith("_index.md"):
+            deep_dive_files.append(p)
+        elif re.match(r"^website/content/deep-dives/.+/grounding\.yaml$", rel_str):
+            grounding_files.append(p)
+
+    return deep_dive_files, grounding_files
+
+
 def filter_target_files(file_paths: List[str], must_exist: bool = False) -> Tuple[List[Path], List[Path], List[Path]]:
     """Classify input files into research, tracker, and blog post lists."""
     research_files = []
@@ -217,26 +297,41 @@ def main():
         files_to_check.extend(glob.glob("data/weeks/*/research/*.yaml"))
         files_to_check.extend(glob.glob("data/weeks/*/tracker.yaml"))
         files_to_check.extend(glob.glob("website/content/posts/*.md"))
+        files_to_check.extend(glob.glob("website/content/deep-dives/**/index.md", recursive=True))
+        files_to_check.extend(glob.glob("website/content/deep-dives/**/*.md", recursive=True))
+        files_to_check.extend(glob.glob("website/content/deep-dives/**/grounding.yaml", recursive=True))
 
     # Remove duplicates
     files_to_check = sorted(list(set(files_to_check)))
 
     research_files, tracker_files, post_files = filter_target_files(files_to_check, must_exist=True)
+    deep_dive_files, deep_dive_grounding_files = filter_deep_dive_files(files_to_check, must_exist=True)
 
     lifecycle_errors: List[Tuple[str, str, str, str, str]] = []
     if args.git_diff and raw_diff_files:
         print(f"Contract Validator: Validating lifecycle state transitions against '{args.git_diff}'...")
         lifecycle_errors = validate_lifecycle_transitions(raw_diff_files, ref=args.git_diff, repo_root=REPO_ROOT)
 
-    total_files = len(research_files) + len(tracker_files) + len(post_files)
+    total_files = (
+        len(research_files)
+        + len(tracker_files)
+        + len(post_files)
+        + len(deep_dive_files)
+        + len(deep_dive_grounding_files)
+    )
     if total_files == 0 and not lifecycle_errors:
-        print("Contract Validator: No research, tracker, or post files to check.")
+        print("Contract Validator: No research, tracker, post, or deep-dive files to check.")
         sys.exit(0)
 
     errors: List[Tuple[str, str]] = []
 
     if total_files > 0:
-        print(f"Contract Validator: Validating {total_files} file(s) ({len(research_files)} research, {len(tracker_files)} tracker, {len(post_files)} posts)...")
+        print(
+            f"Contract Validator: Validating {total_files} file(s) "
+            f"({len(research_files)} research, {len(tracker_files)} tracker, "
+            f"{len(post_files)} posts, {len(deep_dive_files)} deep-dives, "
+            f"{len(deep_dive_grounding_files)} deep-dive groundings)..."
+        )
 
         # Validate research files
         for rf in research_files:
@@ -256,6 +351,18 @@ def main():
             if not ok:
                 errors.append((str(pf), err))
 
+        # Validate deep-dive markdown files
+        for df in deep_dive_files:
+            ok, err = validate_deep_dive_file(df)
+            if not ok:
+                errors.append((str(df), err))
+
+        # Validate deep-dive grounding files
+        for gf in deep_dive_grounding_files:
+            ok, err = validate_deep_dive_grounding_file(gf)
+            if not ok:
+                errors.append((str(gf), err))
+
     has_failures = bool(errors or lifecycle_errors)
 
     if lifecycle_errors:
@@ -271,7 +378,7 @@ def main():
         for path_str, err_msg in errors:
             print(f"\n- File: {path_str}")
             print(f"  Error Details: {err_msg}")
-            print("  Fix Guidance: Ensure the file fields match the Pydantic schema defined in src/agentic/models.py and .agents/skills/cncf-weekly-content/SKILL.md.")
+            print("  Fix Guidance: Ensure the file fields match the Pydantic schema defined in src/agentic/models.py and .agents/skills/cncf-weekly-content/SKILL.md or .agents/skills/cncf-deep-dive/SKILL.md.")
 
     if has_failures:
         total_errs = len(errors) + len(lifecycle_errors)

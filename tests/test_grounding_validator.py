@@ -143,3 +143,90 @@ sources:
 
     errors = validate_yaml_file(yaml_file)
     assert any("empty or invalid quote" in e for e in errors)
+
+
+def test_deep_dive_grounding_valid(tmp_path):
+    dd_dir = tmp_path / "website" / "content" / "deep-dives" / "aeraki_mesh" / "metaprotocol"
+    cache_dir = dd_dir / ".cache"
+    cache_dir.mkdir(parents=True)
+
+    yaml_content = """
+title: "Aeraki Mesh Deep Dive"
+slug: "metaprotocol"
+tools:
+  - "aeraki_mesh"
+related_tools:
+  - "istio"
+focus: "architecture-and-usage"
+tech_watch_signal: "watch"
+target_version: "1.4.1"
+summary: "Deep dive into MetaProtocol and MetaRDS."
+key_findings:
+  - "MetaRDS provides dynamic route discovery for non-HTTP L7 protocols."
+lab_verified: false
+sources:
+  - id: src_readme
+    url: https://github.com/aeraki-mesh/aeraki
+    source_type: github_readme
+    quotes:
+      - "Aeraki RDS is aimed to provide a general dynamic route capability."
+"""
+    grounding_file = dd_dir / "grounding.yaml"
+    grounding_file.write_text(yaml_content, encoding="utf-8")
+
+    cache_file = cache_dir / "src_readme.txt"
+    cache_file.write_text("Background. Aeraki RDS is aimed to provide a general dynamic route capability.", encoding="utf-8")
+
+    errors = validate_yaml_file(grounding_file)
+    assert not errors
+
+
+def test_deep_dive_grounding_missing_tools_and_findings(tmp_path):
+    dd_dir = tmp_path / "website" / "content" / "deep-dives" / "sample"
+    dd_dir.mkdir(parents=True)
+
+    yaml_content = """
+title: "Sample Deep Dive"
+slug: "sample"
+summary: "A sample summary."
+sources:
+  - id: src_1
+    url: https://example.com/doc
+    quotes:
+      - "Exact excerpt."
+"""
+    grounding_file = dd_dir / "grounding.yaml"
+    grounding_file.write_text(yaml_content, encoding="utf-8")
+
+    errors = validate_yaml_file(grounding_file)
+    assert any("Missing or empty 'tools'" in e for e in errors)
+    assert any("Missing or empty 'key_findings'" in e for e in errors)
+
+
+def test_deep_dive_grounding_invalid_quote_in_cache(tmp_path):
+    dd_dir = tmp_path / "website" / "content" / "deep-dives" / "sample"
+    cache_dir = dd_dir / ".cache"
+    cache_dir.mkdir(parents=True)
+
+    yaml_content = """
+title: "Sample Deep Dive"
+slug: "sample"
+tools:
+  - "sample_tool"
+summary: "A sample summary."
+key_findings:
+  - "Finding 1"
+sources:
+  - id: src_1
+    url: https://example.com/doc
+    quotes:
+      - "Fabricated quote not in snapshot."
+"""
+    grounding_file = dd_dir / "grounding.yaml"
+    grounding_file.write_text(yaml_content, encoding="utf-8")
+
+    (cache_dir / "sample_src_1.txt").write_text("Completely different upstream text.", encoding="utf-8")
+
+    errors = validate_yaml_file(grounding_file)
+    assert any("not found in cached source" in e for e in errors)
+

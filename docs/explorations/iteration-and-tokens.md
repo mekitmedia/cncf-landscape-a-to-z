@@ -219,6 +219,6 @@ If too expensive, reduce `batch_size` to 1-2.
 If too slow, increase `batch_size` to 5-10.
 
 ## See Also
-- [Graph-Driven Orchestration](graph-driven-orchestration.md) - Architecture details
+- [Graph-Driven Orchestration](../pipelines/graph-driven-orchestration.md) - Architecture details
 - [Token Optimization](token-optimization.md) - Detailed token analysis
-- [Agentic Workflow](agentic-workflow.md) - Agent behaviors
+- [Agentic Workflow](../agents/agentic-workflow.md) - Agent behaviors

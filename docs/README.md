@@ -1,6 +1,6 @@
 # CNCF Landscape A-to-Z Documentation
 
-Welcome to the technical documentation for the CNCF Landscape A-to-Z project. This documentation covers both the deterministic ETL pipeline and the AI-powered agentic workflow for automated content generation, research note-taking, and editorial governance.
+Welcome to the technical documentation for the CNCF Landscape A-to-Z project. This documentation covers the deterministic ETL pipeline, release tracking, AI-powered agentic workflows, editorial governance, portable contributor skills, and active engineering explorations.
 
 ---
 
@@ -8,29 +8,36 @@ Welcome to the technical documentation for the CNCF Landscape A-to-Z project. Th
 
 ```
 docs/
-├── 🏛️ Architecture & System Design
-│   ├── architecture.md                        # Overall system architecture & 2-layer design
-│   └── website-architecture.md                # Hugo 3-level content hierarchy & tool pages
+├── architecture/                              # System design & Hugo site hierarchy
+│   ├── architecture.md                        # Overall 2-layer architecture & write zones
+│   └── website-architecture.md                # Hugo content hierarchy, deep dives & tool pages
 │
-├── ⚙️ Pipelines & Orchestration
+├── pipelines/                                 # ETL, orchestration, state & release tracking
 │   ├── etl-pipeline.md                        # Deterministic CNCF extraction & taxonomy ETL
 │   ├── graph-driven-orchestration.md          # Parallel graph execution & task dependencies
+│   ├── release-tracking.md                    # Continuous Renovate release tracking MVP
 │   └── tracker.md                             # State tracking, task lifecycle & tracker.yaml
 │
-├── 🛡️ Editorial Governance & Grounding
+├── governance/                                # Editorial standards, grounding & judges
 │   ├── editorial-governance-and-grounding.md  # Provenance, quote grounding, no-vector-DB design
 │   └── model-capabilities-and-judge-design.md # Model tiers, bias mitigation & LLM judge blueprints
 │
-├── 🤖 Agent Workflows & Contributor Skills
+├── agents/                                    # Agent runtimes & Kubernetes automation
 │   ├── agentic-workflow.md                    # Editor, Researcher, Writer agents & iteration loop
-│   ├── kubeopencode-agent-templates.md        # KubeOpenCode AgentTemplate & GitOps automation
-│   └── ../.agents/skills/cncf-weekly-content/ # Multi-harness portable skill
+│   └── kubeopencode-agent-templates.md        # KubeOpenCode AgentTemplate & GitOps automation
 │
-├── 📝 Editorial Memos & Content Ideation
-│   ├── memos/README.md                        # Editorial ideas, topic clusters & deep-dive backlog
-│   └── memos/2026-11-22-kubernetes-fleet-and-platform-architecture.md
+├── domain-memory/                             # Persistent agent learnings (referenced by CronTasks)
+│   ├── content.md                             # Content & quote-grounding learnings
+│   ├── engineering.md                         # Schema, testing & CLI learnings
+│   └── palette.md                             # UI layout, accessibility & Hugo learnings
 │
-└── 🔬 Explorations & Optimizations
+├── memos/                                     # Editorial ideation & topic clusters
+│   ├── README.md                              # Editorial memo directory & conventions
+│   └── 2026-11-22-kubernetes-fleet-and-platform-architecture.md
+│
+└── explorations/                              # Spikes, hypotheses & experiment plans
+    ├── README.md                              # Exploration index & conventions
+    ├── google-search-grounding.md             # Google Search Grounding (OpenCode & Pydantic AI)
     ├── token-optimization.md                  # Token reduction & prompt engineering
     └── iteration-and-tokens.md                # Cost vs. quality trade-offs in feedback loops
 ```
@@ -39,38 +46,44 @@ docs/
 
 ## 📖 Directory of Documentation Files
 
-### Core Architecture & System Design
+### Core Architecture & System Design (`architecture/`)
 
-#### [architecture.md](architecture.md)
+#### [architecture/architecture.md](architecture/architecture.md)
 **System Architecture & Design**
 - Two-layer architecture (Deterministic ETL + Agentic content generation)
 - End-to-end data flow from upstream CNCF landscape to published Hugo site
 - Conflict prevention through exclusive write zones
 - GitHub Actions CI/CD integration and automated pull request workflow
 
-#### [website-architecture.md](website-architecture.md)
+#### [architecture/website-architecture.md](architecture/website-architecture.md)
 **Website Design, Tool Pages & Content Hierarchy**
-- Three-level content hierarchy (Level 1: Featured Tools → Level 2: Letter Categories → Level 3: Tool Deep Dives)
+- Content hierarchy (Featured Tools → Letter Categories → Tool Pages → Deep Dives)
 - Tool page generation (`website/content/tools/`) from research notes
 - Hugo template structure, taxonomy mapping, and navigation
 
 ---
 
-### Pipelines & State Management
+### Pipelines, Orchestration & State (`pipelines/`)
 
-#### [etl-pipeline.md](etl-pipeline.md)
+#### [pipelines/etl-pipeline.md](pipelines/etl-pipeline.md)
 **ETL Pipeline Documentation**
 - Deterministic data processing (Extract, Transform, Load)
 - Input sources (`landscape.yml`) and output taxonomy files (`data/weeks/<WEEK_ID>/categories/`)
 - Data contracts, guarantees, sanitization, and category grouping
 
-#### [graph-driven-orchestration.md](graph-driven-orchestration.md)
+#### [pipelines/graph-driven-orchestration.md](pipelines/graph-driven-orchestration.md)
 **Graph-Driven Parallel Orchestration**
 - Parallel execution of independent item-level research tasks
 - Embedded task dependency graph (`research` → `content` → `blog_post`)
 - Batch scheduler (`get_ready_tasks`) for maximum concurrency
 
-#### [tracker.md](tracker.md)
+#### [pipelines/release-tracking.md](pipelines/release-tracking.md)
+**Continuous Release Tracking (Renovate MVP)**
+- Automated upstream GitHub release tracking into `data/releases/<week>.yaml`
+- Event-driven research refresh queue (`data/adhoc_tasks.yaml`)
+- Shared write-zone contract between ETL and Renovate
+
+#### [pipelines/tracker.md](pipelines/tracker.md)
 **Task Tracker & State Machine**
 - Persistent task tracking via `data/weeks/<WEEK_ID>/tracker.yaml`
 - Task types (`research`, `content`, `blog_post`), states (`PENDING`, `IN_PROGRESS`, `COMPLETED`, `FAILED`), and retry policies
@@ -78,46 +91,54 @@ docs/
 
 ---
 
-### Editorial Governance & Content Quality
+### Editorial Governance & Content Quality (`governance/`)
 
-#### [editorial-governance-and-grounding.md](editorial-governance-and-grounding.md)
+#### [governance/editorial-governance-and-grounding.md](governance/editorial-governance-and-grounding.md)
 **Editorial Governance, Provenance & Grounding Validation**
-- Separation of target publications (**Tool Pages** and **Weekly Blog Posts**) from intermediate artifacts (**Research Note-Taking**)
+- Separation of target publications (**Tool Pages**, **Deep Dives**, and **Weekly Blog Posts**) from intermediate artifacts (**Research Note-Taking**)
 - Multi-source provenance capturing verbatim quotes without requiring an external vector database
 - Decoupling of the orchestration tracker from the automated evaluation suite
 - Human-in-the-Loop (HITL) review gates and PR audit reporting
 
-#### [model-capabilities-and-judge-design.md](model-capabilities-and-judge-design.md) *(New)*
+#### [governance/model-capabilities-and-judge-design.md](governance/model-capabilities-and-judge-design.md)
 **Model Capabilities & LLM Judge Design Guide**
 - Model evaluation tiers (Tier 1 Flash NLI, Tier 2 Frontier Editorial, Tier 3 Deep Reasoning)
 - Bias mitigations: self-enhancement, verbosity, position, and premature verdict biases
 - Rationale-first Pydantic schemas and 2-stage cascading judge architecture
-- Practical evaluation roadmap for subsequent implementation sessions
 
 ---
 
-### Agent Workflows & Contributor Skills
+### Agent Workflows & Contributor Skills (`agents/` & `.agents/skills/`)
 
-#### [agentic-workflow.md](agentic-workflow.md)
+#### [agents/agentic-workflow.md](agents/agentic-workflow.md)
 **Agentic Workflow & Editorial Feedback Loop**
 - Specialized agent roles: **Editor** (orchestration & quality review), **Researcher** (fact gathering & source extraction), **Writer** (synthesis of tool pages & blog posts)
 - Iterative editorial revision cycles (up to 3 rounds)
 - Prompt guidelines and editorial standards
 
-#### [kubeopencode-agent-templates.md](kubeopencode-agent-templates.md) *(New)*
+#### [agents/kubeopencode-agent-templates.md](agents/kubeopencode-agent-templates.md)
 **KubeOpenCode Agent Templates & GitOps Automation**
 - Declarative Kubernetes-native autonomous agents using `kubeopencode.io/v1alpha1`
 - Reusable `AgentTemplate` with workspace Git auto-sync (`HotReload`) and secret mounts
-- Scheduled `CronTask` execution replacing legacy GitHub Actions cron workflows
-- Standalone building blocks deployable via `kubectl apply -k` or Flux GitOps reconciliation
+- Scheduled `CronTask` execution and Flux GitOps reconciliation
 
-#### [CNCF Weekly Content Skill](../.agents/skills/cncf-weekly-content/SKILL.md)
-**Portable Skill for Claude Code, Codex/OpenAI, OpenCode, and Antigravity**
-- Harness-agnostic skill definition allowing contributors to run the weekly workflow without the Pydantic AI runtime
+#### Portable Skills (`.agents/skills/`)
+- **[`cncf-weekly-content`](../.agents/skills/cncf-weekly-content/SKILL.md)** — Harness-agnostic weekly Editor → Researcher → Writer workflow
+- **[`cncf-deep-dive`](../.agents/skills/cncf-deep-dive/SKILL.md)** — On-demand technical deep dives & tech-watch guides with co-located grounding
+- **[`editorial-governance`](../.agents/skills/editorial-governance/SKILL.md)** — Verifiable source quote grounding, text normalization & editorial locking
 
 ---
 
-### Editorial Memos & Content Ideation
+### Domain Memory (`domain-memory/`)
+
+Persistent operational learnings consulted by KubeOpenCode `CronTask`s (kept at `docs/domain-memory/` for path stability across templates and prompts):
+- [content.md](domain-memory/content.md) — Source quote grounding & tracker state updates
+- [engineering.md](domain-memory/engineering.md) — Pydantic schemas, testing fixtures & CLI validation
+- [palette.md](domain-memory/palette.md) — UI layout, accessibility semantics & Hugo templates
+
+---
+
+### Editorial Memos & Content Ideation (`memos/`)
 
 #### [memos/README.md](memos/README.md)
 **Editorial Ideation & Topic Clusters**
@@ -126,13 +147,13 @@ docs/
 
 ---
 
-### Explorations & Optimization History
+### Explorations & Engineering Spikes (`explorations/`)
 
-#### [token-optimization.md](token-optimization.md) & [iteration-and-tokens.md](iteration-and-tokens.md)
-**Token Optimization & Empirical Evaluations**
-- Token usage benchmarks across agent roles
-- Context window pruning strategies and prompt compression
-- Cost-benefit analysis of multi-cycle editorial iterations
+#### [explorations/README.md](explorations/README.md)
+**Active Explorations & Reference Benchmarks**
+- 🔬 [google-search-grounding.md](explorations/google-search-grounding.md) — Experiment plan for Google Gemini Search Grounding across OpenCode/KubeOpenCode and Pydantic AI
+- ✅ [token-optimization.md](explorations/token-optimization.md) — Token reduction, context window pruning & prompt compression
+- ✅ [iteration-and-tokens.md](explorations/iteration-and-tokens.md) — Cost-benefit analysis of multi-cycle editorial iterations
 
 ---
 
@@ -173,8 +194,9 @@ ls data/weeks/00-A/research/
 # Inspect target blog post
 cat website/content/posts/2026-A.md
 
-# Inspect target tool pages
+# Inspect target tool pages & deep dives
 ls website/content/tools/
+ls website/content/deep-dives/
 ```
 
 ---
@@ -186,8 +208,10 @@ ls website/content/tools/
    - `data/weeks/<WEEK_ID>/tracker.yaml` → **Tracker / Orchestrator only**
    - `data/weeks/<WEEK_ID>/research/*.yaml` → **Researcher notes only**
    - `website/content/tools/*.md` & `website/content/posts/*.md` → **Writer only**
+   - `website/content/deep-dives/**` → **`cncf-deep-dive` skill / on-demand guides** (must not mutate `website/content/tools/*.md`)
 2. **Grounding by Construction**:
-   - Every claim in research notes must link to a valid source with an exact quote excerpt.
+   - Every claim in research notes and deep-dive `grounding.yaml` files must link to a valid source with an exact quote excerpt.
    - Never hallucinate facts or release dates; leave explicit placeholders if unverified.
 3. **Documentation Hygiene**:
-   - When modifying data structures or agent workflows, update the corresponding document in `docs/`.
+   - When modifying data structures or agent workflows, update the corresponding document under `docs/`.
+   - Capture open technical spikes and experiment plans under `docs/explorations/` before committing to production changes.

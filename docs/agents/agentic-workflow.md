@@ -54,7 +54,7 @@ The content generation layer uses an AI-powered agent workflow to research CNCF 
   - *Quote validation*: Checks that quotes exist in retrieved sources.
   - *API validation*: Verifies GitHub release tags and dates.
   - *Entailment verification*: Checks that synthesized bullet points are supported by the recorded quotes.
-- See full specification in [editorial-governance-and-grounding.md](editorial-governance-and-grounding.md).
+- See full specification in [editorial-governance-and-grounding.md](../governance/editorial-governance-and-grounding.md).
 
 ### 2.3 Writer Agent (`src/agentic/agents/writer.py`)
 - **Role**: Synthesize validated research notes into target deliverables.

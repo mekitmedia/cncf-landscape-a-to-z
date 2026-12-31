@@ -10,7 +10,7 @@ from typing import List
 # Add src to python path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from src.utils.text_normalizer import is_quote_in_source
-from src.agentic.models import ResearchOutput
+from src.agentic.models import DeepDiveGrounding, ResearchOutput
 from urllib.parse import urlparse
 
 def is_valid_url(url: str) -> bool:
@@ -19,6 +19,9 @@ def is_valid_url(url: str) -> bool:
         return all([result.scheme in ['http', 'https'], result.netloc])
     except ValueError:
         return False
+
+def is_deep_dive_grounding_file(filepath: Path) -> bool:
+    return filepath.name == "grounding.yaml" or "deep-dives" in filepath.parts
 
 def validate_yaml_file(filepath: Path) -> List[str]:
     errors = []
@@ -34,28 +37,48 @@ def validate_yaml_file(filepath: Path) -> List[str]:
     if not isinstance(data, dict):
         return [f"YAML content must be a mapping, got {type(data).__name__}"]
 
-    try:
-        # Validate schema structure
-        research_output = ResearchOutput(**data)
-    except Exception as e:
-        pass
+    is_deep_dive = is_deep_dive_grounding_file(filepath)
+
+    if is_deep_dive:
+        try:
+            DeepDiveGrounding.model_validate(data)
+        except Exception as e:
+            errors.append(f"DeepDiveGrounding schema error: {e}")
+
+        tools = data.get('tools', [])
+        if not tools or not isinstance(tools, list) or not all(isinstance(t, str) and t.strip() for t in tools):
+            errors.append("Missing or empty 'tools'")
+
+        key_findings = data.get('key_findings', [])
+        if not key_findings or not isinstance(key_findings, list) or not all(isinstance(k, str) and k.strip() for k in key_findings):
+            errors.append("Missing or empty 'key_findings'")
+    else:
+        try:
+            # Validate schema structure
+            research_output = ResearchOutput(**data)
+        except Exception as e:
+            pass
+
+        key_features = data.get('key_features', [])
+        if not key_features or not isinstance(key_features, list) or len(key_features) == 0:
+            errors.append("Missing or empty 'key_features'")
+
+    # Summary Grounding Attribution
+    summary = data.get('summary')
+    if not summary or not isinstance(summary, str) or not summary.strip():
+        errors.append("Missing or empty 'summary'")
 
     sources = data.get('sources', [])
     if not sources:
         errors.append("No sources found")
         return errors
 
-    project_slug = data.get('project_name', filepath.stem).lower()
+    project_slug = (
+        str(data.get('slug') or filepath.parent.name).lower()
+        if is_deep_dive
+        else data.get('project_name', filepath.stem).lower()
+    )
     cache_dir = filepath.parent / '.cache'
-
-    # 4. Summary & Feature Grounding Attribution
-    summary = data.get('summary')
-    if not summary or not isinstance(summary, str) or not summary.strip():
-        errors.append("Missing or empty 'summary'")
-
-    key_features = data.get('key_features', [])
-    if not key_features or not isinstance(key_features, list) or len(key_features) == 0:
-        errors.append("Missing or empty 'key_features'")
 
     # 1. & 3. Quote existence & Link syntax
     for source in sources:
@@ -74,9 +97,12 @@ def validate_yaml_file(filepath: Path) -> List[str]:
             continue
 
         # 2. Local Cache / Snapshot Substring Check
-        cache_file = cache_dir / f"{project_slug}_{source_id}.txt"
+        cache_candidates = [cache_dir / f"{project_slug}_{source_id}.txt"]
+        if is_deep_dive:
+            cache_candidates.append(cache_dir / f"{source_id}.txt")
+        cache_file = next((c for c in cache_candidates if c.exists()), None)
         cached_text = None
-        if cache_file.exists():
+        if cache_file is not None:
             try:
                 cached_text = cache_file.read_text(encoding="utf-8")
             except Exception as e:
@@ -107,23 +133,28 @@ def get_git_diff_files(ref: str) -> List[Path]:
         )
         files = [f.strip() for f in result.stdout.splitlines() if f.strip()]
 
-        # Filter for only research YAMLs
-        research_files: List[Path] = []
+        # Filter for research YAMLs and deep-dive grounding YAMLs
+        target_files: List[Path] = []
         for f in files:
             p = repo_root / f
-            if p.suffix == ".yaml" and "research" in p.parts and p.exists():
-                research_files.append(p)
+            if not p.exists():
+                continue
+            if p.suffix == ".yaml" and (
+                "research" in p.parts
+                or (p.name == "grounding.yaml" and "deep-dives" in p.parts)
+            ):
+                target_files.append(p)
 
-        return research_files
+        return target_files
     except Exception as e:
         print(f"Warning: Could not get git diff against '{ref}': {e}", file=sys.stderr)
         return []
 
 def main():
-    parser = argparse.ArgumentParser(description="Validate grounding of research notes")
+    parser = argparse.ArgumentParser(description="Validate grounding of research notes and deep-dive grounding files")
     parser.add_argument("files", nargs="*", help="Files to validate")
     parser.add_argument("--week", help="Week ID to validate (e.g., 00-A)")
-    parser.add_argument("--all-files", action="store_true", help="Validate all research files")
+    parser.add_argument("--all-files", action="store_true", help="Validate all research and deep-dive grounding files")
     parser.add_argument("--git-diff", nargs="?", const="HEAD", help="Check changed files relative to git ref")
 
     args = parser.parse_args()
@@ -140,6 +171,7 @@ def main():
 
     if args.all_files:
         files_to_check.update(Path("data/weeks").glob("*/research/*.yaml"))
+        files_to_check.update(Path("website/content/deep-dives").glob("**/grounding.yaml"))
 
     if args.git_diff is not None:
         files_to_check.update(get_git_diff_files(args.git_diff))
