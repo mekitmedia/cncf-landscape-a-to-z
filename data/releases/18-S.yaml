@@ -6,7 +6,7 @@
   datasource: github-releases
   repo: schemahero/schemahero
   versioning: semver
-  latest_release: v0.26.3
+  latest_release: v0.26.6
 - name: Score
   slug: score
   cncf_status: sandbox
@@ -41,7 +41,7 @@
   datasource: github-releases
   repo: shipwright-io/build
   versioning: semver
-  latest_release: v0.22.2
+  latest_release: v0.22.3
 - name: SlimFaaS
   slug: slimfaas
   cncf_status: sandbox
