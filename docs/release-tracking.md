@@ -73,9 +73,9 @@ You can also trigger initial seeding for newly discovered CNCF projects via the 
 ### Scaling with Shards
 
 When expanding beyond Tier-1 (209 repos) to the full landscape (~860+ repos), `.github/workflows/renovate.yml` already supports 4 disjoint letter-range shards (`a-g`, `h-m`, `n-s`, `t-z`). Each shard isolates:
-- `RENOVATE_INCLUDE_PATHS` (matching only its letter range),
+- `RENOVATE_INCLUDE_PATHS` (glob patterns matching only its letter range),
 - `RENOVATE_BRANCH_PREFIX` (`renovate/shard-<range>/` so shards never autoclose each other's open PRs),
-- `RENOVATE_DEPENDENCY_DASHBOARD_TITLE` (separate dashboard issue per shard), and
+- `RENOVATE_DEPENDENCY_DASHBOARD` (separate dashboard issue title per shard), and
 - its own `actions/cache` key.
 
 To activate parallel sharded runs on the cron schedule, flip the scheduled matrix default in `.github/workflows/renovate.yml` from `'["all"]'` to `'["a-g", "h-m", "n-s", "t-z"]'`.

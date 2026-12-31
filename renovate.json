@@ -4,7 +4,9 @@
   "enabledManagers": [
     "custom.regex"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prHourlyLimit": 4,
   "prConcurrentLimit": 15,
   "customManagers": [

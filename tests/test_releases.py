@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 from pathlib import Path
@@ -479,12 +480,34 @@ def test_renovate_workflow_shards_partition_all_weeks():
     # Shard env vars must not be shadowed by hardcoded strings in renovate.json
     assert "branchPrefix" not in renovate_cfg
     assert "dependencyDashboardTitle" not in renovate_cfg
+    dashboard_cfg = renovate_cfg["dependencyDashboard"]
+    assert isinstance(dashboard_cfg, dict)
+    assert dashboard_cfg.get("enabled") is True
+    assert "title" not in dashboard_cfg
 
     steps = workflow["jobs"]["renovate"]["steps"]
     shard_step = next(s for s in steps if s.get("id") == "shard")
     script = shard_step["run"]
 
-    # Extract each shard's include_paths JSON and branch_prefix
+    # Cache restore must fix ownership for container UID 12021 before running Renovate
+    restore_idx = next(
+        i for i, s in enumerate(steps) if str(s.get("uses", "")).startswith("actions/cache/restore@")
+    )
+    renovate_idx = next(
+        i for i, s in enumerate(steps) if str(s.get("uses", "")).startswith("renovatebot/github-action@")
+    )
+    chown_steps = [
+        s
+        for s in steps[restore_idx + 1 : renovate_idx]
+        if "12021:0" in s.get("run", "") and "/tmp/renovate/" in s.get("run", "")
+    ]
+    assert chown_steps, "Missing cache ownership fix step (12021:0 /tmp/renovate/) between restore and Renovate"
+
+    renovate_env = steps[renovate_idx]["env"]
+    assert "RENOVATE_DEPENDENCY_DASHBOARD" in renovate_env
+    assert "RENOVATE_DEPENDENCY_DASHBOARD_TITLE" not in renovate_env
+
+    # Extract each shard's include_paths JSON globs, branch_prefix, and dependency_dashboard JSON
     shard_patterns = {}
     branch_prefixes = set()
     dashboard_titles = set()
@@ -498,16 +521,22 @@ def test_renovate_workflow_shards_partition_all_weeks():
         inc_match = re.search(r"include_paths=(\[.*?\])'", block)
         assert inc_match, f"Missing include_paths for '{shard_name}'"
         patterns = json.loads(inc_match.group(1))
-        assert len(patterns) == 1
-        raw_re = patterns[0]
-        assert raw_re.startswith("/") and raw_re.endswith("/")
-        shard_patterns[shard_name] = re.compile(raw_re[1:-1])
+        assert patterns, f"Empty include_paths for '{shard_name}'"
+        for pattern in patterns:
+            assert not (pattern.startswith("/") and pattern.endswith("/")), (
+                f"Renovate includePaths must use globs, not regex: {pattern}"
+            )
+        shard_patterns[shard_name] = patterns
 
         bp_match = re.search(r"branch_prefix=([^']+)'", block)
-        dt_match = re.search(r"dashboard_title=([^']+)'", block)
-        assert bp_match and dt_match
+        dd_match = re.search(r"dependency_dashboard=(\{.*?\})'", block)
+        assert bp_match and dd_match
         branch_prefixes.add(bp_match.group(1))
-        dashboard_titles.add(dt_match.group(1))
+
+        dd_cfg = json.loads(dd_match.group(1))
+        title = dd_cfg.get("title")
+        assert isinstance(title, str) and title.strip()
+        dashboard_titles.add(title)
 
     assert len(branch_prefixes) == 5
     assert len(dashboard_titles) == 5
@@ -516,11 +545,18 @@ def test_renovate_workflow_shards_partition_all_weeks():
     for idx in range(26):
         letter = chr(ord("A") + idx)
         path = f"data/releases/{idx:02d}-{letter}.yaml"
-        assert shard_patterns["all"].search(path), f"'all' missed {path}"
+        assert any(fnmatch.fnmatchcase(path, p) for p in shard_patterns["all"]), f"'all' missed {path}"
         matched_shards = [
             name
             for name in ("a-g", "h-m", "n-s", "t-z")
-            if shard_patterns[name].search(path)
+            if any(fnmatch.fnmatchcase(path, p) for p in shard_patterns[name])
         ]
         assert len(matched_shards) == 1, f"{path} matched shards {matched_shards}"
+
+    # Non-manifest files like overrides.yaml must match zero shards
+    overrides_path = "data/releases/overrides.yaml"
+    for shard_name, patterns in shard_patterns.items():
+        assert not any(fnmatch.fnmatchcase(overrides_path, p) for p in patterns), (
+            f"Shard '{shard_name}' should not match {overrides_path}"
+        )
 
