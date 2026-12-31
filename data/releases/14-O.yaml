@@ -104,14 +104,14 @@
   datasource: github-releases
   repo: openrl-dev/openrl
   versioning: semver
-  latest_release: v0.1.1
+  latest_release: v0.1.2
 - name: OpenShell
   slug: openshell
   cncf_status: sandbox
   datasource: github-releases
   repo: ai-openshell/openshell
   versioning: semver
-  latest_release: v0.1.14
+  latest_release: v0.1.15
 - name: OpenTelemetry
   slug: opentelemetry
   cncf_status: graduated
@@ -125,7 +125,7 @@
   datasource: github-releases
   repo: opentofu/opentofu
   versioning: semver
-  latest_release: v1.13.13
+  latest_release: v1.13.14
 - name: OpenYurt
   slug: openyurt
   cncf_status: incubating
@@ -160,11 +160,11 @@
   datasource: github-releases
   repo: ovn-kubernetes/ovn-kubernetes
   versioning: semver
-  latest_release: v1.4.0
+  latest_release: v1.5.0
 - name: Oxia
   slug: oxia
   cncf_status: sandbox
   datasource: github-releases
   repo: oxia-db/oxia
   versioning: semver
-  latest_release: v0.16.13
+  latest_release: v0.18.0
