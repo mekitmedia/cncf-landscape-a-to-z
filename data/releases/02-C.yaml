@@ -62,7 +62,7 @@
   datasource: github-releases
   repo: chaos-mesh/chaos-mesh
   versioning: semver
-  latest_release: v2.8.10
+  latest_release: v2.8.11
 - name: Chaosblade
   slug: chaosblade
   cncf_status: sandbox
