@@ -31,7 +31,7 @@ To preserve the repository's Exclusive Write Zones ([docs/architecture.md](archi
 
 - **Tier-1 CNCF Scope (MVP)**: Automatically tracks CNCF `graduated`, `incubating`, and `sandbox` projects hosted on GitHub (`owner/repo`).
 - **Pre-releases Ignored**: `ignoreUnstable: true` skips `-alpha`, `-beta`, and `-rc` tags.
-- **Minor & Patch Releases**: Grouped per letter manifest (`CNCF releases (data/releases/00-A.yaml)`), run twice weekly by `.github/workflows/renovate.yml` (Monday & Thursday 04:00 UTC).
+- **Minor & Patch Releases**: Grouped into a single rollup PR (`CNCF minor & patch releases`, or one per shard when staggered sharding is enabled) with `fetchChangeLogs: "off"` to minimize GitHub API calls. Runs twice weekly via `.github/workflows/renovate.yml` (Monday & Thursday 04:00 UTC).
 - **Major Releases**: Opened as individual PRs labeled `cncf-major-release` and `editorial-review` with Renovate's rendered release notes in the PR description.
 
 ## Event-Driven Research Refresh Policy
@@ -70,12 +70,15 @@ You can also trigger initial seeding for newly discovered CNCF projects via the 
 2. Test on demand via **Actions → Renovate Release Tracker → Run workflow** (supports `dry_run: lookup` or `full`, `log_level: debug`, and selecting a single `shard`).
 3. **Important `GITHUB_TOKEN` nuance**: PRs created with the default `GITHUB_TOKEN` do not trigger `pull_request` workflows automatically, and merges performed by `GITHUB_TOKEN` would not trigger `push` workflows. Keeping `automerge: false` means Renovate opens clean grouped PRs and your 1-click merge triggers both `releases.yml` (ad-hoc queue enqueue) and `website.yaml` (Hugo deploy).
 
-### Scaling with Shards
+### Scaling with Staggered Shards
 
-When expanding beyond Tier-1 (209 repos) to the full landscape (~860+ repos), `.github/workflows/renovate.yml` already supports 4 disjoint letter-range shards (`a-g`, `h-m`, `n-s`, `t-z`). Each shard isolates:
+GitHub's built-in `secrets.GITHUB_TOKEN` has a **repo-wide** 1,000 req/hr API rate limit (shared across parallel jobs). When expanding beyond Tier-1 (~209 repos) to the full landscape (~900 repos), `.github/workflows/renovate.yml` uses **staggered cron schedules** spaced 4 hours apart (`02:00`, `06:00`, `10:00`, `14:00` UTC) rather than a parallel matrix, giving each ~225-repo shard (`a-g`, `h-m`, `n-s`, `t-z`) a fresh hourly API budget without cron-jitter overlap.
+
+Each shard isolates:
 - `RENOVATE_INCLUDE_PATHS` (glob patterns matching only its letter range),
 - `RENOVATE_BRANCH_PREFIX` (`renovate/shard-<range>/` so shards never autoclose each other's open PRs),
+- `RENOVATE_COMMIT_MESSAGE_SUFFIX` (`(A-G)`, `(H-M)`, `(N-S)`, `(T-Z)` to distinguish shard rollup PR titles),
 - `RENOVATE_DEPENDENCY_DASHBOARD` (separate dashboard issue title per shard), and
 - its own `actions/cache` key.
 
-To activate parallel sharded runs on the cron schedule, flip the scheduled matrix default in `.github/workflows/renovate.yml` from `'["all"]'` to `'["a-g", "h-m", "n-s", "t-z"]'`.
+To activate staggered sharding, comment out `'0 4 * * 1,4'` and uncomment the 4 staggered crons under `on.schedule` in `.github/workflows/renovate.yml`.
