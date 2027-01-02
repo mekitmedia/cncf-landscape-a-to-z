@@ -479,15 +479,50 @@ def test_renovate_workflow_shards_partition_all_weeks():
 
     # Shard env vars must not be shadowed by hardcoded strings in renovate.json
     assert "branchPrefix" not in renovate_cfg
+    assert "commitMessageSuffix" not in renovate_cfg
     assert "dependencyDashboardTitle" not in renovate_cfg
     dashboard_cfg = renovate_cfg["dependencyDashboard"]
     assert isinstance(dashboard_cfg, dict)
     assert dashboard_cfg.get("enabled") is True
     assert "title" not in dashboard_cfg
 
-    steps = workflow["jobs"]["renovate"]["steps"]
+    # Option A: single minor/patch rollup PR with changelogs off, individual majors with release notes
+    rules = renovate_cfg["packageRules"]
+    minor_patch_rule = next(
+        r for r in rules if r.get("matchUpdateTypes") == ["minor", "patch"]
+    )
+    assert minor_patch_rule["groupName"] == "CNCF minor & patch releases"
+    assert minor_patch_rule["groupSlug"] == "cncf-minor-patch-releases"
+    assert "{{packageFile}}" not in minor_patch_rule["groupName"]
+    assert "{{packageFile}}" not in minor_patch_rule["groupSlug"]
+    assert minor_patch_rule["fetchChangeLogs"] == "off"
+
+    major_rule = next(r for r in rules if r.get("matchUpdateTypes") == ["major"])
+    assert "groupName" not in major_rule
+    assert "groupSlug" not in major_rule
+    assert major_rule.get("fetchChangeLogs") != "off"
+
+    # Staggered cron shards run in separate scheduled workflow runs, never a parallel matrix
+    renovate_job = workflow["jobs"]["renovate"]
+    assert "strategy" not in renovate_job
+
+    steps = renovate_job["steps"]
     shard_step = next(s for s in steps if s.get("id") == "shard")
     script = shard_step["run"]
+
+    # Cron-to-shard mapping must stagger the 4 letter-range shards and default to 'all'
+    expected_cron_map = {
+        "0 2 * * 1,4": "a-g",
+        "0 6 * * 1,4": "h-m",
+        "0 10 * * 1,4": "n-s",
+        "0 14 * * 1,4": "t-z",
+    }
+    for cron_expr, expected_shard in expected_cron_map.items():
+        assert re.search(
+            rf"'{re.escape(cron_expr)}'\)\s*SHARD='{re.escape(expected_shard)}'\s*;;",
+            script,
+        ), f"Missing cron mapping {cron_expr} -> {expected_shard}"
+    assert re.search(r"\*\)\s*SHARD='all'\s*;;", script)
 
     # Cache restore must fix ownership for container UID 12021 before running Renovate
     restore_idx = next(
@@ -506,11 +541,13 @@ def test_renovate_workflow_shards_partition_all_weeks():
     renovate_env = steps[renovate_idx]["env"]
     assert "RENOVATE_DEPENDENCY_DASHBOARD" in renovate_env
     assert "RENOVATE_DEPENDENCY_DASHBOARD_TITLE" not in renovate_env
+    assert "RENOVATE_COMMIT_MESSAGE_SUFFIX" in renovate_env
 
-    # Extract each shard's include_paths JSON globs, branch_prefix, and dependency_dashboard JSON
+    # Extract each shard's include_paths JSON globs, branch_prefix, commit_message_suffix, and dependency_dashboard JSON
     shard_patterns = {}
     branch_prefixes = set()
     dashboard_titles = set()
+    shard_suffixes = set()
     for shard_name in ("all", "a-g", "h-m", "n-s", "t-z"):
         block_match = re.search(
             rf"{re.escape(shard_name)}\)(.*?);;", script, re.DOTALL
@@ -529,9 +566,17 @@ def test_renovate_workflow_shards_partition_all_weeks():
         shard_patterns[shard_name] = patterns
 
         bp_match = re.search(r"branch_prefix=([^']+)'", block)
+        cms_match = re.search(r"commit_message_suffix=([^']*)'", block)
         dd_match = re.search(r"dependency_dashboard=(\{.*?\})'", block)
-        assert bp_match and dd_match
+        assert bp_match and cms_match and dd_match
         branch_prefixes.add(bp_match.group(1))
+
+        suffix = cms_match.group(1)
+        if shard_name == "all":
+            assert suffix == ""
+        else:
+            assert suffix.strip()
+            shard_suffixes.add(suffix)
 
         dd_cfg = json.loads(dd_match.group(1))
         title = dd_cfg.get("title")
@@ -540,6 +585,7 @@ def test_renovate_workflow_shards_partition_all_weeks():
 
     assert len(branch_prefixes) == 5
     assert len(dashboard_titles) == 5
+    assert len(shard_suffixes) == 4
 
     # Every week file 00-A..25-Z matches 'all' and exactly one letter-range shard
     for idx in range(26):

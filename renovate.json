@@ -7,7 +7,7 @@
   "dependencyDashboard": {
     "enabled": true
   },
-  "prHourlyLimit": 4,
+  "prHourlyLimit": 10,
   "prConcurrentLimit": 15,
   "customManagers": [
     {
@@ -30,7 +30,7 @@
       "ignoreUnstable": true
     },
     {
-      "description": "Group minor and patch release bumps per letter manifest (schedule is controlled by .github/workflows/renovate.yml)",
+      "description": "Group all minor and patch release bumps into a single rollup PR (per shard when sharded)",
       "matchManagers": [
         "custom.regex"
       ],
@@ -38,8 +38,9 @@
         "minor",
         "patch"
       ],
-      "groupName": "CNCF releases ({{packageFile}})",
-      "groupSlug": "cncf-releases-{{packageFile}}",
+      "groupName": "CNCF minor & patch releases",
+      "groupSlug": "cncf-minor-patch-releases",
+      "fetchChangeLogs": "off",
       "labels": [
         "cncf-release",
         "automated"
