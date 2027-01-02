@@ -390,6 +390,6 @@ await parallel_orchestration_flow(max_rounds=8, batch_size=2)
 
 ## Related Documentation
 
-- [Graph-Driven Orchestration](graph-driven-orchestration.md) - Architecture details
-- [Agentic Workflow](agentic-workflow.md) - Agent behaviors
-- [Architecture](architecture.md) - System design
+- [Graph-Driven Orchestration](../pipelines/graph-driven-orchestration.md) - Architecture details
+- [Agentic Workflow](../agents/agentic-workflow.md) - Agent behaviors
+- [Architecture](../architecture/architecture.md) - System design

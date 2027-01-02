@@ -62,6 +62,29 @@ class ResearchOutput(BaseModel):
     research_version: Optional[int] = Field(1, description="Schema/research iteration version")
 
 
+class DeepDiveGrounding(BaseModel):
+    title: str
+    slug: str
+    tools: List[str] = Field(..., min_length=1, description="Primary tool slugs matching website/content/tools/<slug>.md")
+    related_tools: List[str] = Field(default_factory=list, description="Related tool slugs for cross-referencing")
+    focus: str = Field(
+        default="architecture-and-usage",
+        description="Guide focus: architecture-and-usage | hands-on-lab | comparison | internals"
+    )
+    tech_watch_signal: str = Field(
+        default="watch",
+        description="Tech-watch signal: adopt | trial | watch | hold"
+    )
+    target_version: Optional[str] = Field(None, description="Upstream version or release tag analyzed")
+    summary: str = Field(..., description="Concise technical summary grounded in primary sources")
+    key_findings: List[str] = Field(..., min_length=1, description="Key verified technical findings")
+    lab_verified: bool = Field(default=False, description="True only if hands-on lab commands were actually executed")
+    sources: List[SourceEvidence] = Field(..., min_length=1, description="Primary source evidence with verbatim quotes")
+    editorial_lock: bool = Field(default=False, description="Set to True to prevent automated overwrites")
+    last_researched_at: Optional[str] = Field(None, description="ISO 8601 UTC timestamp of research execution")
+    research_version: int = Field(default=1, description="Schema/research iteration version")
+
+
 class BlogPostDraft(BaseModel):
     title: str
     content_markdown: str

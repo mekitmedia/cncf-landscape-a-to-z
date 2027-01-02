@@ -19,7 +19,7 @@ GitHub Releases / Tags  ──► Renovate      ──────────�
 
 ## Write-Zone Contract
 
-To preserve the repository's Exclusive Write Zones ([docs/architecture.md](architecture.md)):
+To preserve the repository's Exclusive Write Zones ([docs/architecture/architecture.md](../architecture/architecture.md)):
 
 - **`data/weeks/*/categories/*.yaml`** remains strictly owned by the deterministic ETL.
 - **`data/releases/<week_id>.yaml`** is shared cleanly:

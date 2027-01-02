@@ -11,6 +11,9 @@ from scripts.validate_contract import (
     validate_tracker_file,
     validate_blog_post_file,
     filter_target_files,
+    filter_deep_dive_files,
+    validate_deep_dive_file,
+    validate_deep_dive_grounding_file,
     validate_lifecycle_transitions,
 )
 
@@ -197,3 +200,126 @@ def test_validate_lifecycle_transitions_first_pass_with_markdown_rejected(tmp_pa
                     errs = validate_lifecycle_transitions(diff_files, ref="origin/main", repo_root=tmp_path)
                     assert len(errs) == 1
                     assert "Tool page markdown 'website/content/tools/keep.md' cannot be created in 'first_pass'" in errs[0][4]
+
+
+def test_filter_deep_dive_files():
+    paths = [
+        "website/content/deep-dives/_index.md",
+        "website/content/deep-dives/aeraki_mesh/metaprotocol/index.md",
+        "website/content/deep-dives/aeraki_mesh/metaprotocol/grounding.yaml",
+        "website/content/deep-dives/mesh-comparison/index.md",
+        "website/content/deep-dives/mesh-comparison/grounding.yaml",
+        "website/content/tools/aeraki_mesh.md",
+        "website/content/posts/2026-A.md",
+    ]
+    deep_dives, groundings = filter_deep_dive_files(paths)
+    assert len(deep_dives) == 2
+    assert any(str(p).endswith("aeraki_mesh/metaprotocol/index.md") for p in deep_dives)
+    assert any(str(p).endswith("mesh-comparison/index.md") for p in deep_dives)
+    assert len(groundings) == 2
+    assert any(str(p).endswith("aeraki_mesh/metaprotocol/grounding.yaml") for p in groundings)
+    assert any(str(p).endswith("mesh-comparison/grounding.yaml") for p in groundings)
+
+
+def test_validate_deep_dive_file_valid(tmp_path: Path):
+    dd_dir = tmp_path / "aeraki_mesh" / "metaprotocol"
+    dd_dir.mkdir(parents=True)
+    (dd_dir / "grounding.yaml").write_text("title: test\n", encoding="utf-8")
+    md_file = dd_dir / "index.md"
+    md_file.write_text(
+        """---
+title: "Aeraki Mesh Deep Dive"
+date: 2026-12-28T17:00:00Z
+draft: false
+tools: ["aeraki_mesh"]
+---
+
+Deep dive body.
+""",
+        encoding="utf-8",
+    )
+
+    ok, err = validate_deep_dive_file(md_file)
+    assert ok is True
+    assert err == ""
+
+
+def test_validate_deep_dive_file_missing_tools(tmp_path: Path):
+    dd_dir = tmp_path / "sample"
+    dd_dir.mkdir(parents=True)
+    (dd_dir / "grounding.yaml").write_text("title: test\n", encoding="utf-8")
+    md_file = dd_dir / "index.md"
+    md_file.write_text(
+        """---
+title: "Sample Deep Dive"
+date: 2026-12-28T17:00:00Z
+draft: true
+---
+
+Deep dive body.
+""",
+        encoding="utf-8",
+    )
+
+    ok, err = validate_deep_dive_file(md_file)
+    assert ok is False
+    assert "tools" in err
+
+
+def test_validate_deep_dive_file_missing_sibling_grounding(tmp_path: Path):
+    dd_dir = tmp_path / "sample"
+    dd_dir.mkdir(parents=True)
+    md_file = dd_dir / "index.md"
+    md_file.write_text(
+        """---
+title: "Sample Deep Dive"
+date: 2026-12-28T17:00:00Z
+draft: true
+tools: ["aeraki_mesh"]
+---
+
+Deep dive body.
+""",
+        encoding="utf-8",
+    )
+
+    ok, err = validate_deep_dive_file(md_file)
+    assert ok is False
+    assert "grounding.yaml" in err
+
+
+def test_validate_deep_dive_grounding_file(tmp_path: Path):
+    grounding_file = tmp_path / "grounding.yaml"
+    data = {
+        "title": "Aeraki Mesh Deep Dive",
+        "slug": "metaprotocol",
+        "tools": ["aeraki_mesh"],
+        "related_tools": ["istio"],
+        "focus": "architecture-and-usage",
+        "tech_watch_signal": "watch",
+        "target_version": "1.4.1",
+        "summary": "Deep dive summary",
+        "key_findings": ["Finding 1"],
+        "lab_verified": False,
+        "sources": [
+            {
+                "id": "src_readme",
+                "url": "https://github.com/aeraki-mesh/aeraki",
+                "source_type": "github_readme",
+                "quotes": ["Verbatim quote from README."],
+            }
+        ],
+    }
+    grounding_file.write_text(yaml.dump(data), encoding="utf-8")
+
+    ok, err = validate_deep_dive_grounding_file(grounding_file)
+    assert ok is True
+    assert err == ""
+
+    # Invalid: empty tools list
+    data["tools"] = []
+    grounding_file.write_text(yaml.dump(data), encoding="utf-8")
+    ok, err = validate_deep_dive_grounding_file(grounding_file)
+    assert ok is False
+    assert "tools" in err
+

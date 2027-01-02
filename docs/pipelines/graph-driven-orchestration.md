@@ -419,6 +419,6 @@ await parallel_orchestration_flow(
 ## Related Documentation
 
 - [ETL Pipeline](etl-pipeline.md) - Data ingestion
-- [Agentic Workflow](agentic-workflow.md) - Agent roles and interactions
+- [Agentic Workflow](../agents/agentic-workflow.md) - Agent roles and interactions
 - [Tracker](tracker.md) - Task tracking system
-- [Architecture](architecture.md) - Overall system design
+- [Architecture](../architecture/architecture.md) - Overall system design
